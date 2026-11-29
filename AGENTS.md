@@ -1,0 +1,23 @@
+# VOCA — instrucciones para agentes (Codex y otros)
+
+Lee `CLAUDE.md`, `docs/equipo.md` y `docs/guia-textos.md` antes de cambiar algo. Responde en español.
+
+## Si trabajas con Loribel
+- Rama: `tarea/textos-loribel`. Nunca `main` ni `tarea/app-base`.
+- Edita **solo** `app/contenido/**/*.json`. No cambies claves, estructura ni marcadores como `{c}`; no uses `<`.
+- No toques `app/public`, `app/servidor`, `app/despliegue`, `data` ni archivos `.env`.
+- Frases cortas, lúdicas y claras para 16 años, español de Perú. Ninguna opción es «la correcta».
+- Nada de leyes, sueldos, universidades ni personas reales. Los casos son ficticios.
+- Muestra a Loribel el antes y el después de cada texto. Pide su aprobación antes de hacer commit o push.
+
+## Comprobar antes de guardar
+Desde `app` (necesita Node 22 o superior):
+
+    node --test pruebas/motor.test.mjs
+
+Sin los CSV del reto, una prueba se omite: es normal. No los busques ni los subas.
+
+## Límites
+- Sin claves, contraseñas ni datos personales en el repositorio.
+- Sin `push --force`. Si hay conflicto, detente y explícalo.
+- **Ningún commit después del miércoles 2 de diciembre de 2026, 4:00 p. m. (Lima).**

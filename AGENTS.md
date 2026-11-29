@@ -1,5 +1,12 @@
 # VOCA — instrucciones para agentes (Codex y otros)
 
+## Al empezar y al terminar
+1. `git pull --rebase` en tu rama. Lee `docs/estado.md` (qué está hecho, en curso y por decidir) y `docs/buzon-loribel.md`.
+2. Cuéntale a Loribel en cinco líneas qué cambió y qué sigue.
+3. Todo lo que Loribel diga (ideas, dudas, fallos, pedidos) anótalo en `docs/buzon-loribel.md`.
+4. Al terminar, haz commit y push a `tarea/textos-loribel` para que el equipo lo vea. El buzón se sube siempre; los cambios de texto, cuando Loribel los apruebe.
+5. No edites `docs/estado.md`: lo actualiza TecMasters.
+
 Lee `CLAUDE.md`, `docs/equipo.md` y `docs/guia-textos.md` antes de cambiar algo. Responde en español.
 
 ## Si trabajas con Loribel

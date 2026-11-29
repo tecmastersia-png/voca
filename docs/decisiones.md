@@ -45,3 +45,6 @@
 ## 2026-11-29 · Segunda isla jugable
 - Se incorpora Industria con Mecatrónica Automotriz como segunda isla, a pedido del equipo; el corte de alcance y la comprobación en un celular real siguen pendientes.
 - Los casos son borradores. Las salidas de Industria son marcadores configurables sujetos a cotejo con la base del reto.
+
+## 2026-11-29 · Contexto compartido
+- Cada avance de TecMasters se sube a `tarea/app-base` y a `tarea/textos-loribel`. `docs/estado.md` es el tablero; `docs/buzon-loribel.md`, los pedidos de Loribel.

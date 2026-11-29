@@ -1,0 +1,41 @@
+version: "3.8"
+services:
+  app:
+    image: node:22-alpine
+    command: ["node", "servidor/index.mjs"]
+    working_dir: /app
+    user: "1000:1000"
+    read_only: true
+    environment:
+      PUERTO: "8790"
+      TRAS_PROXY: "1"
+      LIMITE_MINUTO: "60"
+      CARPETA_DATA: /data
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODELO: ${GROQ_MODELO}
+      ACCESO_USUARIO: ${ACCESO_USUARIO}
+      ACCESO_CLAVE: ${ACCESO_CLAVE}
+    volumes:
+      - /opt/tecmasters/voca/app:/app:ro
+      - /opt/tecmasters/voca/data:/data:ro
+    networks: [Tecmastersia]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8790/salud"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      replicas: 1
+      resources:
+        limits: { cpus: "0.50", memory: 256M }
+      labels:
+        traefik.enable: "${TRAEFIK_ACTIVO}"
+        traefik.docker.network: Tecmastersia
+        traefik.http.routers.voca.rule: Host(`voca.crm-ia.org`)
+        traefik.http.routers.voca.entrypoints: websecure
+        traefik.http.routers.voca.service: voca
+        traefik.http.routers.voca.tls.certresolver: letsencryptresolver
+        traefik.http.services.voca.loadbalancer.server.port: "8790"
+networks:
+  Tecmastersia:
+    external: true

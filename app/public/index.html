@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VOCA</title>
+<meta name="description" content="Un mundo para vivir profesiones, conocer tu voz y conversar tus caminos.">
+<link rel="stylesheet" href="/css/voca.css">
+<link rel="stylesheet" href="/css/resultados.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Mundo tridimensional. Todo se puede hacer con los botones."></canvas>
+<div class="top"><span class="brand">VOCA</span><span id="bd" hidden></span><span class="tg"><button class="pill" id="bCam" hidden>Mis caminos</button><button class="pill" id="bPat" hidden>Mi patrón</button><button class="pill" id="bMap" hidden>Mapa</button><button class="pill" id="bVoz" aria-pressed="true" aria-label="Voz automática"><i>Voz sí</i></button><button class="pill" id="bSnd" aria-pressed="true" aria-label="Sonidos del juego">♪</button><button class="pill" id="bSrc" aria-label="Fuentes"><i>Fuentes</i></button></span></div>
+<div id="cut"></div><button id="nud" hidden></button><div id="pins"></div><div id="bubs"></div><div id="toast" role="status" hidden></div>
+<button id="eko" aria-label="Conversar con Eko" hidden></button>
+<section id="q" aria-live="polite"></section>
+<aside id="chat" hidden aria-label="Conversación con Eko"><header><span id="ci"></span><div>Eko<small id="ct"></small></div><button class="spk" id="cv" aria-label="Escuchar la última respuesta de Eko"></button><button class="x" id="cx" aria-label="Cerrar conversación">×</button></header><div id="log" aria-live="polite"></div><div id="sug"></div><p class="av">Tu mensaje va a un servicio de IA. No escribas datos personales.</p><form id="say"><input id="ti" maxlength="220" autocomplete="off" placeholder="Pregúntale lo que sea del caso" aria-label="Tu mensaje para Eko"><button aria-label="Enviar">➤</button></form></aside>
+<script src="/lib/three.min.js"></script>
+<script src="/js/datos.js"></script>
+<script src="/js/estado.js"></script>
+<script src="/js/base3d.js"></script>
+<script src="/js/personas.js"></script>
+<script src="/js/eko3d.js"></script>
+<script src="/js/islas.js"></script>
+<script src="/js/mundo.js"></script>
+<script src="/js/escenas.js"></script>
+<script src="/js/voz.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/pantallas.js"></script>
+<script src="/js/motor.js"></script>
+<script src="/js/caminos.js"></script>
+<script src="/js/resultados.js"></script>
+<script src="/js/inicio.js"></script>
+</body>
+</html>

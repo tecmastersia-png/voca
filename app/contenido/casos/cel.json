@@ -1,0 +1,120 @@
+{
+  "id": "cel",
+  "titulo": "El celular que llegó roto",
+  "angulo": "Consumo",
+  "resumen": "Un celular llegó roto y nadie se hace cargo.",
+  "mision": "descubrir en qué momento se rompió y quién responde",
+  "personas": [
+    "La joven que lo compró",
+    "El dueño de la tienda",
+    "El repartidor"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Compré un celular y llegó con la pantalla rota."
+    },
+    {
+      "persona": 2,
+      "dice": "De mi tienda salió sano."
+    },
+    {
+      "persona": 3,
+      "dice": "Yo solo llevé la caja cerrada."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho cómo pasó, paso a paso",
+        "escena": "escuchar",
+        "resultado": "Hay un momento que nadie vio: la entrega."
+      },
+      {
+        "texto": "Reviso boleta, fotos y mensajes",
+        "escena": "investigar",
+        "resultado": "La foto del empaque ya mostraba un golpe."
+      },
+      {
+        "texto": "Propongo una reunión corta",
+        "escena": "reunion",
+        "resultado": "Aceptan sentarse quince minutos."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "La tienda responde, pero llegan dos quejas iguales. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Converso con quienes reclaman",
+        "escena": "escuchar",
+        "resultado": "Las tres entregas fueron el mismo día."
+      },
+      {
+        "texto": "Comparo los tres casos",
+        "escena": "investigar",
+        "resultado": "El empaque es el mismo en los tres."
+      },
+      {
+        "texto": "Propongo una regla de entrega",
+        "escena": "acuerdo",
+        "resultado": "Desde hoy se abre la caja al recibirla."
+      }
+    ]
+  },
+  "escuchar": [
+    "La caja ya venía golpeada.",
+    "De aquí salió sano.",
+    "Llovió y el camión se mojó."
+  ],
+  "pistas": [
+    "Caja golpeada",
+    "Boleta arrugada",
+    "Foto del empaque"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Pagué y no funciona!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Yo lo vendí bien!"
+    }
+  ],
+  "razones": [
+    "La foto muestra el golpe",
+    "Nadie revisó al entregar",
+    "Ella avisó el mismo día"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Solución",
+      "opciones": [
+        "Cambiar equipo",
+        "Devolver dinero"
+      ]
+    },
+    {
+      "tema": "Plazo",
+      "opciones": [
+        "Tres días",
+        "Una semana"
+      ]
+    },
+    {
+      "tema": "Desde hoy",
+      "opciones": [
+        "Abrir la caja al recibir",
+        "Tomar foto al entregar"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La tienda abre con una regla nueva",
+  "finales": {
+    "abogacia": "La prueba mostró que el golpe ocurrió antes de la entrega. La compradora recibe una solución.",
+    "asesoria": "Llegaron a un acuerdo sin pelear: solución para la compradora y un paso nuevo al entregar.",
+    "sector_publico": "Las tiendas del barrio ahora revisan la caja delante de quien compra."
+  }
+}

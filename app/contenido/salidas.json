@@ -1,0 +1,71 @@
+[
+  {
+    "id": "abogacia",
+    "nombre": "Abogacía",
+    "descripcion": "Hablas por {c}",
+    "pregunta": "Te toca hablar por {c}. ¿Cómo empiezas?",
+    "opciones": [
+      {
+        "texto": "Con la prueba más clara",
+        "escena": "investigar",
+        "resultado": "La sala se queda en silencio y la mira."
+      },
+      {
+        "texto": "Con lo que vive {c}",
+        "escena": "escuchar",
+        "resultado": "Por fin alguien los entiende."
+      },
+      {
+        "texto": "Respondiendo al otro lado",
+        "escena": "argumentar",
+        "resultado": "Te contestan fuerte. Mantienes la calma."
+      }
+    ]
+  },
+  {
+    "id": "asesoria",
+    "nombre": "Asesoría legal",
+    "descripcion": "Buscas un acuerdo",
+    "pregunta": "Sientas a los dos lados. ¿Qué propones?",
+    "opciones": [
+      {
+        "texto": "Decir qué no pueden perder",
+        "escena": "escuchar",
+        "resultado": "Descubren que quieren cosas distintas."
+      },
+      {
+        "texto": "Una prueba de un mes",
+        "escena": "reunion",
+        "resultado": "Nadie gana todo, pero aceptan probar."
+      },
+      {
+        "texto": "Un acuerdo con fechas",
+        "escena": "acuerdo",
+        "resultado": "Queda claro quién hace qué."
+      }
+    ]
+  },
+  {
+    "id": "sector_publico",
+    "nombre": "Sector público",
+    "descripcion": "Cuidas a todo el barrio",
+    "pregunta": "Debes proponer algo que sirva a todos. ¿Cómo lo haces?",
+    "opciones": [
+      {
+        "texto": "Pido opinión antes",
+        "escena": "reunion",
+        "resultado": "Llegan ideas que no esperabas."
+      },
+      {
+        "texto": "Comparo con otros barrios",
+        "escena": "investigar",
+        "resultado": "Lo que sirvió allá no calza del todo aquí."
+      },
+      {
+        "texto": "Escribo una regla igual para todos",
+        "escena": "acuerdo",
+        "resultado": "Es clara. Alguien pregunta quién la hará cumplir."
+      }
+    ]
+  }
+]

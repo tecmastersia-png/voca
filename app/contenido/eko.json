@@ -1,0 +1,27 @@
+{
+  "saludo": "¡Hola! Estoy viendo lo mismo que tú. ¿Qué te hace dudar?",
+  "ofrecer_ayuda": [
+    "¿Te ayudo?",
+    "¿Dudas? Pregúntame.",
+    "Si quieres, lo pensamos juntos.",
+    "Estoy aquí por si me necesitas."
+  ],
+  "por_escena": {
+    "Escuchar": "Solo dos personas. ¿A quién se escucha menos?",
+    "Investigar": "Mientras buscas: ¿qué prueba convencería a ambos lados?",
+    "Reunión": "¿Te ayudo a calmar la reunión?",
+    "En la sala": "¿Qué razón entendería alguien que no te conoce?",
+    "Acuerdo": "Antes de firmar: ¿quién hará que se cumpla?"
+  },
+  "por_momento": [
+    "¿A quién no estás viendo? Pensemos juntos.",
+    "¿Qué diría quien no está de acuerdo contigo?",
+    "¿Cómo sabrías que de verdad mejoró?"
+  ],
+  "respuestas_sin_ia": {
+    "duda": "Es normal dudar. Imagina que eliges una y sale mal: ¿qué parte te preocuparía más?",
+    "otro": "Alguien que piensa distinto también tiene una razón. ¿Cuál crees que sería la suya?",
+    "falta": "Piensa en lo que ya sabes y en lo que solo supones. ¿Qué podrías comprobar primero?",
+    "oficio": "En este trabajo se escucha, se revisan pruebas y reglas, y se explica con claridad. ¿Cuál de las tres te gustaría probar ahora?"
+  }
+}

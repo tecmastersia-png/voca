@@ -25,3 +25,14 @@
 **Sin enviar.** Revisar antes los avisos de WhatsApp y Discord del track. Si responden que sí, se suben los CSV; si responden que no o no responden, no cambia nada.
 
 > Hola, somos un equipo del track Educación. Como el repositorio final será público, ¿podemos incluir en él los dos CSV del reto (carreras y perfiles ficticios) o prefieren que no los publiquemos? Gracias.
+
+## 29-nov-2026: rumbo aprobado
+- VOCA es un mundo 3D con casos jugables; el alcance de `alcance.md` queda reemplazado por este recorrido: avatar, Eko, casos, pregunta que separa caminos, tres caminos, ¿y si…?, familia y hoja.
+- Los textos viven en `app/contenido` y los pule Loribel.
+- JavaScript sin dependencias (Node 22) en lugar de TypeScript: menos piezas para cuatro días.
+- La IA es Groq con una sola cuenta; sin clave, Eko usa respuestas preparadas y el recorrido se completa.
+- La data se lee del CSV en el servidor; no va a Git ni a la imagen. Acceso con contraseña mientras no haya permiso de publicación.
+
+## 2026-11-29 · Eko con Groq y posible voz con Sol
+- Eko usa Groq (`gpt-oss-120b`, respaldo `gpt-oss-20b` de la misma cuenta). Solo puede nombrar carreras de la base.
+- Sol (buildsol.ai, cupón de la hackatón) sirve para voz y traducción; no reemplaza a Groq. Integración por acordar.

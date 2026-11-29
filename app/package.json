@@ -1,0 +1,13 @@
+{
+  "name": "voca",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env servidor/index.mjs",
+    "start": "node servidor/index.mjs",
+    "test": "node --test pruebas/"
+  }
+}

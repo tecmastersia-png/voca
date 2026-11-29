@@ -1,0 +1,22 @@
+[
+  {
+    "texto": "Que termine de hablar",
+    "respuesta": "Gracias por dejarme terminar.",
+    "sube": 24
+  },
+  {
+    "texto": "Repetir lo que entendí",
+    "respuesta": "Sí, eso quise decir.",
+    "sube": 28
+  },
+  {
+    "texto": "Buscar algo en común",
+    "respuesta": "En eso sí pensamos igual.",
+    "sube": 26
+  },
+  {
+    "texto": "Bajar el tono y esperar",
+    "respuesta": "Está bien, hablemos con calma.",
+    "sube": 22
+  }
+]

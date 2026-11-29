@@ -1,0 +1,120 @@
+{
+  "id": "agua",
+  "titulo": "El agua turbia",
+  "angulo": "Ambiente",
+  "resumen": "El agua baja turbia y todos culpan al taller.",
+  "mision": "saber de dónde viene y lograr que se limpie",
+  "personas": [
+    "Las familias de la quebrada",
+    "El taller de la orilla",
+    "El colegio cercano"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Hace dos semanas el agua baja turbia."
+    },
+    {
+      "persona": 2,
+      "dice": "Nos culpan, pero nadie ha revisado nada."
+    },
+    {
+      "persona": 3,
+      "dice": "En el colegio ya no podemos usarla."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Camino la quebrada y escucho",
+        "escena": "escuchar",
+        "resultado": "Más arriba también la vieron turbia."
+      },
+      {
+        "texto": "Pido que se tomen muestras",
+        "escena": "investigar",
+        "resultado": "Una muestra cambia después de la lluvia."
+      },
+      {
+        "texto": "Reúno a taller y familias",
+        "escena": "reunion",
+        "resultado": "El taller muestra cómo guarda sus residuos."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Pasa el tiempo y el agua mejora a medias. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Vuelvo a hablar con las familias",
+        "escena": "escuchar",
+        "resultado": "Dicen que mejora de día y empeora de noche."
+      },
+      {
+        "texto": "Repito las muestras",
+        "escena": "investigar",
+        "resultado": "Ahora puedes comparar con las primeras."
+      },
+      {
+        "texto": "Propongo revisar cada mes",
+        "escena": "acuerdo",
+        "resultado": "Alguien del colegio se ofrece a anotar."
+      }
+    ]
+  },
+  "escuchar": [
+    "De noche se pone peor.",
+    "Miren, aquí guardamos los residuos.",
+    "Anotamos el color cada día."
+  ],
+  "pistas": [
+    "Muestra de agua",
+    "Tubo oxidado",
+    "Cuaderno del colegio"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Nos están ensuciando el agua!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Nos culpan sin pruebas!"
+    }
+  ],
+  "razones": [
+    "El color cambia de noche",
+    "El tubo está oxidado",
+    "Hay un cuaderno con fechas"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Primero",
+      "opciones": [
+        "Reparar el tubo",
+        "Medir otra vez"
+      ]
+    },
+    {
+      "tema": "Anota",
+      "opciones": [
+        "El colegio",
+        "Las familias"
+      ]
+    },
+    {
+      "tema": "Revisar",
+      "opciones": [
+        "Cada semana",
+        "Cada mes"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El agua baja más clara",
+  "finales": {
+    "abogacia": "Con pruebas y sin acusar a ciegas, el taller reparó su tubo. El agua empezó a aclararse.",
+    "asesoria": "Taller y familias acordaron reparar y medir juntos. El agua empezó a aclararse.",
+    "sector_publico": "Ahora se revisa la quebrada cada mes y todos pueden ver el resultado."
+  }
+}

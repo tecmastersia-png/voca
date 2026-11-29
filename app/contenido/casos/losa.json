@@ -1,0 +1,120 @@
+{
+  "id": "losa",
+  "titulo": "La losa en disputa",
+  "angulo": "Convivencia",
+  "resumen": "Quieren cerrar la losa a las 6 p. m. por el ruido.",
+  "mision": "que unos puedan dormir y otros puedan bailar",
+  "personas": [
+    "El grupo de baile",
+    "La vecina que trabaja de madrugada",
+    "La junta vecinal"
+  ],
+  "introduccion": [
+    {
+      "persona": 2,
+      "dice": "Trabajo de madrugada y el ruido no me deja dormir."
+    },
+    {
+      "persona": 1,
+      "dice": "Ensayamos aquí porque no tenemos otro lugar."
+    },
+    {
+      "persona": 3,
+      "dice": "Si no hay acuerdo, cerramos la losa a las 6."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho también al otro lado",
+        "escena": "escuchar",
+        "resultado": "Te cuentan algo que nadie había dicho."
+      },
+      {
+        "texto": "Mido el ruido una noche",
+        "escena": "investigar",
+        "resultado": "El ruido fuerte dura 40 minutos, no toda la noche."
+      },
+      {
+        "texto": "Junto a todos a conversar",
+        "escena": "reunion",
+        "resultado": "Al inicio discuten. Después aparece una idea."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Un mes después, el ruido vuelve los sábados. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué cambió",
+        "escena": "escuchar",
+        "resultado": "Los sábados llega otro grupo."
+      },
+      {
+        "texto": "Reviso qué días pasa",
+        "escena": "investigar",
+        "resultado": "Pasa dos sábados de cada cuatro."
+      },
+      {
+        "texto": "Ajusto el acuerdo",
+        "escena": "acuerdo",
+        "resultado": "El cambio es pequeño y todos lo firman."
+      }
+    ]
+  },
+  "escuchar": [
+    "Solo ensayamos 40 minutos.",
+    "Me levanto a las 3. El parlante retumba.",
+    "Nadie nos había preguntado."
+  ],
+  "pistas": [
+    "Parlante a todo volumen",
+    "Cartel con horario borrado",
+    "Ventana que no cierra"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Yo necesito dormir!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Y nosotros dónde bailamos!"
+    }
+  ],
+  "razones": [
+    "El ensayo dura 40 minutos",
+    "El problema es el parlante",
+    "Los domingos sí hay fútbol"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Hora",
+      "opciones": [
+        "Hasta las 8",
+        "Hasta las 9"
+      ]
+    },
+    {
+      "tema": "Volumen",
+      "opciones": [
+        "Parlante pequeño",
+        "Sin parlante"
+      ]
+    },
+    {
+      "tema": "Revisar",
+      "opciones": [
+        "En 15 días",
+        "En un mes"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La losa vuelve a encenderse",
+  "finales": {
+    "abogacia": "La losa no se cierra. Quedó un límite de volumen y se respeta el descanso.",
+    "asesoria": "Los dos lados firmaron: hay ensayo, con volumen bajo y hora fija.",
+    "sector_publico": "El barrio tiene una regla clara: la losa es de todos y con el mismo horario."
+  }
+}

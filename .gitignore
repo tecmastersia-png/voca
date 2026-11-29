@@ -1,0 +1,17 @@
+# Claves: nunca al repositorio
+.env
+.env.*
+!.env.example
+# Dependencias y generados
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+.next/
+*.log
+# Sistema
+.DS_Store
+Thumbs.db
+# Data del reto: se descarga con sesión iniciada; no se publica mientras no lo autoricen
+data/manantial-*.csv

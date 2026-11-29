@@ -1,13 +1,13 @@
 # Guía para escribir los casos y las frases
 
-Todo lo que se lee en el juego sobre los casos está en `app/contenido/`. No hace falta tocar el código.
+Todo lo que se lee en el juego sobre los casos está en `app/contenido/social/` y `app/contenido/industria/`. No hace falta tocar el código.
 
 | Archivo | Qué contiene |
 |---|---|
-| `casos/losa.json`, `casos/cel.json`, `casos/agua.json` | Los tres problemas de la isla |
-| `salidas.json` | Los tres caminos de Derecho: Abogacía, Asesoría legal y Sector público |
-| `reunion.json` | Lo que se puede hacer en la reunión y cómo responden |
-| `eko.json` | Cómo saluda Eko, cómo ofrece ayuda y qué dice cuando no hay IA |
+| `social/casos/losa.json`, `social/casos/cel.json`, `social/casos/agua.json` | Los tres problemas de la isla |
+| `social/salidas.json` | Los tres caminos de Derecho: Abogacía, Asesoría legal y Sector público |
+| `social/reunion.json` | Lo que se puede hacer en la reunión y cómo responden |
+| `social/eko.json` | Cómo saluda Eko, cómo ofrece ayuda y qué dice cuando no hay IA |
 
 ## Cómo se cuenta un caso
 1. **`introduccion`**: hablan los tres involucrados. Al terminar, se debe entender qué pasa y por qué no es fácil.
@@ -47,4 +47,10 @@ Si un texto falta o es muy largo, el mensaje dice cuál es y cuántas letras pue
 ## Qué necesitamos primero
 1. Pulir `losa` y `agua`: en la prueba no se entendió bien cómo se llevaron.
 2. Mejorar las opciones de `reunion.json`.
-3. Proponer los tres problemas de la segunda isla (Mecatrónica Automotriz), copiando la estructura de `losa.json`.
+3. Revisar los borradores de Mecatrónica Automotriz y confirmar los nombres de las salidas con la base.
+
+## Isla Industria
+
+Los casos están en `industria/casos/mototaxi.json`, `bus.json` y `carga.json`. Son borradores y llevan `"estado": "borrador"`. Usan el mismo formato y las cinco escenas de la isla social; sus finales corresponden a los identificadores de `industria/salidas.json`. Los nombres de las tres salidas son marcadores configurables en `nombre`: quien revisa debe sustituirlos por las salidas exactas del programa en la base. La reunión y los mensajes de Eko se comparten desde `social/`.
+
+Para comprobar ambas islas, desde la raíz: `node --test app/pruebas/*.mjs`.

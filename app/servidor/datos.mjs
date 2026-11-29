@@ -20,27 +20,29 @@ export function leerCsv(texto) {
 const partes = x => x.split(';').map(s => s.trim()).filter(Boolean);
 
 export function cargarCatalogo(carpeta) {
-  const leer = n => leerCsv(fs.readFileSync(path.join(carpeta, n), 'utf8'));
-  const carreras = leer('manantial-carreras.csv').map(c => ({
+  /* Sin la data del reto, usa filas inventadas y el juego lo avisa. */
+  const ejemplo = !['carreras', 'perfiles'].every(n => fs.existsSync(path.join(carpeta, `manantial-${n}.csv`)));
+  const leer = n => leerCsv(fs.readFileSync(path.join(carpeta, `${ejemplo ? 'ejemplo' : 'manantial'}-${n}.csv`), 'utf8'));
+  const carreras = leer('carreras').map(c => ({
     id: c.id, n: c.nombre, t: c.tipo.startsWith('Programa') ? 't' : 'u', a: c.area, d: Number(c.duracion_anios),
     mn: Number(c.pension_mensual_min_soles_ref), mx: Number(c.pension_mensual_max_soles_ref),
     r: partes(c.requisitos), k: partes(c.cursos_relacionados), i: partes(c.intereses_afines), s: partes(c.salidas_laborales)
   }));
-  const perfiles = leer('manantial-perfiles.csv').map(x => ({
+  const perfiles = leer('perfiles').map(x => ({
     id: x.id, e: x.edad, g: x.grado, c: x.ciudad, i: partes(x.intereses), f: partes(x.fortalezas),
     n: Object.fromEntries(Object.entries(x).filter(([k]) => k.startsWith('nota_')).map(([k, v]) => [k.slice(5), v])),
     b: Number(x.presupuesto_mensual_soles), p: x.preferencia, w: x.preocupacion
   }));
   if (/[<>]/.test(JSON.stringify([carreras, perfiles]))) throw new Error('La data contiene signos no permitidos (< o >).');
-  return { carreras, perfiles };
+  return { carreras, perfiles, ejemplo };
 }
 
 const ESC = { escuchar: 'esc', investigar: 'inv', reunion: 'dia', argumentar: 'arg', acuerdo: 'reg' };
-const SAL = { abogacia: 'abo', asesoria: 'ase', sector_publico: 'pub' };
+const SAL = { abogacia: 'abo', asesoria: 'ase', sector_publico: 'pub', diagnostico: 'diagnostico', mantenimiento: 'mantenimiento', venta: 'venta' };
 export const ESCENAS = Object.keys(ESC);
 
 /* Revisa un caso y devuelve errores en español para quien escribe los textos. */
-export function revisarCaso(c) {
+export function revisarCaso(c, salidas = ['abogacia', 'asesoria', 'sector_publico']) {
   const e = [], d = `Caso "${c?.id ?? '?'}"`;
   const txt = (v, n, max) => { if (typeof v !== 'string' || !v.trim()) e.push(`${d}: falta ${n}.`); else if (v.length > max) e.push(`${d}: ${n} tiene ${v.length} letras; el máximo es ${max}.`); };
   const lista = (v, n, k) => { if (!Array.isArray(v) || v.length !== k) { e.push(`${d}: ${n} debe tener ${k}.`); return false; } return true; };
@@ -51,26 +53,50 @@ export function revisarCaso(c) {
   for (const k of ['entender', 'revisar']) { if (!c[k]) { e.push(`${d}: falta ${k}.`); continue; } txt(c[k].pregunta, `la pregunta de ${k}`, 90); if (lista(c[k].opciones, `opciones de ${k}`, 3)) c[k].opciones.forEach((o, i) => { txt(o.texto, `${k}, opción ${i + 1}`, 44); txt(o.resultado, `${k}, resultado ${i + 1}`, 90); if (!ESC[o.escena]) e.push(`${d}: ${k}, opción ${i + 1}: la escena debe ser ${ESCENAS.join(', ')}.`); }); }
   for (const [k, m] of [['escuchar', 50], ['pistas', 34], ['razones', 44]]) if (lista(c[k], k, 3)) c[k].forEach((x, i) => txt(x, `${k} ${i + 1}`, m));
   if (lista(c.acuerdo, 'acuerdo', 3)) c.acuerdo.forEach((a, i) => { txt(a.tema, `tema ${i + 1} del acuerdo`, 16); if (lista(a.opciones, `opciones del acuerdo ${i + 1}`, 2)) a.opciones.forEach(o => txt(o, `opción del acuerdo ${i + 1}`, 28)); });
-  for (const k of Object.keys(SAL)) txt(c.finales?.[k], `final de ${k}`, 120);
+  for (const k of salidas) txt(c.finales?.[k], `final de ${k}`, 120);
   return e;
 }
 
 export function cargarContenido(carpeta) {
   const j = f => JSON.parse(fs.readFileSync(path.join(carpeta, f), 'utf8'));
-  const casos = fs.readdirSync(path.join(carpeta, 'casos')).filter(f => f.endsWith('.json')).map(f => j('casos/' + f));
-  return { casos, salidas: j('salidas.json'), eko: j('eko.json'), reunion: j('reunion.json') };
+  const isla = nombre => ({
+    casos: fs.readdirSync(path.join(carpeta, nombre, 'casos')).filter(f => f.endsWith('.json')).map(f => j(`${nombre}/casos/${f}`)),
+    salidas: j(`${nombre}/salidas.json`)
+  });
+  return { social: isla('social'), industria: isla('industria'), eko: j('social/eko.json'), reunion: j('social/reunion.json') };
 }
 
-/* Convierte los textos al formato corto que usa el juego. */
-export function paraJuego({ casos, salidas, eko, reunion }, orden = ['losa', 'cel', 'agua']) {
+/* Cada isla conserva sus propios textos y usa los identificadores de sus salidas. */
+export function paraJuego(contenido, carreras = []) {
   const op = o => o.map(x => [x.texto, ESC[x.escena], x.resultado]);
-  const PROB = orden.map(id => casos.find(c => c.id === id)).map(c => ({
-    id: c.id, n: c.titulo, a: c.angulo, s: c.resumen, mi: c.mision, c: c.personas, it: c.introduccion.map(x => [x.persona - 1, x.dice]),
-    q1: c.entender.pregunta, o1: op(c.entender.opciones), q3: c.revisar.pregunta, o3: op(c.revisar.opciones),
-    fin: Object.fromEntries(Object.entries(SAL).map(([k, v]) => [v, c.finales[k]]))
-  }));
-  const SCX = Object.fromEntries(casos.map(c => [c.id, { v: c.escuchar, pt: c.pistas, m: c.reunion.map(x => [x.persona - 1, x.dice]), z: c.razones, a: c.acuerdo.map(a => [a.tema, a.opciones]), w: c.cambio_en_el_barrio }]));
-  const PATHS = salidas.map(p => ({ id: SAL[p.id], n: p.nombre, d: p.descripcion, q: p.pregunta, o: op(p.opciones) }));
-  return { PROB, SCX, PATHS, EKO: eko, MV: reunion.map(r => [r.texto, r.respuesta, r.sube]) };
+  const crear = (clave, orden, area, carrera) => {
+    const { casos, salidas } = contenido[clave];
+    const PROB = orden.map(id => {
+      const c = casos.find(x => x.id === id);
+      if (!c) throw new Error(`Falta el caso ${id} de ${clave}.`);
+      return { id: c.id, n: c.titulo, a: c.angulo, s: c.resumen, mi: c.mision, c: c.personas, it: c.introduccion.map(x => [x.persona - 1, x.dice]), q1: c.entender.pregunta, o1: op(c.entender.opciones), q3: c.revisar.pregunta, o3: op(c.revisar.opciones), fin: Object.fromEntries(salidas.map(x => [SAL[x.id], c.finales[x.id]])) };
+    });
+    const SCX = Object.fromEntries(casos.map(c => [c.id, { v: c.escuchar, pt: c.pistas, m: c.reunion.map(x => [x.persona - 1, x.dice]), z: c.razones, a: c.acuerdo.map(a => [a.tema, a.opciones]), w: c.cambio_en_el_barrio }]));
+    const PATHS = salidas.map(p => ({ id: SAL[p.id], n: p.nombre, d: p.descripcion, q: p.pregunta, o: op(p.opciones) }));
+    const ficha = carreras.find(c => c.n.toLocaleLowerCase('es') === carrera.toLocaleLowerCase('es'));
+    return { PROB, SCX, PATHS, area, carrera, carreraId: ficha?.id || null };
+  };
+  return { ISLAS: { social: crear('social', ['losa','cel','agua'], 'Sociales y comunicación', 'Derecho'), industria: crear('industria', ['mototaxi','bus','carga'], 'Industria', 'Mecatrónica Automotriz') }, EKO: contenido.eko, MV: contenido.reunion.map(r => [r.texto, r.respuesta, r.sube]) };
+}
+export function revisarContenido(cont) {
+  return ['social', 'industria'].flatMap(nombre => {
+    const isla = cont[nombre], salidas = isla.salidas;
+    const errores = [];
+    if (!Array.isArray(salidas) || salidas.length !== 3) return [`Isla ${nombre}: debe haber tres salidas.`];
+    if (new Set(salidas.map(s => s.id)).size !== 3 || salidas.some(s => !SAL[s.id])) errores.push(`Isla ${nombre}: identificadores de salidas inválidos o repetidos.`);
+    salidas.forEach((s, i) => {
+      if (!s.nombre || !s.descripcion || !s.pregunta) errores.push(`Isla ${nombre}: faltan textos en la salida ${i+1}.`);
+      if (JSON.stringify(s).includes('<')) errores.push(`Isla ${nombre}: no uses el signo < en las salidas.`);
+      if (!Array.isArray(s.opciones) || s.opciones.length !== 3 || s.opciones.some(o => !o.texto || !o.resultado || !ESC[o.escena])) errores.push(`Isla ${nombre}: la salida ${i+1} necesita tres opciones con texto, resultado y escena válida.`);
+    });
+    if (isla.casos.length !== 3) errores.push(`Isla ${nombre}: debe haber tres casos.`);
+    if (nombre === 'industria' && isla.casos.some(c => c.estado !== 'borrador')) errores.push('Isla industria: cada caso debe indicar estado borrador.');
+    return errores.concat(isla.casos.flatMap(c => revisarCaso(c, salidas.map(s => s.id))));
+  });
 }
 export const aScript = o => Object.entries(o).map(([k, v]) => `const ${k}=${JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};`).join('\n');

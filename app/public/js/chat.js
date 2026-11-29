@@ -1,18 +1,42 @@
 /* ================= CHAT ================= */
-let chatLog=[],busy=null,lastBot='';
+let chatLog=[],busy=null,lastBot='',pendiente='';
 $('#eko').innerHTML=EI;$('#ci').innerHTML=EI;$('#cv').innerHTML=VI;
 function bubble(t,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e6;return d}
-function resetChat(){if(busy){busy.abort();busy=null}chatLog=[];$('#log').replaceChildren();lastBot=EKO.saludo;bubble(lastBot)}
-function openChat(){$('#nud').hidden=true;document.body.classList.add('talk');$('#chat').hidden=false;$('#ct').textContent=S.topic;if(!$('#log').children.length)resetChat();sug();if(!small())$('#ti').focus()}
+function resetChat(){if(busy){busy.abort();busy=null;chatWait(false);if(!$('#ti').value)$('#ti').value=pendiente;pendiente=''}chatLog=[];$('#log').replaceChildren();lastBot=EKO.saludo;bubble(lastBot)}
+function openChat(){$('#nud').hidden=true;document.body.classList.add('talk');$('#chat').hidden=false;$('#ct').textContent=S.topic;if(!$('#log').children.length)resetChat();sug();if(busy)chatWait(true);if(!small())$('#ti').focus()}
 function closeChat(){document.body.classList.remove('talk');$('#chat').hidden=true;if(spBtn===$('#cv'))stopSay()}
-function sug(){const a=[['¿Qué pensaría el otro lado?','otro'],['¿Qué me falta saber?','falta'],[S.sugs||'¿Así trabaja un abogado?','oficio']];$('#sug').replaceChildren(...a.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>send(q[0],q[1]);return b}))}
-function prep(k,t){if(k)return PREP[k];if(/otr[oa]|lado|vecin|persona/i.test(t))return PREP.otro;if(/falta|saber|prueba|cierto|dato/i.test(t))return PREP.falta;if(/abogad|trabaj|carrera|derecho|profesi/i.test(t))return PREP.oficio;return PREP.duda}
+function sug(){const a=[['¿Qué pensaría el otro lado?','otro'],['¿Qué me falta saber?','falta'],[S.sugs||(islaActiva==='industria'?'¿Qué hace alguien de este taller?':'¿Así trabaja un abogado?'),'oficio']];$('#sug').replaceChildren(...a.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>send(q[0],q[1]);return b}))}
+function prep(k,t){
+  if(!k){if(/otr[oa]|lado|vecin|persona/i.test(t))k='otro';else if(/falta|saber|prueba|cierto|dato/i.test(t))k='falta';else if(/abogad|trabaj|carrera|derecho|profesi|taller|mecatr|mecánic/i.test(t))k='oficio';else k='duda'}
+  if(k==='oficio'&&islaActiva==='industria')return 'En este caso exploras señales, comparas opciones y conversas con el equipo. ¿Qué te gustaría probar?';
+  return PREP[k];
+}
 async function pedir(ruta,cuerpo,signal){const r=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal});const o=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(o.error||'error'),{code:r.status});return o}
-async function send(t,k){
-  t=t.trim();if(!t||busy)return;S.asked=true;bubble(t,true);chatLog.push({role:'user',content:t});const d=bubble('…');d.setAttribute('aria-busy','true');
-  const ac=busy=new AbortController();let r='';
-  try{const o=await pedir('/api/eko',{mensajes:chatLog.slice(-8),contexto:'Tema: '+S.topic+'. '+(S.ctx||'')},ac.signal);r=o.texto}catch(e){if(ac.signal.aborted)return;if(e.code===429)r='Vamos muy rápido. Espera un momento y seguimos.'}
-  if(busy!==ac)return;busy=null;if(!r)r=prep(k,t);
-  d.removeAttribute('aria-busy');d.textContent=r;lastBot=r;chatLog.push({role:'assistant',content:r});$('#log').scrollTop=1e6}
-$('#say').addEventListener('submit',e=>{e.preventDefault();const t=$('#ti').value;$('#ti').value='';send(t)});
+const CRISIS=/suicid|matarme|quitarme la vida|no quiero (seguir )?vivi(r|endo)|(me quiero|quiero|quisiera) morir|no vale la pena vivir|mejor (estar )?muert[oa]|sin mí estarían mejor|nadie me extrañaría|autolesi|lastimarme|hacerme daño|me golpea|me pega|abus[oa]|violar|cortarme|desaparecer para siempre/i;
+const CUIDADO='Lo que cuentas importa más que el juego. Por favor, habla ahora con un adulto de confianza o con un servicio de emergencia de tu zona. No tienes que pasar por esto a solas. ¿Hay alguien cerca a quien puedas avisar?';
+let cuidando=false,avance=false,salir=false;
+function cuidado(texto){
+  if(cuidando)return;cuidando=true;gen++;if(busy){busy.abort();busy=null;chatWait(false)}stopSay();cur=null;clearTimeout(nt);if(AC&&AC.state==='running')AC.suspend().catch(()=>{});if(conf)conf.visible=false;
+  const d=document.createElement('dialog');d.className='cuidado';d.setAttribute('aria-labelledby','cuidado-t');d.innerHTML='<h2 id="cuidado-t">Tomemos una pausa</h2><p></p><div class="row act"><button class="main">Volver cuando quieras</button><button class="chip">Cerrar</button></div>';
+  d.querySelector('p').textContent=texto||CUIDADO;document.body.append(d);d.addEventListener('cancel',e=>e.preventDefault());
+  const b=d.querySelectorAll('button');b[0].onclick=()=>{cuidando=false;d.close();d.remove()};b[1].onclick=()=>{salir=true;location.reload()};d.showModal();b[0].focus();
+}
+function chatWait(v){$('#ti').disabled=v;$('#say button').disabled=v;document.querySelectorAll('#sug button, .chat-retry').forEach(b=>b.disabled=v)}
+addEventListener('beforeunload',e=>{if(avance&&!salir){e.preventDefault();e.returnValue=''}});
+document.addEventListener('click',e=>{if(e.target.closest('#q button, #chat button'))avance=true});
+document.addEventListener('input',e=>{if(e.target.closest('#q, #chat'))avance=true});
+addEventListener('load',()=>{if(!ok){const n=document.createElement('span');n.className='sin3d';n.textContent='Modo sin 3D';document.querySelector('.top').append(n)}});
+async function send(t,k,retry){
+  t=t.trim();if(!t||busy||cuidando)return;if(CRISIS.test(t)){cuidado();return}S.asked=true;
+  let d;if(!retry)document.querySelectorAll('.chat-retry').forEach(b=>b.remove());if(retry){d=retry;d.replaceChildren()}else{bubble(t,true);chatLog.push({role:'user',content:t});d=bubble('')}
+  d.textContent='Pensando…';d.setAttribute('aria-busy','true');chatWait(true);
+  const ac=busy=new AbortController();pendiente=t;let o;
+  try{o=await pedir('/api/eko',{mensajes:chatLog.slice(-8),contexto:'Tema: '+S.topic+'. '+(V.int.length?'Intereses que confirmó: '+V.int.concat(V.game).join(', ')+'. ':'')+(S.ctx||'')},ac.signal)}catch(e){if(ac.signal.aborted)return;o={texto:e.code===429?'Vamos muy rápido. Espera un momento y seguimos.':'',modo:'preparado'}}
+  if(busy!==ac)return;busy=null;pendiente='';chatWait(false);d.removeAttribute('aria-busy');
+  if(o.modo==='cuidado'){const u=d.previousElementSibling;if(u&&u.classList.contains('me'))u.remove();d.remove();chatLog.pop();cuidado(o.texto);return}
+  const r=o.texto||prep(k,t);d.textContent=r;lastBot=r;
+  chatLog.push({role:'assistant',content:r});
+  if(o.modo!=='ia'){const label=document.createElement('small');label.className='chat-meta';label.textContent='Respuesta preparada';d.append(label);const b=document.createElement('button');b.type='button';b.className='chat-retry';b.textContent='Reintentar';b.onclick=()=>{if(busy)return;if(chatLog.at(-1)?.role==='assistant')chatLog.pop();send(t,k,d)};d.append(b)}
+  if(Array.isArray(o.pasos)){const labels=[];if(o.pasos.includes('ver_ficha'))labels.push('Consultó la ficha');if(o.pasos.includes('carreras_por_interes'))labels.push('Consultó la base');labels.forEach(t=>{const l=document.createElement('small');l.className='chat-meta';l.textContent=t;d.append(l)})}$('#log').scrollTop=1e6}
+$('#say').addEventListener('submit',e=>{e.preventDefault();const input=$('#ti'),t=input.value;if(!t.trim()||busy||cuidando)return;if(CRISIS.test(t)){input.value='';cuidado();return}input.value='';send(t)});
 $('#eko').onclick=openChat;$('#cx').onclick=()=>{closeChat();$('#eko').focus()};$('#cv').onclick=e=>say(lastBot,$('#cv'));

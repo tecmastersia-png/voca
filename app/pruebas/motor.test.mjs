@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { cargarCatalogo, cargarContenido, revisarCaso, leerCsv, paraJuego } from '../servidor/datos.mjs';
+import { cargarCatalogo, cargarContenido, revisarCaso, revisarContenido, leerCsv, paraJuego } from '../servidor/datos.mjs';
 const raiz = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const mod = { exports: {} }; new Function('module', fs.readFileSync(path.join(raiz, 'public/js/motor.js'), 'utf8'))(mod);
 const M = mod.exports, carpeta = path.join(raiz, '../data'), hay = fs.existsSync(path.join(carpeta, 'manantial-carreras.csv'));
 const voz = (p, db) => { const T = new Set(db.flatMap(c => c.i)); return { int: p.i.filter(i => T.has(i)), game: [], str: p.f, raw: p.i.filter(i => !T.has(i)), no: [], ask: {}, pref: /universidad/.test(p.p) ? 'u' : /técnico|corta/.test(p.p) ? 't' : '' }; };
 
 test('lee comillas, comas y saltos en un CSV', () => assert.deepEqual(leerCsv('a,b\r\n"x, ""y""",2\n'), [{ a: 'x, "y"', b: '2' }]));
-test('los textos de los casos cumplen el formato', () => { const c = cargarContenido(path.join(raiz, 'contenido')); assert.deepEqual(c.casos.flatMap(revisarCaso), []); assert.equal(paraJuego(c).PROB.length, 3); });
+test('los textos de los casos cumplen el formato', () => { const c = cargarContenido(path.join(raiz, 'contenido')); assert.deepEqual(revisarContenido(c), []); assert.equal(paraJuego(c).ISLAS.social.PROB.length, 3); });
 test('un texto mal escrito se explica en español', () => assert.ok(revisarCaso({ id: 'x' }).some(e => /falta titulo/.test(e))));
 
 test('con la data del reto', { skip: !hay && 'sin CSV del reto en esta máquina' }, async t => {
@@ -26,4 +27,10 @@ test('con la data del reto', { skip: !hay && 'sin CSV del reto en esta máquina'
   await t.test('gemelo: notas, presupuesto, ciudad y familia no cambian los caminos', () => { for (const p of perfiles) { const a = M.tres(db, voz(p, db)).map(x => x.c.id); const b = M.tres(db, { ...voz(p, db), bud: 1, fam: 'que estudie medicina', wor: 'x', ciudad: 'Otra', genero: 'otro', pf: { n: { Matemática: 'C' } } }).map(x => x.c.id); assert.deepEqual(a, b); } });
   await t.test('aunque rechace todo, hay tres para explorar', () => { const v = voz(perfiles[7], db); v.no = db.map(c => c.id); assert.equal(M.tres(db, v).length, 3); });
   await t.test('lo que no le gusta baja y se puede recuperar', () => { const v = voz(perfiles[7], db); v.no = ['C21']; assert.ok(!M.tres(db, v).some(x => x.c.id === 'C21')); v.no = []; assert.equal(M.tres(db, v)[0].c.id, 'C21'); });
+});
+
+test('sin la data del reto funciona con el ejemplo', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'voca-')); for (const n of ['carreras', 'perfiles']) fs.copyFileSync(path.join(carpeta, `ejemplo-${n}.csv`), path.join(tmp, `ejemplo-${n}.csv`));
+  const c = cargarCatalogo(tmp); assert.equal(c.ejemplo, true); assert.ok(c.carreras.every(x => x.s.length === 3 && x.d > 0 && x.n.includes('ejemplo')));
+  for (const p of c.perfiles) assert.equal(new Set(M.tres(c.carreras, voz(p, c.carreras)).map(x => x.c.id)).size, 3);
 });

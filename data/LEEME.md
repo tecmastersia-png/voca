@@ -4,4 +4,4 @@ Los archivos `manantial-carreras.csv` y `manantial-perfiles.csv` **no se suben a
 
 Para trabajar: entrar a https://hackcis.lat/tracks/educacion con la cuenta de la hackathon, descargar ambos archivos y dejarlos aquí con esos nombres.
 
-Pendiente: `ejemplo-carreras.csv`, con filas inventadas y el mismo formato, para que el proyecto también levante sin la data oficial. La app debe avisar cuando use el ejemplo.
+`ejemplo-carreras.csv` y `ejemplo-perfiles.csv` contienen filas **inventadas** con el mismo formato. Si falta la data oficial, la app usa el ejemplo y lo avisa en pantalla.

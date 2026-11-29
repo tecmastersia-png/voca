@@ -1,0 +1,71 @@
+[
+  {
+    "id": "diagnostico",
+    "nombre": "Diagnóstico automotriz",
+    "descripcion": "Buscas la causa antes de cambiar nada",
+    "pregunta": "Te toca encontrar la causa. ¿Cómo empiezas?",
+    "opciones": [
+      {
+        "texto": "Pruebo una cosa a la vez",
+        "escena": "investigar",
+        "resultado": "Descartas dos causas sin gastar."
+      },
+      {
+        "texto": "Pido que me cuenten el momento exacto",
+        "escena": "escuchar",
+        "resultado": "Un detalle pequeño lo cambia todo."
+      },
+      {
+        "texto": "Explico qué sé y qué falta saber",
+        "escena": "argumentar",
+        "resultado": "Te hacen preguntas difíciles. Respondes con pruebas."
+      }
+    ]
+  },
+  {
+    "id": "mantenimiento",
+    "nombre": "Talleres",
+    "descripcion": "Reparas, pruebas y dejas registro",
+    "pregunta": "El taller espera tu plan. ¿Qué propones?",
+    "opciones": [
+      {
+        "texto": "Reviso que no quede nada suelto",
+        "escena": "investigar",
+        "resultado": "Encuentras algo que otro pasó por alto."
+      },
+      {
+        "texto": "Reparto tareas con el equipo",
+        "escena": "reunion",
+        "resultado": "Cada quien sabe qué le toca."
+      },
+      {
+        "texto": "Dejo por escrito cuándo volver",
+        "escena": "acuerdo",
+        "resultado": "Todos firman el plan de control."
+      }
+    ]
+  },
+  {
+    "id": "venta",
+    "nombre": "Concesionarios",
+    "descripcion": "Explicas opciones para decidir bien",
+    "pregunta": "{c} quiere decidir hoy. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto para qué lo necesita",
+        "escena": "escuchar",
+        "resultado": "Descubres que no necesita lo más caro."
+      },
+      {
+        "texto": "Comparo opciones con sus límites",
+        "escena": "argumentar",
+        "resultado": "Agradecen que no escondas nada."
+      },
+      {
+        "texto": "Armo un plan que pueda cumplir",
+        "escena": "acuerdo",
+        "resultado": "Se va con un acuerdo claro."
+      }
+    ]
+  }
+]

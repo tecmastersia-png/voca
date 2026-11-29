@@ -1,0 +1,121 @@
+{
+  "id": "bus",
+  "estado": "borrador",
+  "titulo": "El bus que gasta de más",
+  "angulo": "Consumo",
+  "resumen": "El bus escolar consume más que antes y el colegio quiere cambiarlo.",
+  "mision": "saber por qué gasta tanto antes de gastar más",
+  "personas": [
+    "El chofer del bus",
+    "La directora del colegio",
+    "La practicante del taller"
+  ],
+  "introduccion": [
+    {
+      "persona": 2,
+      "dice": "Es más fácil comprar otro y ya."
+    },
+    {
+      "persona": 1,
+      "dice": "Yo manejo igual que siempre."
+    },
+    {
+      "persona": 3,
+      "dice": "Los datos dicen que algo cambió en marzo."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Viajo con el chofer y le pregunto",
+        "escena": "escuchar",
+        "resultado": "La ruta nueva tiene tres subidas."
+      },
+      {
+        "texto": "Reviso llantas, filtro y cuaderno",
+        "escena": "investigar",
+        "resultado": "Las llantas están bajas desde marzo."
+      },
+      {
+        "texto": "Junto al chofer y a la directora",
+        "escena": "reunion",
+        "resultado": "Dejan de culparse y miran los datos."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Bajó el consumo, pero no tanto como esperaban. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué cambió en la ruta",
+        "escena": "escuchar",
+        "resultado": "Ahora espera con el motor prendido."
+      },
+      {
+        "texto": "Comparo una semana con otra",
+        "escena": "investigar",
+        "resultado": "Los lunes gasta más: va más lleno."
+      },
+      {
+        "texto": "Acuerdo una meta realista",
+        "escena": "acuerdo",
+        "resultado": "Todos entienden qué se puede lograr."
+      }
+    ]
+  },
+  "escuchar": [
+    "Ahora subo tres cuestas que antes no subía.",
+    "El presupuesto se acaba en octubre.",
+    "Desde marzo nadie anotó la presión."
+  ],
+  "pistas": [
+    "Llanta baja",
+    "Filtro lleno de polvo",
+    "Cuaderno con marzo en blanco"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Alguien está manejando mal!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡A mí nadie me preguntó!"
+    }
+  ],
+  "razones": [
+    "El cambio empezó en marzo",
+    "Las llantas estaban bajas",
+    "La ruta nueva tiene subidas"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Primero",
+      "opciones": [
+        "Ajustar lo barato",
+        "Cambiar la ruta"
+      ]
+    },
+    {
+      "tema": "Medir",
+      "opciones": [
+        "Cada semana",
+        "Cada mes"
+      ]
+    },
+    {
+      "tema": "Anotar",
+      "opciones": [
+        "El chofer",
+        "La practicante"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El bus escolar gasta menos",
+  "finales": {
+    "diagnostico": "Los datos separaron tres causas. Se arregló lo barato y el gasto bajó.",
+    "mantenimiento": "El taller dejó una rutina simple que el chofer puede seguir.",
+    "venta": "Mostraste costos y límites. El colegio esperó antes de comprar."
+  }
+}

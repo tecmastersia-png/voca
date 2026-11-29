@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { cargarCatalogo, cargarContenido, paraJuego, revisarCaso, aScript } from './datos.mjs';
+import { cargarCatalogo, cargarContenido, paraJuego, revisarContenido, aScript } from './datos.mjs';
 import { crearEko } from './eko.mjs';
 
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -16,9 +16,9 @@ export function crearServidor(op = {}) {
   const env = op.env ?? process.env;
   const cat = op.catalogo ?? cargarCatalogo(path.resolve(RAIZ, env.CARPETA_DATA || '../data'));
   const cont = op.contenido ?? cargarContenido(path.join(RAIZ, 'contenido'));
-  const errores = cont.casos.flatMap(revisarCaso);
+  const errores = revisarContenido(cont);
   if (errores.length) throw new Error('Textos por corregir:\n' + errores.join('\n'));
-  const datos = aScript({ DB: cat.carreras, PF: cat.perfiles, ...paraJuego(cont) });
+  const datos = aScript({ EJEMPLO: !!cat.ejemplo, DB: cat.carreras, PF: cat.perfiles, ...paraJuego(cont, cat.carreras) });
   const eko = op.eko ?? crearEko({ clave: env.GROQ_API_KEY || '', modelo: env.GROQ_MODELO || 'openai/gpt-oss-120b', carreras: cat.carreras, textos: JSON.stringify(cont) });
   const cubos = new Map(); let dia = '', total = 0;
   const limite = (ip, max = Number(env.LIMITE_MINUTO || 20)) => {

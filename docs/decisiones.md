@@ -36,3 +36,12 @@
 ## 2026-11-29 · Eko con Groq y posible voz con Sol
 - Eko usa Groq (`gpt-oss-120b`, respaldo `gpt-oss-20b` de la misma cuenta). Solo puede nombrar carreras de la base.
 - Sol (buildsol.ai, cupón de la hackatón) sirve para voz y traducción; no reemplaza a Groq. Integración por acordar.
+
+## 2026-11-29 · Voz: por ahora, la del navegador
+- Sol está disponible pero **apagado**: la app no lo llama ni recibe su clave. Se decide cuando el recorrido completo esté sólido.
+- `app/pruebas/secretos.test.mjs` y `.githooks/pre-commit` impiden guardar claves en Git.
+- Cada publicación arranca la versión nueva antes de apagar la anterior (`start-first`), para no cortar el servicio durante la evaluación.
+
+## 2026-11-29 · Segunda isla jugable
+- Se incorpora Industria con Mecatrónica Automotriz como segunda isla, a pedido del equipo; el corte de alcance y la comprobación en un celular real siguen pendientes.
+- Los casos son borradores. Las salidas de Industria son marcadores configurables sujetos a cotejo con la base del reto.

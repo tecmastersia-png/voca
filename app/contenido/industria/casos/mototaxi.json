@@ -1,0 +1,121 @@
+{
+  "id": "mototaxi",
+  "estado": "borrador",
+  "titulo": "La mototaxi que frena tarde",
+  "angulo": "Seguridad",
+  "resumen": "Una mototaxi frena tarde y su dueña la necesita para trabajar mañana.",
+  "mision": "que vuelva a la calle solo cuando sea segura",
+  "personas": [
+    "La dueña de la mototaxi",
+    "El mecánico con más años",
+    "La mamá de un pasajero"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Si no salgo mañana, no gano el día."
+    },
+    {
+      "persona": 2,
+      "dice": "Ya cambié esa pieza. Debería estar bien."
+    },
+    {
+      "persona": 3,
+      "dice": "Mi hijo viaja ahí. Necesito estar tranquila."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho cuándo falla y cuándo no",
+        "escena": "escuchar",
+        "resultado": "Falla solo en bajada y con lluvia."
+      },
+      {
+        "texto": "Busco huellas en la mototaxi",
+        "escena": "investigar",
+        "resultado": "Hay líquido donde no debería haberlo."
+      },
+      {
+        "texto": "Junto a todos antes de tocar nada",
+        "escena": "reunion",
+        "resultado": "Aceptan que hoy no sale a la calle."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "A las dos semanas frena bien, pero suena. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto cuándo empezó el ruido",
+        "escena": "escuchar",
+        "resultado": "Empezó después de lavarla."
+      },
+      {
+        "texto": "Comparo con la primera revisión",
+        "escena": "investigar",
+        "resultado": "Una pieza quedó un poco suelta."
+      },
+      {
+        "texto": "Pongo fecha a la próxima revisión",
+        "escena": "acuerdo",
+        "resultado": "Queda un control cada mes."
+      }
+    ]
+  },
+  "escuchar": [
+    "En bajada y con lluvia casi no responde.",
+    "Cambié la pieza, pero no probé en bajada.",
+    "La otra vez frenó encima del paradero."
+  ],
+  "pistas": [
+    "Gota de líquido en el piso",
+    "Manguera con una grieta",
+    "Cuaderno sin la última revisión"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Mañana tengo que trabajar!"
+    },
+    {
+      "persona": 3,
+      "dice": "¡Y si no frena con mi hijo!"
+    }
+  ],
+  "razones": [
+    "La fuga está a la vista",
+    "Solo falla en bajada",
+    "Un día parada cuesta menos que un choque"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Hoy",
+      "opciones": [
+        "No sale",
+        "Solo prueba en el patio"
+      ]
+    },
+    {
+      "tema": "Prueba",
+      "opciones": [
+        "En bajada",
+        "Con peso"
+      ]
+    },
+    {
+      "tema": "Control",
+      "opciones": [
+        "Cada mes",
+        "Cada quince días"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La mototaxi vuelve con luz verde",
+  "finales": {
+    "diagnostico": "Encontraste la fuga con pruebas. Se cambió la manguera y pasó la bajada.",
+    "mantenimiento": "El taller reparó, probó y anotó cada paso. Ahora hay un control fijo.",
+    "venta": "Explicaste las opciones sin asustar. La dueña eligió sabiendo qué pagaba."
+  }
+}

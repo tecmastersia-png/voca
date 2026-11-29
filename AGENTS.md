@@ -4,7 +4,7 @@ Lee `CLAUDE.md`, `docs/equipo.md` y `docs/guia-textos.md` antes de cambiar algo.
 
 ## Si trabajas con Loribel
 - Rama: `tarea/textos-loribel`. Nunca `main` ni `tarea/app-base`.
-- Edita **solo** `app/contenido/**/*.json`. No cambies claves, estructura ni marcadores como `{c}`; no uses `<`.
+- Edita **solo** `app/contenido/social/**/*.json` o `app/contenido/industria/**/*.json`. No cambies claves, estructura ni marcadores como `{c}`; no uses `<`.
 - No toques `app/public`, `app/servidor`, `app/despliegue`, `data` ni archivos `.env`.
 - Frases cortas, lúdicas y claras para 16 años, español de Perú. Ninguna opción es «la correcta».
 - Nada de leyes, sueldos, universidades ni personas reales. Los casos son ficticios.
@@ -13,7 +13,7 @@ Lee `CLAUDE.md`, `docs/equipo.md` y `docs/guia-textos.md` antes de cambiar algo.
 ## Comprobar antes de guardar
 Desde `app` (necesita Node 22 o superior):
 
-    node --test pruebas/motor.test.mjs
+    node --test pruebas/*.mjs
 
 Sin los CSV del reto, una prueba se omite: es normal. No los busques ni los subas.
 

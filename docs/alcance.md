@@ -1,24 +1,25 @@
-# Alcance (propuesta, por aprobar con Loribel)
+# Alcance
 
-Idea original de Loribel: VOCA, acompañar el descubrimiento vocacional desde primaria. El prototipo se enfoca en lo que pide el reto: 15 a 17 años.
+Aprobado por el equipo el 29-nov-2026. Reemplaza la propuesta inicial.
 
-## Recorrido
-1. **Mentor.** Abre con «¿qué problema del mundo te gustaría resolver?» y pregunta según lo que falta saber: intereses, fortalezas, cursos, presupuesto, preferencia y preocupación.
-2. **«Esto entendí de ti».** El estudiante corrige antes de ver resultados.
-3. **3 caminos** para explorar, distintos entre sí, con al menos un programa técnico cuando encaje.
-4. **Por qué este camino para ti**, y qué podría no encajar.
-5. **Un día en…** Situación breve por camino; su reacción reordena las opciones.
-6. **Pasaporte para la familia.** Una página imprimible, con preguntas para conversar en casa.
+## Qué exige el reto y dónde está
+| Exigencia | Cómo se cumple |
+|---|---|
+| Conversar e identificar intereses y fortalezas | Cuatro preguntas de Eko, lo que hace en el juego y la pregunta que separa caminos |
+| Cruzar con la base | `motor.js` sobre las 40 carreras |
+| Al menos 3 caminos con requisitos, duración y salidas | Pantalla de caminos; si faltan coincidencias, completa con «para explorar» |
+| Explicar en lenguaje simple | Cada «por qué» cita algo confirmado y un dato de la base; también dice qué podría no calzar |
+| Agente de IA | Eko, con herramientas y verificador |
+| Familia | Compartir, adivinar, comparar, acordar y hoja imprimible |
 
-## El agente
-Herramientas previstas: `actualizar_perfil`, `buscar_carreras`, `comparar_caminos`, `verificar_datos`. Decide qué preguntar y cuándo ya sabe suficiente. La búsqueda y los datos mostrados los resuelve código sobre el CSV.
+## Fuera del prototipo
+Otras islas con misiones, cuentas, seguimiento por años, primaria y datos que la base no trae (becas, sueldos, vacantes, universidades).
 
-## Fuera del prototipo (lámina de visión)
-Primaria, VOCA Quest, árbol de talentos, Conecta, Aula, cuentas de usuario y seguimiento por años.
+## Línea de corte
+Lun 30, 10 p. m.: si el recorrido completo no funciona en un celular real, no se agrega la segunda isla.
 
-## Está listo cuando
-- Los 10 perfiles reciben 3 caminos o más, distintos, incluidos P04, P08 y P10.
-- Cada dato mostrado coincide con el CSV (prueba automática).
-- Cada «por qué» cita algo del estudiante.
-- Cambiar una respuesta cambia el resultado.
-- Funciona en celular y levanta en otra máquina siguiendo el README.
+## Listo cuando
+- Los 10 perfiles reciben 3 caminos (prueba automática).
+- Cambiar notas, presupuesto, ciudad o familia no cambia los caminos (prueba automática).
+- El recorrido se completa en celular real y sin IA.
+- Levanta en otra máquina con el README, incluso sin los CSV (datos de ejemplo con aviso).

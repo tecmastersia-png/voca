@@ -21,11 +21,12 @@ services:
     networks: [Tecmastersia]
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8790/salud"]
-      interval: 30s
+      interval: 10s
       timeout: 5s
       retries: 3
     deploy:
       replicas: 1
+      update_config: { order: start-first, failure_action: rollback }
       resources:
         limits: { cpus: "0.50", memory: 256M }
       labels:

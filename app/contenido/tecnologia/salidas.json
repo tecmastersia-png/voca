@@ -1,0 +1,71 @@
+[
+  {
+    "id": "programacion",
+    "nombre": "Programación",
+    "descripcion": "Construyes y corriges por dentro",
+    "pregunta": "Tienes el código abierto. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Busco dónde empieza el error",
+        "escena": "investigar",
+        "resultado": "La causa estaba antes de lo que creías."
+      },
+      {
+        "texto": "Divido el cambio con el equipo",
+        "escena": "reunion",
+        "resultado": "Cada quien toma una parte pequeña."
+      },
+      {
+        "texto": "Explico mi idea antes de escribir",
+        "escena": "argumentar",
+        "resultado": "Te hacen una pregunta que ahorra horas."
+      }
+    ]
+  },
+  {
+    "id": "soporte",
+    "nombre": "Soporte de aplicaciones",
+    "descripcion": "Ayudas a quien la usa cada día",
+    "pregunta": "{c} necesita ayuda ahora. ¿Cómo sigues?",
+    "opciones": [
+      {
+        "texto": "Escucho sin usar palabras raras",
+        "escena": "escuchar",
+        "resultado": "Te muestra un paso que nadie sabía."
+      },
+      {
+        "texto": "Reproduzco el problema",
+        "escena": "investigar",
+        "resultado": "Ahora puedes ver lo mismo que ve."
+      },
+      {
+        "texto": "Dejo pasos claros si vuelve a pasar",
+        "escena": "acuerdo",
+        "resultado": "Guardan tu guía y la comparten."
+      }
+    ]
+  },
+  {
+    "id": "pruebas",
+    "nombre": "Pruebas de software",
+    "descripcion": "Buscas fallas antes que el público",
+    "pregunta": "Tienes una hora antes del estreno. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pruebo lo que nadie probó",
+        "escena": "investigar",
+        "resultado": "Aparece un error justo a tiempo."
+      },
+      {
+        "texto": "Pido a alguien que no lo conoce",
+        "escena": "escuchar",
+        "resultado": "Se pierde donde menos esperabas."
+      },
+      {
+        "texto": "Acuerdo qué no puede fallar",
+        "escena": "acuerdo",
+        "resultado": "El equipo prioriza tres cosas."
+      }
+    ]
+  }
+]

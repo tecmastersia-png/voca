@@ -48,3 +48,6 @@
 
 ## 2026-11-29 · Contexto compartido
 - Cada avance de TecMasters se sube a `tarea/app-base` y a `tarea/textos-loribel`. `docs/estado.md` es el tablero; `docs/buzon-loribel.md`, los pedidos de Loribel.
+
+## 2026-11-29 · Más mundos
+- El equipo decidió avanzar todas las islas. El motor admite cualquier cantidad (`isla.json` + `mundos.js`); los textos nacen como borrador y los perfecciona Loribel. Una isla se publica solo si se jugó completa.

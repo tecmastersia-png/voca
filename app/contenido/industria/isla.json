@@ -1,0 +1,12 @@
+{
+  "orden": 2,
+  "estado": "borrador",
+  "area": "Industria",
+  "carrera": "Mecatrónica Automotriz",
+  "casos": [
+    "mototaxi",
+    "bus",
+    "carga"
+  ],
+  "sugerencia": "¿Qué hace alguien de este taller?"
+}

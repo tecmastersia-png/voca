@@ -56,7 +56,7 @@ function rooms(){
   ['losa','cel','agua'].forEach(k=>{[g[k],h[k]].forEach(o=>scene.add(o))});
 }
 function worldState(){if(!ok)return;
-  if(islaActiva==='industria'){if(taller)PROB.forEach(p=>{taller.antes[p.id].visible=!S.solved[p.id];taller.despues[p.id].visible=!!S.solved[p.id]});return}
+  if(islaActiva!=='social'){if(taller)PROB.forEach(p=>{taller.antes[p.id].visible=!S.solved[p.id];taller.despues[p.id].visible=!!S.solved[p.id]});return}
   PROB.forEach(p=>{fx.b4[p.id].visible=!S.solved[p.id];fx.af[p.id].visible=!!S.solved[p.id]});const c=S.solved.agua?0xffffff:0xb07a3c;fx.wm.color.copy(C(c));fx.fm.color.copy(C(c))}
 function stage(o){S.scene='stage';S.st=Object.assign({t0:tnow,dist:8,h:4.2,ang:0,speak:0},o);orbit=0;zoom=1;if(ok)rings.visible=false}
 function put(room,seats,av){const R0=ROOM[room];cast().forEach((n,i)=>{const s=seats[i];n.position.set(R0[0]+s[0],.09,R0[1]+s[1]);n.userData.goto=null;n.userData.look=null;n.rotation.y=Math.atan2(-s[0],-s[1])});avatar.position.set(R0[0]+av[0],.06,R0[1]+av[1])}
@@ -88,7 +88,7 @@ function pDia(x,done){const D=SC[S.p.id],N=cast();let lv=20,rd=0,used=[];
   cut(()=>{put('com',[[-1,-1.9],[1.05,-1.9],[2.25,-.25]],[-2.2,.35]);const L=new THREE.Vector3(ROOM.com[0],0,ROOM.com[1]-.2);N.forEach(n=>n.userData.look=L);stage({room:1,look:L,dist:8,h:4.3,ang:.12,ty:1.05,mf:1.75});round()})}
 /* Argumentar: elegir y ordenar razones frente al público */
 function pArg(x,done){const D=SC[S.p.id],N=cast(),own=(S.clues[S.p.id]||[]).slice(-2),cards=[...new Set(D.z.concat(own))].slice(0,5),sel=[];
-  const show=()=>{mini(islaActiva==='industria'?'Frente al equipo':'En la sala','Elige dos razones, en el orden en que las dirás.','<div class="opts">'+cards.map((c,i)=>'<button class="opt" data-c="'+i+'" aria-pressed="'+sel.includes(i)+'">'+(sel.includes(i)?'<b>'+(sel.indexOf(i)+1)+'.</b> ':'')+esc(c)+'</button>').join('')+'</div><div class="row act"><button class="main" id="go" '+(sel.length<2?'disabled':'')+'>Hablar</button></div>');
+  const show=()=>{mini(islaActiva!=='social'?'Frente al equipo':'En la sala','Elige dos razones, en el orden en que las dirás.','<div class="opts">'+cards.map((c,i)=>'<button class="opt" data-c="'+i+'" aria-pressed="'+sel.includes(i)+'">'+(sel.includes(i)?'<b>'+(sel.indexOf(i)+1)+'.</b> ':'')+esc(c)+'</button>').join('')+'</div><div class="row act"><button class="main" id="go" '+(sel.length<2?'disabled':'')+'>Hablar</button></div>');
     on('[data-c]',b=>{const i=+b.dataset.c;sel.includes(i)?sel.splice(sel.indexOf(i),1):sel.length<2&&sel.push(i);sfx('pop');Q.querySelectorAll('[data-c]').forEach(q=>{const j=+q.dataset.c;q.setAttribute('aria-pressed',sel.includes(j));q.innerHTML=(sel.includes(j)?'<b>'+(sel.indexOf(j)+1)+'.</b> ':'')+esc(cards[j])});$('#go').disabled=sel.length<2});on('#go',speak);skip(x,done)};
   const speak=()=>{S.note='Dijiste: '+sel.map(s=>cards[s]).join('; ')+'.';el({tag:'En la sala',t:'Te están escuchando',eko:1});sel.forEach((s,j)=>later(()=>{if(!ok)return;clearB();S.st.speak=tnow+2;bub(avatar,cards[s]);sfx('pop');later(()=>{const n=N[j%3];emote(n,j?'!':'?');n.userData.talk=tnow+.8;emote(N[(j+1)%3],'♥')},900)},j*2400));later(()=>{if(ok){clearB();confetti(ROOM.sala[0],2.6,0)}outro(x,done)},5000)};
   if(!ok)return show();

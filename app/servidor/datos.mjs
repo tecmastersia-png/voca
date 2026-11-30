@@ -38,7 +38,9 @@ export function cargarCatalogo(carpeta) {
 }
 
 const ESC = { escuchar: 'esc', investigar: 'inv', reunion: 'dia', argumentar: 'arg', acuerdo: 'reg' };
-const SAL = { abogacia: 'abo', asesoria: 'ase', sector_publico: 'pub', diagnostico: 'diagnostico', mantenimiento: 'mantenimiento', venta: 'venta' };
+/* Solo estas salidas usan un nombre corto; las demás conservan su id. */
+const CORTO = { abogacia: 'abo', asesoria: 'ase', sector_publico: 'pub' };
+const sal = id => CORTO[id] ?? id;
 export const ESCENAS = Object.keys(ESC);
 
 /* Revisa un caso y devuelve errores en español para quien escribe los textos. */
@@ -59,43 +61,47 @@ export function revisarCaso(c, salidas = ['abogacia', 'asesoria', 'sector_public
 
 export function cargarContenido(carpeta) {
   const j = f => JSON.parse(fs.readFileSync(path.join(carpeta, f), 'utf8'));
-  const isla = nombre => ({
-    casos: fs.readdirSync(path.join(carpeta, nombre, 'casos')).filter(f => f.endsWith('.json')).map(f => j(`${nombre}/casos/${f}`)),
-    salidas: j(`${nombre}/salidas.json`)
-  });
-  return { social: isla('social'), industria: isla('industria'), eko: j('social/eko.json'), reunion: j('social/reunion.json') };
+  /* cada carpeta con isla.json es una isla */
+  const islas = {};
+  for (const n of fs.readdirSync(carpeta).filter(n => fs.existsSync(path.join(carpeta, n, 'isla.json')))) {
+    const m = j(`${n}/isla.json`);
+    islas[n] = { ...m, casos: m.casos.map(id => j(`${n}/casos/${id}.json`)), salidas: j(`${n}/salidas.json`), orden_casos: m.casos };
+  }
+  return { islas, eko: j('social/eko.json'), reunion: j('social/reunion.json') };
 }
 
 /* Cada isla conserva sus propios textos y usa los identificadores de sus salidas. */
 export function paraJuego(contenido, carreras = []) {
   const op = o => o.map(x => [x.texto, ESC[x.escena], x.resultado]);
   const crear = (clave, orden, area, carrera) => {
-    const { casos, salidas } = contenido[clave];
+    const { casos, salidas } = contenido.islas[clave];
     const PROB = orden.map(id => {
       const c = casos.find(x => x.id === id);
       if (!c) throw new Error(`Falta el caso ${id} de ${clave}.`);
-      return { id: c.id, n: c.titulo, a: c.angulo, s: c.resumen, mi: c.mision, c: c.personas, it: c.introduccion.map(x => [x.persona - 1, x.dice]), q1: c.entender.pregunta, o1: op(c.entender.opciones), q3: c.revisar.pregunta, o3: op(c.revisar.opciones), fin: Object.fromEntries(salidas.map(x => [SAL[x.id], c.finales[x.id]])) };
+      return { id: c.id, n: c.titulo, a: c.angulo, s: c.resumen, mi: c.mision, c: c.personas, it: c.introduccion.map(x => [x.persona - 1, x.dice]), q1: c.entender.pregunta, o1: op(c.entender.opciones), q3: c.revisar.pregunta, o3: op(c.revisar.opciones), fin: Object.fromEntries(salidas.map(x => [sal(x.id), c.finales[x.id]])) };
     });
     const SCX = Object.fromEntries(casos.map(c => [c.id, { v: c.escuchar, pt: c.pistas, m: c.reunion.map(x => [x.persona - 1, x.dice]), z: c.razones, a: c.acuerdo.map(a => [a.tema, a.opciones]), w: c.cambio_en_el_barrio }]));
-    const PATHS = salidas.map(p => ({ id: SAL[p.id], n: p.nombre, d: p.descripcion, q: p.pregunta, o: op(p.opciones) }));
+    const PATHS = salidas.map(p => ({ id: sal(p.id), n: p.nombre, d: p.descripcion, q: p.pregunta, o: op(p.opciones) }));
     const ficha = carreras.find(c => c.n.toLocaleLowerCase('es') === carrera.toLocaleLowerCase('es'));
     return { PROB, SCX, PATHS, area, carrera, carreraId: ficha?.id || null };
   };
-  return { ISLAS: { social: crear('social', ['losa','cel','agua'], 'Sociales y comunicación', 'Derecho'), industria: crear('industria', ['mototaxi','bus','carga'], 'Industria', 'Mecatrónica Automotriz') }, EKO: contenido.eko, MV: contenido.reunion.map(r => [r.texto, r.respuesta, r.sube]) };
+  const ISLAS = {};
+  for (const [k, v] of Object.entries(contenido.islas).sort((a, b) => a[1].orden - b[1].orden)) ISLAS[k] = { ...crear(k, v.orden_casos, v.area, v.carrera), borrador: v.estado === 'borrador', sug: v.sugerencia || '' };
+  return { ISLAS, EKO: contenido.eko, MV: contenido.reunion.map(r => [r.texto, r.respuesta, r.sube]) };
 }
 export function revisarContenido(cont) {
-  return ['social', 'industria'].flatMap(nombre => {
-    const isla = cont[nombre], salidas = isla.salidas;
+  return Object.keys(cont.islas).flatMap(nombre => {
+    const isla = cont.islas[nombre], salidas = isla.salidas;
     const errores = [];
     if (!Array.isArray(salidas) || salidas.length !== 3) return [`Isla ${nombre}: debe haber tres salidas.`];
-    if (new Set(salidas.map(s => s.id)).size !== 3 || salidas.some(s => !SAL[s.id])) errores.push(`Isla ${nombre}: identificadores de salidas inválidos o repetidos.`);
+    if (new Set(salidas.map(s => s.id)).size !== 3 || salidas.some(s => !/^[a-z_]{3,30}$/.test(s.id ?? ''))) errores.push(`Isla ${nombre}: identificadores de salidas inválidos o repetidos.`);
     salidas.forEach((s, i) => {
       if (!s.nombre || !s.descripcion || !s.pregunta) errores.push(`Isla ${nombre}: faltan textos en la salida ${i+1}.`);
       if (JSON.stringify(s).includes('<')) errores.push(`Isla ${nombre}: no uses el signo < en las salidas.`);
       if (!Array.isArray(s.opciones) || s.opciones.length !== 3 || s.opciones.some(o => !o.texto || !o.resultado || !ESC[o.escena])) errores.push(`Isla ${nombre}: la salida ${i+1} necesita tres opciones con texto, resultado y escena válida.`);
     });
     if (isla.casos.length !== 3) errores.push(`Isla ${nombre}: debe haber tres casos.`);
-    if (nombre === 'industria' && isla.casos.some(c => c.estado !== 'borrador')) errores.push('Isla industria: cada caso debe indicar estado borrador.');
+    if (!isla.area || !isla.carrera || !Number.isFinite(isla.orden)) errores.push(`Isla ${nombre}: a isla.json le falta area, carrera u orden.`);
     return errores.concat(isla.casos.flatMap(c => revisarCaso(c, salidas.map(s => s.id))));
   });
 }

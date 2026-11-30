@@ -1,0 +1,121 @@
+{
+  "id": "biblioteca",
+  "estado": "borrador",
+  "titulo": "La app que se cae",
+  "angulo": "Confianza",
+  "resumen": "La app de la biblioteca se cae justo en época de exámenes.",
+  "mision": "que cualquiera pueda reservar un libro sin sufrir",
+  "personas": [
+    "La estudiante apurada",
+    "El bibliotecario",
+    "La chica que programó la app"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Reservé tres veces y me borró todo."
+    },
+    {
+      "persona": 2,
+      "dice": "Yo volví al cuaderno. Es más seguro."
+    },
+    {
+      "persona": 3,
+      "dice": "En mi computadora funciona bien."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pido que me muestren cómo la usan",
+        "escena": "escuchar",
+        "resultado": "Todos tocan el botón dos veces."
+      },
+      {
+        "texto": "Reviso qué pasó antes de caerse",
+        "escena": "investigar",
+        "resultado": "Siempre falla cuando entran muchos juntos."
+      },
+      {
+        "texto": "Junto a quien usa y a quien programa",
+        "escena": "reunion",
+        "resultado": "Por fin hablan del mismo problema."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya no se cae, pero pocos la usan. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto por qué volvieron al cuaderno",
+        "escena": "escuchar",
+        "resultado": "No confían en que se guarde."
+      },
+      {
+        "texto": "Miro en qué paso se van",
+        "escena": "investigar",
+        "resultado": "Se van en un formulario larguísimo."
+      },
+      {
+        "texto": "Acuerdo qué quitar",
+        "escena": "acuerdo",
+        "resultado": "Quedan solo tres pasos."
+      }
+    ]
+  },
+  "escuchar": [
+    "Toco de nuevo porque no sé si cargó.",
+    "El cuaderno nunca se apaga.",
+    "No probé con cien personas a la vez."
+  ],
+  "pistas": [
+    "Botón sin respuesta",
+    "Mensaje de error raro",
+    "Cuaderno de reservas"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Perdí mi libro por tu app!"
+    },
+    {
+      "persona": 3,
+      "dice": "¡Nadie me avisó que fallaba!"
+    }
+  ],
+  "razones": [
+    "Falla cuando entran muchos",
+    "El botón no avisa que cargó",
+    "El cuaderno aún salva el día"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Primero",
+      "opciones": [
+        "Avisar que carga",
+        "Evitar doble toque"
+      ]
+    },
+    {
+      "tema": "Probar",
+      "opciones": [
+        "Con un salón",
+        "Con dos salones"
+      ]
+    },
+    {
+      "tema": "Respaldo",
+      "opciones": [
+        "Cuaderno",
+        "Copia diaria"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La biblioteca presta con luz verde",
+  "finales": {
+    "programacion": "Arreglaste la causa y dejaste el código más claro.",
+    "soporte": "La gente sabe qué hacer y a quién avisar si algo falla.",
+    "pruebas": "Lo probaste como lo usa la gente, no como debería usarse."
+  }
+}

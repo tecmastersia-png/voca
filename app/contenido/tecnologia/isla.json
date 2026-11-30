@@ -1,0 +1,12 @@
+{
+  "orden": 4,
+  "estado": "borrador",
+  "area": "Tecnología",
+  "carrera": "Desarrollo de Software",
+  "casos": [
+    "biblioteca",
+    "bodega",
+    "colores"
+  ],
+  "sugerencia": "¿Así trabaja quien hace software?"
+}

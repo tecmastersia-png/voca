@@ -1,0 +1,121 @@
+{
+  "id": "panaderia",
+  "estado": "borrador",
+  "titulo": "La marca que se parece",
+  "angulo": "Identidad",
+  "resumen": "Una panadería nueva se parece demasiado a la de enfrente.",
+  "mision": "que la panadería tenga voz propia",
+  "personas": [
+    "La panadera nueva",
+    "El panadero de enfrente",
+    "La clienta confundida"
+  ],
+  "introduccion": [
+    {
+      "persona": 3,
+      "dice": "Entré aquí pensando que era la otra."
+    },
+    {
+      "persona": 2,
+      "dice": "Ese dibujo es casi el mío."
+    },
+    {
+      "persona": 1,
+      "dice": "Yo solo quería algo bonito."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué hace único su pan",
+        "escena": "escuchar",
+        "resultado": "Usa la receta de su abuela, de Cusco."
+      },
+      {
+        "texto": "Comparo los dos letreros",
+        "escena": "investigar",
+        "resultado": "Mismo color, misma forma, misma letra."
+      },
+      {
+        "texto": "Los junto antes de pelear",
+        "escena": "reunion",
+        "resultado": "Se enteran de que aman lo mismo."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "La marca gusta, pero no se lee de lejos. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto a quien pasa",
+        "escena": "escuchar",
+        "resultado": "De noche no se entiende nada."
+      },
+      {
+        "texto": "La miro desde la esquina",
+        "escena": "investigar",
+        "resultado": "La letra es muy delgada."
+      },
+      {
+        "texto": "Acuerdo cambios pequeños",
+        "escena": "acuerdo",
+        "resultado": "Queda igual de linda y se lee."
+      }
+    ]
+  },
+  "escuchar": [
+    "Mi abuela marcaba el pan con una estrella.",
+    "Tardé años en que me reconozcan.",
+    "Yo busco por el color."
+  ],
+  "pistas": [
+    "Letrero casi igual",
+    "Molde con una estrella",
+    "Servilleta con dibujos"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Me estás copiando!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Ni siquiera lo había visto!"
+    }
+  ],
+  "razones": [
+    "La estrella solo es de ella",
+    "Hoy la gente se confunde",
+    "Dos marcas distintas ganan ambas"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Símbolo",
+      "opciones": [
+        "La estrella",
+        "El horno"
+      ]
+    },
+    {
+      "tema": "Color",
+      "opciones": [
+        "Amarillo",
+        "Azul"
+      ]
+    },
+    {
+      "tema": "Probar",
+      "opciones": [
+        "En la bolsa",
+        "En el letrero"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "Cada panadería tiene su estilo",
+  "finales": {
+    "marca": "Su marca nació de su historia y ya nadie se confunde.",
+    "digital": "Se ve bien en el letrero, la bolsa y el celular.",
+    "ilustracion": "La estrella de la abuela ahora se reconoce de lejos."
+  }
+}

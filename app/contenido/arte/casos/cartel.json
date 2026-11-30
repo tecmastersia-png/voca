@@ -1,0 +1,121 @@
+{
+  "id": "cartel",
+  "estado": "borrador",
+  "titulo": "La salida que confunde",
+  "angulo": "Claridad",
+  "resumen": "En el simulacro, la mitad del salón salió por otro lado.",
+  "mision": "que cualquiera encuentre la salida sin pensar",
+  "personas": [
+    "El alumno nuevo",
+    "La brigadista",
+    "El director"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Vi tres flechas y seguí la más grande."
+    },
+    {
+      "persona": 2,
+      "dice": "Yo gritaba y nadie me oía."
+    },
+    {
+      "persona": 3,
+      "dice": "Gastamos mucho en esos carteles."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pido que recorran lo que hicieron",
+        "escena": "escuchar",
+        "resultado": "Todos dudaron en la misma esquina."
+      },
+      {
+        "texto": "Camino la ruta mirando señales",
+        "escena": "investigar",
+        "resultado": "Dos flechas apuntan a lados opuestos."
+      },
+      {
+        "texto": "Junto a brigada y dirección",
+        "escena": "reunion",
+        "resultado": "Aceptan que bonito no basta."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ahora salen bien, menos los más pequeños. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Juego la ruta con ellos",
+        "escena": "escuchar",
+        "resultado": "No alcanzan a ver las señales altas."
+      },
+      {
+        "texto": "Mido a qué altura miran",
+        "escena": "investigar",
+        "resultado": "Necesitan una guía en el piso."
+      },
+      {
+        "texto": "Acuerdo una guía para todos",
+        "escena": "acuerdo",
+        "resultado": "Hay señales arriba y en el piso."
+      }
+    ]
+  },
+  "escuchar": [
+    "Me asusté y no leí nada.",
+    "El dibujo se tapa con la puerta.",
+    "Elegimos los colores del colegio."
+  ],
+  "pistas": [
+    "Flechas cruzadas",
+    "Cartel detrás de la puerta",
+    "Huellas en otra dirección"
+  ],
+  "reunion": [
+    {
+      "persona": 3,
+      "dice": "¡Costaron caro!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Pero no funcionaron!"
+    }
+  ],
+  "razones": [
+    "Dos flechas se contradicen",
+    "Con susto nadie lee",
+    "Una guía en el piso se ve siempre"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Señal",
+      "opciones": [
+        "Una sola flecha",
+        "Línea en el piso"
+      ]
+    },
+    {
+      "tema": "Altura",
+      "opciones": [
+        "A los ojos",
+        "También abajo"
+      ]
+    },
+    {
+      "tema": "Probar",
+      "opciones": [
+        "Sin avisar",
+        "Con los chicos"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La salida se entiende de un vistazo",
+  "finales": {
+    "marca": "Todo el colegio usa el mismo sistema y se reconoce.",
+    "digital": "El mapa del celular y las señales dicen lo mismo.",
+    "ilustracion": "Los dibujos se entienden sin leer ni una palabra."
+  }
+}

@@ -118,3 +118,9 @@ details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;
 .tile svg{width:54px;height:54px}@media(max-width:819px){.tile svg{width:50px;height:50px}.tiles{gap:8px;margin:2px 0 8px}}
 @media(max-width:819px){#q>.act:has(.main){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#q>.act:has(.main)>*{flex:none}#q>.act:has(.main)::-webkit-scrollbar{display:none}}
 #q>.act:has(.main){flex-shrink:0}
+
+/* elegir isla */
+.isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:none}@media(min-width:820px){.isles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.isle{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:2px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:20px;background:color-mix(in srgb,var(--c) 7%,#fff);text-align:center;min-height:132px;transition:transform .16s}
+.isle b{font-size:15px;line-height:1.15}.isle small{font-size:13px;color:var(--ink2,#44557f);line-height:1.15}.isle:active{transform:scale(.97)}@media(hover:hover){.isle:hover{transform:translateY(-2px);border-color:var(--c)}}
+.dots3{display:flex;gap:5px;margin-top:auto;padding-top:4px}.dots3 i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c)}.dots3 i.f{background:var(--c)}

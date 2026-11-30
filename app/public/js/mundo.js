@@ -1,5 +1,5 @@
 /* ---------- mundo ---------- */
-let socialMundo, socialNpcs, socialObst, socialOcc, taller=null;
+let socialMundo, socialNpcs, socialObst, socialOcc, taller=null, tallerId='';
 function build(){
   R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,small()?1.6:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.86;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   scene=new THREE.Scene();scene.fog=new THREE.Fog(C(0xbcc6ff),100,250);cam=new THREE.PerspectiveCamera(38,1,.3,900);clock=new THREE.Clock();
@@ -88,7 +88,7 @@ function build(){
   P('cel',6.2,5.6,-2.6,{skin:0xf0c6a0,hair:'largo',top:0x7448ff,hairC:0x3a1f14});P('cel',5.3,2.5,-.6,{skin:0x9a5f3c,hair:'corto',top:0xff6d4a});P('cel',3.2,3.1,.9,{skin:0x6b3f29,hair:'rizos',top:0x2c9c86,acc:'gorra'});
   P('agua',-6.1,-4.4,.5,{skin:0xb9784f,hair:'trenzas',top:0x23b59a});P('agua',-6.7,-2.4,1.2,{skin:0xe0ac85,hair:'corto',top:0x5a7896,acc:'gorra'});P('agua',-3.2,-4.4,-.5,{skin:0x8a4f2f,hair:'mono',top:0xffb545,acc:'lentes'});
   Object.keys(npcs).forEach(k=>npcs[k].forEach(n=>{n.userData.home=[n.position.x,n.position.z,n.rotation.y]}));
-  socialNpcs=npcs;socialObst=obst;socialOcc=occ;ISLAS.social.personajes=npcs;
+  socialNpcs=npcs;socialObst=obst;socialOcc=occ;
   rings=tor(.55,.05,new THREE.MeshBasicMaterial({color:C(0xffc53d)}),0,.1,0);rings.rotation.x=Math.PI/2;rings.visible=false;scene.add(rings);
   PROB.forEach((p,i)=>{const g=new THREE.Group(),c=[0x2563ff,0xff6d4a,0x12b5a0][i];const r=tor(.8,.07,new THREE.MeshBasicMaterial({color:C(c)}),0,.12,0);r.rotation.x=Math.PI/2;const bm=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,3.6,32,1,true),new THREE.MeshBasicMaterial({color:C(c),transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));bm.position.y=1.8;const d=me(new THREE.OctahedronGeometry(.3,0),mat(c,{roughness:.2,metalness:.2,emissive:C(c),emissiveIntensity:.35}),0,3.1,0);g.add(r,bm,d);g.position.set(p.at[0],0,p.at[1]);g.userData={d,bm};scene.add(g);marks.push(g)});
   eko=robot();scene.add(eko);dressUp();avatar.position.set(0,.06,7);
@@ -97,26 +97,21 @@ function build(){
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,input'))return;keys[e.key.toLowerCase()]=1});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 }
 
-const GENTE={
-  mototaxi:[{skin:0x8a4f2f,hair:'trenzas',hairC:0x1d1411,acc:'nada',top:0xff8a3d},{skin:0xb9784f,hair:'corto',hairC:0x8d8d98,acc:'lentes',top:0x2c6f8f},{skin:0xe0ac85,hair:'largo',hairC:0x5b3620,acc:'nada',top:0xff5f8f}],
-  bus:[{skin:0xb9784f,hair:'corto',hairC:0x1d1411,acc:'gorra',top:0xffb545},{skin:0xe0ac85,hair:'mono',hairC:0x1d1411,acc:'lentes',top:0x7448ff},{skin:0x5a3220,hair:'rizos',hairC:0x1d1411,acc:'nada',top:0x23b59a}],
-  carga:[{skin:0xe0ac85,hair:'mono',hairC:0x5b3620,acc:'audífonos',top:0x2f6bff},{skin:0x8a4f2f,hair:'corto',hairC:0x1d1411,acc:'nada',top:0x2c9c86},{skin:0xf4cfae,hair:'sin',hairC:0x8d8d98,acc:'lentes',top:0xc98b3a}]};
 function cambiarMundo(id){
   if(!ok)return;
   socialMundo.visible=id==='social';
-  if(taller && id!=='industria'){
+  if(taller && id!==tallerId){
     scene.remove(taller.g);Object.values(npcs).flat().forEach(n=>{scene.remove(n);soltar(n)});
     // Las mallas horneadas son propias; las geometr?as y materiales de las piezas proceden de cach?s compartidas.
     taller.g.traverse(o=>{if(!o.isMesh)return;if(!Object.values(gc).includes(o.geometry))o.geometry.dispose();if(!Object.values(mc).includes(o.material))o.material.dispose()});
-    taller=null;ISLAS.industria.personajes=null;
+    taller=null;tallerId='';
   }
   if(id==='social'){npcs=socialNpcs;obst=socialObst;occ=socialOcc}
   else {
     if(!taller){
-      taller=construirTaller();scene.add(taller.g);npcs={};
-      Object.entries(taller.npc).forEach(([k,lista])=>{npcs[k]=lista.map(([x,z,r],i)=>{const n=person(GENTE[k][i]);n.position.set(x,.09,z);n.rotation.y=r;n.userData.home=[x,z,r];scene.add(n);return n})});
-      ISLAS.industria.personajes=npcs;
-      Object.keys(taller.at).forEach(k=>ISLAS.industria.POS[k]={at:taller.at[k],cam:0,pistas:taller.pistas[k]});posicionesIsla('industria');
+      taller=MUNDOS[id].construir();tallerId=id;scene.add(taller.g);npcs={};
+      Object.entries(taller.npc).forEach(([k,lista])=>{npcs[k]=lista.map(([x,z,r],i)=>{const n=person(MUNDOS[id].gente[k][i]);n.position.set(x,.09,z);n.rotation.y=r;n.userData.home=[x,z,r];scene.add(n);return n})});
+      Object.keys(taller.at).forEach(k=>ISLAS[id].POS[k]={at:taller.at[k],cam:0,pistas:taller.pistas[k]});posicionesIsla(id);
     }
     obst=taller.obst;occ=taller.occ;
   }
@@ -167,7 +162,7 @@ function frame(){
   eko.visible=!gates.length;const la=Math.atan2(cam.position.x-eko.position.x,cam.position.z-eko.position.z);eko.rotation.y+=(Math.atan2(Math.sin(la-eko.rotation.y),Math.cos(la-eko.rotation.y)))*.1;eko.userData.b.rotation.z=calm?0:Math.sin(t*1.3)*.07;const bl=(t%3.6)<.13?.12:1.35;eko.userData.eyes.forEach(e=>e.scale.y=bl);eko.userData.mo.scale.y=speaking?.5+Math.abs(Math.sin(t*13))*1.1:1;eko.userData.fl.scale.y=.85+Math.sin(t*17)*.15;
   marks.forEach((m,i)=>{const p=PROB[i];m.visible=S.scene==='isle'||S.scene==='map';if(!calm){m.userData.d.rotation.y=t*1.4;m.userData.d.position.y=3.1+Math.sin(t*2+i)*.15}m.userData.bm.material.opacity=S.solved[p.id]?.06:.16+.06*Math.sin(t*2.4+i)});
   if(rings.visible&&!calm)rings.scale.setScalar(1+.08*Math.sin(t*4));
-  if(taller && islaActiva==='industria')taller.anim(t,dt);
+  if(taller && islaActiva===tallerId)taller.anim(t,dt);
   if(!calm){water.forEach(w=>w.offset.y-=dt*.5);smoke.forEach(m=>{const k=(t*.16+m.userData.o)%1;m.position.set(-9.55+k*.9,3.5+k*2.2,-7.1-k*.5);m.scale.setScalar(.5+k*1.6);m.material.opacity=.5*(1-k)});AREAS.forEach((a,i)=>a.g.position.y=a.g.userData.y+Math.sin(t*.5+i)*.25);build.cl.forEach((c,i)=>c.position.x+=Math.sin(t*.05+i)*.008)}
   let gx,gy,gz,tx,ty,tz;
   if(S.scene==='avatar'&&gates.length){const d=(small()?16.5:10.5)*zoom;[tx,ty,tz]=[0,1.95,9.3];[gx,gy,gz]=[0,2.5,9.3+d]}
@@ -186,5 +181,5 @@ function mv(x,z,dt){const A=avatar.position;A.x+=x*3.6*dt;A.z+=z*3.6*dt;obst.for
 const PB=[];
 function mkPins(){PROB.forEach((p,i)=>{const b=document.createElement('button');b.className='pin p';b.onclick=()=>S.scene==='isle'?pickProb(PROB[i]):isle();$('#pins').append(b);PB.push([b,()=>new THREE.Vector3(PROB[i].at[0],4,PROB[i].at[1]),()=>S.scene==='isle'&&(!small()),()=>{b.textContent=(S.solved[p.id]?'✓ ':'')+p.n;b.classList.toggle('done',!!S.solved[p.id])}])});
   const z=document.createElement('button');z.className='pin p';z.textContent='Sociales y comunicación';z.onclick=()=>elegirIsla('social');$('#pins').append(z);PB.push([z,()=>new THREE.Vector3(0,8.4,-4),()=>S.scene==='map',()=>{}]);
-  AREAS.forEach(a=>{const b=document.createElement('button');b.className='pin';b.textContent=a[0];b.onclick=()=>a[0]==='Industria'?elegirIsla('industria'):toast('La isla '+a[0]+' todavía no tiene misiones.');$('#pins').append(b);PB.push([b,()=>a.g.position.clone().add(new THREE.Vector3(0,6,0)),()=>S.scene==='map'&&!small(),()=>{}])})}
+  AREAS.forEach(a=>{const b=document.createElement('button');b.className='pin';b.textContent=a[0];b.onclick=()=>islaDeArea(a[0])?elegirIsla(islaDeArea(a[0])):toast('La isla '+a[0]+' todavía no tiene misiones.');$('#pins').append(b);PB.push([b,()=>a.g.position.clone().add(new THREE.Vector3(0,6,0)),()=>S.scene==='map'&&!small(),()=>{}])})}
 function pins(){BB.forEach(b=>{const v=b.o.position?b.o.position.clone():b.o.clone();v.y+=b.dy;v.project(cam);const hw=b.el.offsetWidth/2+8;b.el.style.visibility=v.z>1?'hidden':'';b.el.style.left=Math.max(hw,Math.min(innerWidth-hw,(v.x*.5+.5)*innerWidth))+'px';b.el.style.top=Math.max((small()?98:50)+b.el.offsetHeight,Math.min(Q.getBoundingClientRect().top>200?Q.getBoundingClientRect().top-12:innerHeight,(-v.y*.5+.5)*innerHeight))+'px'});PB.forEach(p=>{if(!p[2]()){p[0].hidden=true;return}const v=p[1]().project(cam);const off=v.z>1||Math.abs(v.x)>.98||v.y>.86||v.y<-.95;p[0].hidden=off;if(off)return;p[3]();const hw=p[0].offsetWidth/2+8;p[0].style.left=Math.max(hw,Math.min(innerWidth-hw,(v.x*.5+.5)*innerWidth))+'px';p[0].style.top=Math.max(112,(-v.y*.5+.5)*innerHeight)+'px'})}

@@ -5,10 +5,10 @@ function bubble(t,me){const d=document.createElement('div');d.className='m'+(me?
 function resetChat(){if(busy){busy.abort();busy=null;chatWait(false);if(!$('#ti').value)$('#ti').value=pendiente;pendiente=''}chatLog=[];$('#log').replaceChildren();lastBot=EKO.saludo;bubble(lastBot)}
 function openChat(){$('#nud').hidden=true;document.body.classList.add('talk');$('#chat').hidden=false;$('#ct').textContent=S.topic;if(!$('#log').children.length)resetChat();sug();if(busy)chatWait(true);if(!small())$('#ti').focus()}
 function closeChat(){document.body.classList.remove('talk');$('#chat').hidden=true;if(spBtn===$('#cv'))stopSay()}
-function sug(){const a=[['¿Qué pensaría el otro lado?','otro'],['¿Qué me falta saber?','falta'],[S.sugs||(islaActiva==='industria'?'¿Qué hace alguien de este taller?':'¿Así trabaja un abogado?'),'oficio']];$('#sug').replaceChildren(...a.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>send(q[0],q[1]);return b}))}
+function sug(){const a=[['¿Qué pensaría el otro lado?','otro'],['¿Qué me falta saber?','falta'],[S.sugs||(ISLAS[islaActiva].sug||'¿Así se trabaja en '+ISLAS[islaActiva].carrera+'?'),'oficio']];$('#sug').replaceChildren(...a.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>send(q[0],q[1]);return b}))}
 function prep(k,t){
   if(!k){if(/otr[oa]|lado|vecin|persona/i.test(t))k='otro';else if(/falta|saber|prueba|cierto|dato/i.test(t))k='falta';else if(/abogad|trabaj|carrera|derecho|profesi|taller|mecatr|mecánic/i.test(t))k='oficio';else k='duda'}
-  if(k==='oficio'&&islaActiva==='industria')return 'En este caso exploras señales, comparas opciones y conversas con el equipo. ¿Qué te gustaría probar?';
+  if(k==='oficio'&&islaActiva!=='social')return 'En este caso escuchas, comparas opciones y trabajas con un equipo. ¿Qué te gustaría probar?';
   return PREP[k];
 }
 async function pedir(ruta,cuerpo,signal){const r=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal});const o=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(o.error||'error'),{code:r.status});return o}

@@ -1,0 +1,121 @@
+{
+  "id": "recreo",
+  "estado": "borrador",
+  "titulo": "El recreo que marea",
+  "angulo": "Prevención",
+  "resumen": "En el recreo varios alumnos se sienten mal por el calor.",
+  "mision": "que todos puedan jugar sin sentirse mal",
+  "personas": [
+    "La delegada del salón",
+    "El profesor de deporte",
+    "La señora del kiosco"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Tres compañeros tuvieron que sentarse."
+    },
+    {
+      "persona": 2,
+      "dice": "Si suspendo, se quejan. Si sigo, también."
+    },
+    {
+      "persona": 3,
+      "dice": "Se acaba el agua antes del segundo recreo."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho a quienes se sintieron mal",
+        "escena": "escuchar",
+        "resultado": "Todos jugaban al mediodía, sin sombra."
+      },
+      {
+        "texto": "Recorro el patio y mido la sombra",
+        "escena": "investigar",
+        "resultado": "Solo hay una franja y está cerrada."
+      },
+      {
+        "texto": "Junto a la delegada y al profe",
+        "escena": "reunion",
+        "resultado": "Cambian el problema por una idea."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya nadie se marea, pero extrañan jugar. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué extrañan",
+        "escena": "escuchar",
+        "resultado": "Quieren la cancha, aunque sea un rato."
+      },
+      {
+        "texto": "Comparo las horas del patio",
+        "escena": "investigar",
+        "resultado": "A primera hora hay más sombra."
+      },
+      {
+        "texto": "Armo un horario con todos",
+        "escena": "acuerdo",
+        "resultado": "Juegan temprano y descansan al mediodía."
+      }
+    ]
+  },
+  "escuchar": [
+    "A las doce el piso quema.",
+    "No tengo dónde hacer la clase.",
+    "El bebedero está malogrado."
+  ],
+  "pistas": [
+    "Bebedero seco",
+    "Franja de sombra cerrada",
+    "Gorras olvidadas"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡No puedo quitarles el recreo!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Tampoco puede hacernos mal!"
+    }
+  ],
+  "razones": [
+    "Pasa al mediodía y sin sombra",
+    "El bebedero no funciona",
+    "Hay una zona con sombra"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Agua",
+      "opciones": [
+        "Arreglar bebedero",
+        "Llevar botella"
+      ]
+    },
+    {
+      "tema": "Sombra",
+      "opciones": [
+        "Abrir la franja",
+        "Poner un toldo"
+      ]
+    },
+    {
+      "tema": "Juego",
+      "opciones": [
+        "Temprano",
+        "Por turnos"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El patio tiene sombra y agua",
+  "finales": {
+    "hospitales": "Detectaste un patrón y avisaste a tiempo. El colegio actuó.",
+    "comunitaria": "Alumnos y familias cuidan el agua y la sombra del patio.",
+    "ocupacional": "El profesor cambió su horario y cuida a su grupo al trabajar."
+  }
+}

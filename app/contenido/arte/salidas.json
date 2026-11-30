@@ -1,0 +1,71 @@
+[
+  {
+    "id": "marca",
+    "nombre": "Diseño de marca",
+    "descripcion": "Buscas lo que hace único a alguien",
+    "pregunta": "Tienes que mostrar una idea. ¿Cómo empiezas?",
+    "opciones": [
+      {
+        "texto": "Pregunto por su historia",
+        "escena": "escuchar",
+        "resultado": "Aparece un detalle que lo define."
+      },
+      {
+        "texto": "Comparo con lo que ya existe",
+        "escena": "investigar",
+        "resultado": "Ves qué hay que evitar."
+      },
+      {
+        "texto": "Presento dos caminos y sus razones",
+        "escena": "argumentar",
+        "resultado": "Eligen sabiendo por qué."
+      }
+    ]
+  },
+  {
+    "id": "digital",
+    "nombre": "Diseño digital",
+    "descripcion": "Haces que se entienda en pantalla",
+    "pregunta": "Lo verán en un celular. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Lo pruebo en pantalla chica",
+        "escena": "investigar",
+        "resultado": "Descubres que el botón no se ve."
+      },
+      {
+        "texto": "Miro a alguien usarlo",
+        "escena": "escuchar",
+        "resultado": "Duda justo donde creías que era fácil."
+      },
+      {
+        "texto": "Acuerdo qué va primero",
+        "escena": "acuerdo",
+        "resultado": "Queda una pantalla limpia."
+      }
+    ]
+  },
+  {
+    "id": "ilustracion",
+    "nombre": "Ilustración",
+    "descripcion": "Cuentas algo con imágenes",
+    "pregunta": "Tienes el papel en blanco. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Hago bocetos con ellos",
+        "escena": "reunion",
+        "resultado": "La mejor idea sale de una risa."
+      },
+      {
+        "texto": "Busco referencias en el lugar",
+        "escena": "investigar",
+        "resultado": "Un color del barrio lo cambia todo."
+      },
+      {
+        "texto": "Explico por qué elegí esa imagen",
+        "escena": "argumentar",
+        "resultado": "Alguien se reconoce en el dibujo."
+      }
+    ]
+  }
+]

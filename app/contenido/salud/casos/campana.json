@@ -1,0 +1,121 @@
+{
+  "id": "campana",
+  "estado": "borrador",
+  "titulo": "La campaña sin gente",
+  "angulo": "Confianza",
+  "resumen": "Hoy hay campaña de salud gratuita y casi nadie se acerca.",
+  "mision": "que el barrio confíe y pueda decidir informado",
+  "personas": [
+    "La mamá que duda",
+    "El promotor del barrio",
+    "La encargada de la posta"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Escuché cosas raras y prefiero no venir."
+    },
+    {
+      "persona": 2,
+      "dice": "Toqué puertas toda la mañana. Nada."
+    },
+    {
+      "persona": 3,
+      "dice": "Si nadie viene, la próxima no la hacemos."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Le pregunto qué escuchó",
+        "escena": "escuchar",
+        "resultado": "Le preocupa algo que nadie le explicó."
+      },
+      {
+        "texto": "Reviso el cartel y el horario",
+        "escena": "investigar",
+        "resultado": "El horario choca con la salida del colegio."
+      },
+      {
+        "texto": "Los junto a conversar",
+        "escena": "reunion",
+        "resultado": "Dejan de retarse y aparecen dudas reales."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Vino más gente, pero la fila es un caos. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto a quien espera",
+        "escena": "escuchar",
+        "resultado": "Las personas mayores no tienen dónde sentarse."
+      },
+      {
+        "texto": "Cuento cuánto demora cada turno",
+        "escena": "investigar",
+        "resultado": "El registro se hace dos veces."
+      },
+      {
+        "texto": "Acuerdo turnos con el barrio",
+        "escena": "acuerdo",
+        "resultado": "La fila avanza y nadie se queda de pie."
+      }
+    ]
+  },
+  "escuchar": [
+    "Nadie me explicó para qué sirve.",
+    "Avisamos por un chat que pocos leen.",
+    "El toldo está lejos del paradero."
+  ],
+  "pistas": [
+    "Cartel con letra chiquita",
+    "Horario tachado",
+    "Sillas apiladas"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡No quiero que me obliguen!"
+    },
+    {
+      "persona": 3,
+      "dice": "¡Nadie obliga, pero tampoco vienen!"
+    }
+  ],
+  "razones": [
+    "El horario choca con el colegio",
+    "La duda era por falta de información",
+    "El aviso llegó a poca gente"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Horario",
+      "opciones": [
+        "Por la tarde",
+        "El sábado"
+      ]
+    },
+    {
+      "tema": "Aviso",
+      "opciones": [
+        "Puerta a puerta",
+        "Con el colegio"
+      ]
+    },
+    {
+      "tema": "Fila",
+      "opciones": [
+        "Con números",
+        "Con sillas"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La campaña se llena de vecinos",
+  "finales": {
+    "hospitales": "Explicaste con calma y cada persona decidió. La atención fluyó.",
+    "comunitaria": "El barrio ayudó a organizar. La próxima fecha ya tiene voluntarios.",
+    "ocupacional": "Se ordenó el espacio para que nadie esperara de pie al sol."
+  }
+}

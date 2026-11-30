@@ -1,0 +1,71 @@
+[
+  {
+    "id": "hospitales",
+    "nombre": "Hospitales y clínicas",
+    "descripcion": "Cuidas y coordinas con un equipo",
+    "pregunta": "Todos esperan una respuesta. ¿Cómo sigues?",
+    "opciones": [
+      {
+        "texto": "Observo antes de decidir",
+        "escena": "investigar",
+        "resultado": "Notas algo que otros no vieron."
+      },
+      {
+        "texto": "Escucho a {c} sin apuro",
+        "escena": "escuchar",
+        "resultado": "Se calma y te cuenta lo que falta."
+      },
+      {
+        "texto": "Coordino quién hace qué",
+        "escena": "reunion",
+        "resultado": "El equipo se mueve junto."
+      }
+    ]
+  },
+  {
+    "id": "comunitaria",
+    "nombre": "Salud comunitaria",
+    "descripcion": "Ayudas a que el barrio se cuide",
+    "pregunta": "El barrio está atento. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Explico con palabras simples",
+        "escena": "argumentar",
+        "resultado": "Te preguntan más y eso es bueno."
+      },
+      {
+        "texto": "Pregunto qué necesita cada casa",
+        "escena": "escuchar",
+        "resultado": "Descubres una necesidad que no estaba en la lista."
+      },
+      {
+        "texto": "Armo un plan con vecinos",
+        "escena": "acuerdo",
+        "resultado": "Se anotan tres personas para ayudar."
+      }
+    ]
+  },
+  {
+    "id": "ocupacional",
+    "nombre": "Salud ocupacional",
+    "descripcion": "Cuidas a quienes están trabajando",
+    "pregunta": "Quieres evitar que vuelva a pasar. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Recorro el lugar y anoto riesgos",
+        "escena": "investigar",
+        "resultado": "Encuentras dos cosas fáciles de cambiar."
+      },
+      {
+        "texto": "Muestro por qué conviene cuidar",
+        "escena": "argumentar",
+        "resultado": "Entienden que no es perder tiempo."
+      },
+      {
+        "texto": "Dejo reglas cortas con todos",
+        "escena": "acuerdo",
+        "resultado": "Caben en una hoja y se cumplen."
+      }
+    ]
+  }
+]

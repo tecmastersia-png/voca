@@ -1,0 +1,121 @@
+{
+  "id": "colores",
+  "estado": "borrador",
+  "titulo": "El juego que no todos ven",
+  "angulo": "Inclusión",
+  "resumen": "Un juego escolar usa colores que no todos distinguen.",
+  "mision": "que todos puedan jugar de verdad",
+  "personas": [
+    "El alumno que no distingue colores",
+    "La creadora del juego",
+    "La profesora"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Pierdo siempre y no sé por qué."
+    },
+    {
+      "persona": 2,
+      "dice": "Me encanta cómo se ve. No quiero cambiarlo."
+    },
+    {
+      "persona": 3,
+      "dice": "Mañana lo usan los tres salones."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Juego a su lado y pregunto",
+        "escena": "escuchar",
+        "resultado": "Rojo y verde le parecen iguales."
+      },
+      {
+        "texto": "Pruebo el juego sin colores",
+        "escena": "investigar",
+        "resultado": "Sin color, cuatro botones son idénticos."
+      },
+      {
+        "texto": "Junto a quien juega y a quien crea",
+        "escena": "reunion",
+        "resultado": "Nace una idea mejor que la original."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya puede jugar, pero otro grupo se queja. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Escucho qué les incomoda",
+        "escena": "escuchar",
+        "resultado": "Hay demasiadas formas a la vez."
+      },
+      {
+        "texto": "Miro cómo juegan dos grupos",
+        "escena": "investigar",
+        "resultado": "Les basta con dos señales."
+      },
+      {
+        "texto": "Acuerdo opciones para elegir",
+        "escena": "acuerdo",
+        "resultado": "Cada quien ajusta su pantalla."
+      }
+    ]
+  },
+  "escuchar": [
+    "Para mí son cuatro botones iguales.",
+    "Nunca pensé en eso.",
+    "Nadie debería quedarse mirando."
+  ],
+  "pistas": [
+    "Botones iguales",
+    "Cuaderno de puntajes",
+    "Dibujo de una idea"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡No es que juegue mal!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡No quise dejarte fuera!"
+    }
+  ],
+  "razones": [
+    "Sin color no se distinguen",
+    "Con formas juegan todos",
+    "No hace falta perder el estilo"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Señal",
+      "opciones": [
+        "Formas",
+        "Sonidos"
+      ]
+    },
+    {
+      "tema": "Elegir",
+      "opciones": [
+        "Al empezar",
+        "En opciones"
+      ]
+    },
+    {
+      "tema": "Probar",
+      "opciones": [
+        "Con tres alumnos",
+        "Con un salón"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El juego brilla para todos",
+  "finales": {
+    "programacion": "Cambiaste el código para que el color no fuera la única pista.",
+    "soporte": "Quien tenga dudas encuentra ayuda dentro del juego.",
+    "pruebas": "Lo probaste con personas distintas, no solo contigo."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "orden": 5,
+  "estado": "borrador",
+  "area": "Arte y diseño",
+  "carrera": "Diseño Gráfico",
+  "casos": [
+    "panaderia",
+    "cartel",
+    "mural"
+  ],
+  "sugerencia": "¿Así trabaja quien hace diseño gráfico?"
+}

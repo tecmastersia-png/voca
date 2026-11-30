@@ -54,3 +54,6 @@ Si un texto falta o es muy largo, el mensaje dice cuál es y cuántas letras pue
 Los casos están en `industria/casos/mototaxi.json`, `bus.json` y `carga.json`. Son borradores y llevan `"estado": "borrador"`. Usan el mismo formato y las cinco escenas de la isla social; sus finales corresponden a los identificadores de `industria/salidas.json`. Los nombres de las tres salidas son marcadores configurables en `nombre`: quien revisa debe sustituirlos por las salidas exactas del programa en la base. La reunión y los mensajes de Eko se comparten desde `social/`.
 
 Para comprobar ambas islas, desde la raíz: `node --test app/pruebas/*.mjs`.
+
+## Islas (29-nov)
+Cada carpeta de `app/contenido` con `isla.json` es una isla: `social`, `industria`, `salud`, `tecnologia`, `arte`. Las últimas cuatro son **borrador** para que Loribel las perfeccione. El campo `nombre` de cada salida viene de la base y no se cambia. Una isla aparece en el juego cuando su mundo 3D está integrado.

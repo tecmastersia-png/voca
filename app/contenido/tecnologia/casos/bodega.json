@@ -1,0 +1,121 @@
+{
+  "id": "bodega",
+  "estado": "borrador",
+  "titulo": "El sistema que cobra doble",
+  "angulo": "Cuidado",
+  "resumen": "El sistema de la bodega a veces cobra dos veces.",
+  "mision": "que nadie pague de más y la bodega pueda vender",
+  "personas": [
+    "La dueña de la bodega",
+    "El vecino que pagó doble",
+    "El practicante de sistemas"
+  ],
+  "introduccion": [
+    {
+      "persona": 2,
+      "dice": "Me cobró dos gaseosas y llevé una."
+    },
+    {
+      "persona": 1,
+      "dice": "Si apago el sistema, pierdo la tarde."
+    },
+    {
+      "persona": 3,
+      "dice": "Creo que cambié algo ayer."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho cómo fue cada venta",
+        "escena": "escuchar",
+        "resultado": "Pasa cuando la lectora suena dos veces."
+      },
+      {
+        "texto": "Comparo tickets con ventas",
+        "escena": "investigar",
+        "resultado": "Son siete casos, todos de ayer."
+      },
+      {
+        "texto": "Los siento a los tres",
+        "escena": "reunion",
+        "resultado": "El practicante cuenta qué cambió."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya cobra bien, pero la dueña teme otro error. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué le daría calma",
+        "escena": "escuchar",
+        "resultado": "Quiere ver un resumen antes de cerrar."
+      },
+      {
+        "texto": "Reviso qué más tocó el cambio",
+        "escena": "investigar",
+        "resultado": "También cambió el vuelto."
+      },
+      {
+        "texto": "Acuerdo pruebas antes de cambiar",
+        "escena": "acuerdo",
+        "resultado": "Nada se sube sin probar."
+      }
+    ]
+  },
+  "escuchar": [
+    "La máquina pita y yo vuelvo a pasar.",
+    "No pido que cierre, solo que corrija.",
+    "Lo subí sin probar. Tenía apuro."
+  ],
+  "pistas": [
+    "Ticket repetido",
+    "Lectora que suena dos veces",
+    "Nota: cambio de ayer"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Devuélvame mi plata!"
+    },
+    {
+      "persona": 3,
+      "dice": "¡Fue sin querer!"
+    }
+  ],
+  "razones": [
+    "Empezó con el cambio de ayer",
+    "Son siete ventas, se pueden corregir",
+    "Falta probar antes de subir"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Hoy",
+      "opciones": [
+        "Volver atrás",
+        "Cobrar a mano"
+      ]
+    },
+    {
+      "tema": "Vecinos",
+      "opciones": [
+        "Devolver",
+        "Vale de compra"
+      ]
+    },
+    {
+      "tema": "Pruebas",
+      "opciones": [
+        "Con dos personas",
+        "Con ventas viejas"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La bodega cobra bien y tranquila",
+  "finales": {
+    "programacion": "Volviste a una versión segura y corregiste con calma.",
+    "soporte": "La dueña sabe qué mirar y a quién llamar.",
+    "pruebas": "Dejaste pruebas que avisan antes de que llegue al cliente."
+  }
+}

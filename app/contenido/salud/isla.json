@@ -1,0 +1,12 @@
+{
+  "orden": 3,
+  "estado": "borrador",
+  "area": "Salud",
+  "carrera": "Enfermería",
+  "casos": [
+    "campana",
+    "recreo",
+    "turno"
+  ],
+  "sugerencia": "¿Así trabaja alguien de enfermería?"
+}

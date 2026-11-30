@@ -23,11 +23,13 @@ Formulario en «Mi equipo»; lo puede completar cualquiera del equipo. **Cierra 
 Describe el prototipo terminado; ajustar a lo que realmente funcione.
 
 <!-- idea -->
-A los 16 años, muchos estudiantes eligen carrera con poca información, presión familiar y test que no explican sus resultados. VOCA es un orientador con IA para jóvenes de 4.° y 5.° de secundaria y sus familias. No empieza preguntando «¿qué quieres ser?», sino «¿qué problema del mundo te gustaría resolver?».
+A los 16 años se elige carrera con poca información, presión en casa y test que no explican sus resultados. Una lista dice qué se estudia, no cómo se vive. VOCA es un juego 3D con un agente de IA para jóvenes de 4.° y 5.° de secundaria y sus familias. No pregunta «¿qué quieres ser?», sino «¿qué problema te gustaría resolver?».
 
-El agente conversa, decide qué le falta saber y reconoce intereses, fortalezas, cursos, presupuesto y preocupaciones. Antes de recomendar, muestra lo que entendió para que el estudiante lo corrija. Luego consulta la base de 40 carreras y programas técnicos y propone al menos 3 caminos, con requisitos, duración, costo referencial y salidas laborales. Esos datos se toman de la base; la IA no los inventa.
+Creas tu avatar y visitas ocho islas, una por carrera de muestra, con 24 casos ficticios. Escuchas a las personas, investigas, llevas una reunión, argumentas y buscas un acuerdo. Después confirmas tú mismo qué te interesó: jugar algo no significa que te guste.
 
-Cada camino explica por qué podría encajar, citando lo que dijo el estudiante, y también qué podría no encajar. Después, el joven vive una situación breve de «un día en esa carrera» y su reacción reordena las opciones. Al final recibe un pasaporte para conversar en familia.
+El código cruza lo confirmado con la base y presenta al menos tres caminos, con requisitos, duración, costo referencial y salidas tomados de la base. Cada uno explica por qué aparece y qué podría no calzar. Si no hay coincidencias, los completa y los marca «para explorar».
 
-VOCA orienta, no decide. Funciona incluso para quien todavía no sabe qué le gusta: ahí un filtro por palabras no encuentra nada y conversar sí hace la diferencia.
+Eko, el agente, conversa y usa herramientas: consulta la ficha, busca carreras por interés, compara caminos y prepara preguntas para alguien que ejerce. Muestra qué consultó y un verificador revisa su respuesta antes de enseñarla. Ante una señal de crisis, deja de orientar y responde con cuidado.
+
+Al final, «Conversarlo en casa» ayuda a la familia a comparar y acordar un siguiente paso. Funciona en celular, sin 3D y sin IA. VOCA orienta; el joven decide.
 <!-- /idea -->

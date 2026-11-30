@@ -3,8 +3,8 @@ let socialMundo, socialNpcs, socialObst, socialOcc, taller=null, tallerId='';
 function build(){
   R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,small()?1.6:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.86;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   scene=new THREE.Scene();scene.fog=new THREE.Fog(C(0xbcc6ff),100,250);cam=new THREE.PerspectiveCamera(38,1,.3,900);clock=new THREE.Clock();
-  const sky=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d;void main(){float h=d.y;vec3 a=vec3(.22,.43,.98),b=vec3(.62,.70,1.),c=vec3(1.,.84,.76),e=vec3(.60,.58,.96);vec3 k=h>0.?mix(mix(c,b,smoothstep(0.,.22,h)),a,smoothstep(.16,.8,h)):mix(c,e,smoothstep(0.,-.5,h));float s=max(.02,dot(normalize(d),normalize(vec3(.5,.34,-.75))));k+=vec3(1.,.8,.5)*(pow(s,300.)*.9+pow(s,14.)*.22);gl_FragColor=vec4(k,1.);}'});
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(300,32,20),sky));
+  const sky=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU={a:{value:new THREE.Vector3()},b:{value:new THREE.Vector3()},c:{value:new THREE.Vector3()},e:{value:new THREE.Vector3()}},vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b,c,e;varying vec3 d;void main(){float h=d.y;vec3 k=h>0.?mix(mix(c,b,smoothstep(0.,.22,h)),a,smoothstep(.16,.8,h)):mix(c,e,smoothstep(0.,-.5,h));float s=max(.02,dot(normalize(d),normalize(vec3(.5,.34,-.75))));k+=vec3(1.,.8,.5)*(pow(s,300.)*.9+pow(s,14.)*.22);gl_FragColor=vec4(k,1.);}'});
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(300,32,20),sky));atmosfera('social',1);
   /* Sin luz de entorno (PMREM): con este cielo no aportaba en computadora y quemaba los colores en algunos celulares. */
   scene.add(new THREE.HemisphereLight(0xdfe7ff,0x8f7fd0,.3));
   sun=new THREE.DirectionalLight(0xffdcae,2.0);sun.castShadow=true;sun.shadow.mapSize.setScalar(small()?1024:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
@@ -99,7 +99,7 @@ function build(){
 
 function cambiarMundo(id){
   if(!ok)return;
-  socialMundo.visible=id==='social';
+  socialMundo.visible=id==='social';atmosfera(id);
   if(taller && id!==tallerId){
     scene.remove(taller.g);Object.values(npcs).flat().forEach(n=>{scene.remove(n);soltar(n)});
     // Las mallas horneadas son propias; las geometr?as y materiales de las piezas proceden de cach?s compartidas.

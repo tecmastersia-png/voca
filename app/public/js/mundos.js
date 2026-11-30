@@ -33,3 +33,23 @@ const MUNDOS={
 /* una isla se puede visitar si tiene textos y mundo */
 const islaLista=k=>k==='social'||!!(ISLAS[k]&&MUNDOS[k]&&MUNDOS[k].construir);
 const islaDeArea=a=>Object.keys(ISLAS).find(k=>ISLAS[k].area===a&&islaLista(k));
+/* ---------- cielo propio de cada isla: alto, medio, horizonte, abajo, sol, nubes y niebla ---------- */
+let skyU;
+const CIELOS={
+  social:[[.22,.43,.98],[.62,.70,1],[1,.84,.76],[.60,.58,.96],0xffdcae,0xf3f2ff,0xbcc6ff],
+  industria:[[.10,.42,.95],[.60,.76,1],[1,.86,.62],[.58,.62,.92],0xffd79a,0xfff3e2,0xc6d2f5],
+  salud:[[.06,.56,.90],[.52,.86,.96],[.90,1,.94],[.42,.78,.84],0xfff0d0,0xeffffb,0xbfe9ea],
+  tecnologia:[[.12,.16,.66],[.42,.40,.96],[.94,.66,1],[.34,.30,.82],0xe2d0ff,0xe9e4ff,0xa9a6f5],
+  arte:[[.42,.26,.94],[.94,.60,.94],[1,.82,.66],[.84,.52,.84],0xffd2b4,0xfff0f6,0xf0c0ea],
+  ingenieria:[[.08,.44,.88],[.58,.80,.98],[1,.90,.66],[.60,.70,.86],0xffdf9e,0xfff6e4,0xc2d8ee],
+  negocios:[[.30,.28,.88],[.76,.64,1],[1,.80,.60],[.66,.52,.88],0xffd08c,0xfff0e6,0xd0bff2],
+  servicios:[[.14,.46,.90],[.98,.76,.62],[1,.88,.60],[.92,.62,.52],0xffc98a,0xfff1de,0xf4cdb4]
+};
+let atmT=0;
+function atmosfera(id,ya){
+  const c=CIELOS[id]||CIELOS.social;if(!skyU)return;clearInterval(atmT);
+  const k=['a','b','c','e'],fin=k.map((_,i)=>new THREE.Vector3(...c[i])),col=[[sun&&sun.color,4],[puffs&&puffs.material.color,5],[scene.fog&&scene.fog.color,6]].filter(x=>x[0]).map(x=>[x[0],C(c[x[1]])]);
+  const paso=f=>{k.forEach((n,i)=>skyU[n].value.lerp(fin[i],f));col.forEach(x=>x[0].lerp(x[1],f))};
+  if(ya||calm)return paso(1);
+  let n=0;atmT=setInterval(()=>{paso(.16);if(++n>26){paso(1);clearInterval(atmT)}},40);
+}

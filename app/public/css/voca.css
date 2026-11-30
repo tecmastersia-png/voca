@@ -116,7 +116,7 @@ details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;
 #q>.act:has(.main){position:sticky;bottom:-16px;z-index:2;margin:0 -18px -16px;padding:10px 18px 16px;background:linear-gradient(#fff0,#fff 28%)}
 
 .tile svg{width:54px;height:54px}@media(max-width:819px){.tile svg{width:50px;height:50px}.tiles{gap:8px;margin:2px 0 8px}}
-@media(max-width:819px){#q>.act:has(.main){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#q>.act:has(.main)>*{flex:none}#q>.act:has(.main)::-webkit-scrollbar{display:none}}
+@media(max-width:819px){#q>.act:has(.main){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#q>.act:has(.main)>*{flex:none;padding-inline:15px;font-size:15px}#q>.act:has(.main)::-webkit-scrollbar{display:none}}
 #q>.act:has(.main){flex-shrink:0}
 
 /* elegir isla */

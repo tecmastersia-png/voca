@@ -114,8 +114,8 @@
   ],
   "cambio_en_el_barrio": "El juego brilla para todos",
   "finales": {
-    "programacion": "Cambiaste el código para que el color no fuera la única pista.",
+    "programacion": "El código cambió: el color ya no es la única pista.",
     "soporte": "Quien tenga dudas encuentra ayuda dentro del juego.",
-    "pruebas": "Lo probaste con personas distintas, no solo contigo."
+    "pruebas": "Se probó con personas distintas, no solo con quien lo hizo."
   }
 }

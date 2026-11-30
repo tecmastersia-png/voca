@@ -45,7 +45,7 @@
     ]
   },
   "revisar": {
-    "pregunta": "Vino más gente, pero la fila es un caos. ¿Qué haces?",
+    "pregunta": "Pasan los días: viene más gente, pero la fila es un caos. ¿Qué haces?",
     "opciones": [
       {
         "texto": "Pregunto a quien espera",
@@ -114,7 +114,7 @@
   ],
   "cambio_en_el_barrio": "La campaña se llena de vecinos",
   "finales": {
-    "hospitales": "Explicaste con calma y cada persona decidió. La atención fluyó.",
+    "hospitales": "Con calma y palabras claras, cada persona decidió. La atención fluyó.",
     "comunitaria": "El barrio ayudó a organizar. La próxima fecha ya tiene voluntarios.",
     "ocupacional": "Se ordenó el espacio para que nadie esperara de pie al sol."
   }

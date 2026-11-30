@@ -114,8 +114,8 @@
   ],
   "cambio_en_el_barrio": "La bodega cobra bien y tranquila",
   "finales": {
-    "programacion": "Volviste a una versión segura y corregiste con calma.",
+    "programacion": "Se volvió a una versión segura y se corrigió con calma.",
     "soporte": "La dueña sabe qué mirar y a quién llamar.",
-    "pruebas": "Dejaste pruebas que avisan antes de que llegue al cliente."
+    "pruebas": "Quedaron pruebas que avisan antes de que el error llegue al cliente."
   }
 }

@@ -114,8 +114,8 @@
   ],
   "cambio_en_el_barrio": "La estación carga con luz verde",
   "finales": {
-    "diagnostico": "Probaste una causa a la vez. El problema era compartir la línea.",
+    "diagnostico": "El equipo probó una causa a la vez. El problema era compartir la línea.",
     "mantenimiento": "El equipo separó la línea con una persona autorizada y dejó control.",
-    "venta": "Explicaste turnos y límites. La repartidora eligió el plan que le servía."
+    "venta": "Con turnos y límites claros, la repartidora eligió el plan que le servía."
   }
 }

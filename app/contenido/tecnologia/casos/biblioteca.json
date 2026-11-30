@@ -114,8 +114,8 @@
   ],
   "cambio_en_el_barrio": "La biblioteca presta con luz verde",
   "finales": {
-    "programacion": "Arreglaste la causa y dejaste el código más claro.",
+    "programacion": "El equipo arregló la causa y el código quedó más claro.",
     "soporte": "La gente sabe qué hacer y a quién avisar si algo falla.",
-    "pruebas": "Lo probaste como lo usa la gente, no como debería usarse."
+    "pruebas": "Se probó como lo usa la gente, no como debería usarse."
   }
 }

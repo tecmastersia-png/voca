@@ -109,7 +109,7 @@ function cambiarMundo(id){
   if(id==='social'){npcs=socialNpcs;obst=socialObst;occ=socialOcc}
   else {
     if(!taller){
-      taller=MUNDOS[id].construir();tallerId=id;scene.add(taller.g);npcs={};
+      taller=id==='industria'?MUNDOS[id].construir():adornar(MUNDOS[id].construir(),id);tallerId=id;scene.add(taller.g);npcs={};
       Object.entries(taller.npc).forEach(([k,lista])=>{npcs[k]=lista.map(([x,z,r],i)=>{const n=person(MUNDOS[id].gente[k][i]);n.position.set(x,.09,z);n.rotation.y=r;n.userData.home=[x,z,r];scene.add(n);return n})});
       Object.keys(taller.at).forEach(k=>ISLAS[id].POS[k]={at:taller.at[k],cam:0,pistas:taller.pistas[k]});posicionesIsla(id);
     }
@@ -179,7 +179,7 @@ function frame(){
 function turn(a,dt){const d=Math.atan2(Math.sin(a-avatar.rotation.y),Math.cos(a-avatar.rotation.y));avatar.rotation.y+=d*Math.min(1,dt*9)}
 function mv(x,z,dt){const A=avatar.position;A.x+=x*3.6*dt;A.z+=z*3.6*dt;obst.forEach(o=>{const dx=A.x-o[0],dz=A.z-o[1],d=Math.hypot(dx,dz),r=o[2]+.25;if(d<r&&d>.001){A.x=o[0]+dx/d*r+(-dz/d)*.03;A.z=o[1]+dz/d*r+(dx/d)*.03}});const d=Math.hypot(A.x,A.z);if(d>11.9){A.x*=11.9/d;A.z*=11.9/d}turn(Math.atan2(x,z),dt)}
 const PB=[];
-function mkPins(){PROB.forEach((p,i)=>{const b=document.createElement('button');b.className='pin p';b.onclick=()=>S.scene==='isle'?pickProb(PROB[i]):isle();$('#pins').append(b);PB.push([b,()=>new THREE.Vector3(PROB[i].at[0],4,PROB[i].at[1]),()=>S.scene==='isle'&&(!small()),()=>{b.textContent=(S.solved[p.id]?'✓ ':'')+p.n;b.classList.toggle('done',!!S.solved[p.id])}])});
+function mkPins(){PROB.forEach((p,i)=>{const b=document.createElement('button');b.className='pin p';b.onclick=()=>S.scene==='isle'?pickProb(PROB[i]):isle();$('#pins').append(b);PB.push([b,()=>new THREE.Vector3(PROB[i].at[0],4,PROB[i].at[1]),()=>S.scene==='isle'&&(!small()),()=>{const q=PROB[i];b.textContent=(S.solved[q.id]?'✓ ':'')+q.n;b.classList.toggle('done',!!S.solved[q.id])}])});
   const z=document.createElement('button');z.className='pin p';z.textContent='Sociales y comunicación';z.onclick=()=>elegirIsla('social');$('#pins').append(z);PB.push([z,()=>new THREE.Vector3(0,8.4,-4),()=>S.scene==='map',()=>{}]);
   AREAS.forEach(a=>{const b=document.createElement('button');b.className='pin';b.textContent=a[0];b.onclick=()=>islaDeArea(a[0])?elegirIsla(islaDeArea(a[0])):toast('La isla '+a[0]+' todavía no tiene misiones.');$('#pins').append(b);PB.push([b,()=>a.g.position.clone().add(new THREE.Vector3(0,6,0)),()=>S.scene==='map'&&!small(),()=>{}])})}
 function pins(){BB.forEach(b=>{const v=b.o.position?b.o.position.clone():b.o.clone();v.y+=b.dy;v.project(cam);const hw=b.el.offsetWidth/2+8;b.el.style.visibility=v.z>1?'hidden':'';b.el.style.left=Math.max(hw,Math.min(innerWidth-hw,(v.x*.5+.5)*innerWidth))+'px';b.el.style.top=Math.max((small()?98:50)+b.el.offsetHeight,Math.min(Q.getBoundingClientRect().top>200?Q.getBoundingClientRect().top-12:innerHeight,(-v.y*.5+.5)*innerHeight))+'px'});PB.forEach(p=>{if(!p[2]()){p[0].hidden=true;return}const v=p[1]().project(cam);const off=v.z>1||Math.abs(v.x)>.98||v.y>.86||v.y<-.95;p[0].hidden=off;if(off)return;p[3]();const hw=p[0].offsetWidth/2+8;p[0].style.left=Math.max(hw,Math.min(innerWidth-hw,(v.x*.5+.5)*innerWidth))+'px';p[0].style.top=Math.max(112,(-v.y*.5+.5)*innerHeight)+'px'})}

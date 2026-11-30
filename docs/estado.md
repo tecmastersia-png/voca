@@ -6,14 +6,14 @@ Lo actualiza TecMasters en cada subida. Última: dom 29-nov-2026, noche. Cierre:
 https://voca.crm-ia.org (con contraseña). Guardar en GitHub no actualiza la web: TecMasters revisa, prueba y publica.
 
 ## Hecho
-- Dos islas jugables: Sociales (Derecho) e Industria (Mecatrónica Automotriz, textos en **borrador**), seis casos, cinco tipos de escena.
+- Ocho islas jugables, 24 casos, cinco tipos de escena.
 - Preguntas con íconos, tres caminos visuales, ¿y si…?, recorrido familiar y hoja.
-- Eko con IA (Groq), herramientas, verificador y pausa de cuidado. Voz: solo la del navegador.
-- 47 pruebas con la data del reto; sin ella, 30 y una omitida. Candado contra claves.
+- Eko con IA (Groq): consulta fichas, compara caminos, prepara preguntas, muestra qué consultó y una mini ficha exacta; verificador y pausa de cuidado. Voz: solo la del navegador.
+- 61 pruebas con la data del reto. Candado contra claves.
 - Borrador de láminas, guion y pitch en `entrega/`.
 
-## Plan de mundos
-En línea: Sociales e Industria. Con textos listos y mundo 3D en construcción: Salud (Enfermería), Tecnología (Desarrollo de Software) , Arte (Diseño Gráfico), Ingeniería (Civil), Negocios (Administración) y Servicios (Gastronomía).
+## Mundos
+Las **ocho islas están en línea** y se jugaron completas con un robot de prueba (24 casos). Textos de siete islas: borrador, para que Loribel los perfeccione. Codex mejorará el arte de seis islas cuando recupere cupo.
 
 ## En curso
 | Quién | Qué |

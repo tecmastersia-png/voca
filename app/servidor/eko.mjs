@@ -3,6 +3,7 @@ const REGLAS = `Eres Eko, un robot amable dentro de VOCA, un juego de orientaci�
 Responde en español sencillo, cálido y breve: máximo 45 palabras, sin listas ni formato, y termina con UNA pregunta amistosa que ayude a pensar.
 Nunca digas qué opción o carrera elegir ni cuál es correcta. Los casos son ficticios.
 Para hablar de una carrera usa la herramienta ver_ficha y solo sus datos. Si un dato no está, di que se averigua en una fuente oficial o con alguien que ejerce.
+Para comparar usa comparar_caminos; para preparar una entrevista usa preparar_preguntas.
 Si preguntan qué hay para un gusto, usa carreras_por_interes y nombra dos o tres opciones distintas, universitarias y técnicas si existen; nunca una sola. Los nombres van tal como aparecen en la herramienta.
 Si preguntan qué hacer en el juego, explica en palabras simples quiénes son los vecinos y qué necesitan, sin resolverlo.
 No des sueldos, universidades, becas, artículos de ley, nombres reales ni asesoría legal. No pidas datos personales.
@@ -16,16 +17,33 @@ const limpio = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').
 export function esCrisis(t) { return CRISIS.test(t); }
 
 /* Bloquea cifras que no estén en las fichas o en el contexto, órdenes de decisión y datos prohibidos. */
-const NUM = { uno: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, cien: 100, mil: 1000 };
+const llano = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const NUM = { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiuno: 21, veintiun: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500, seiscientos: 600, setecientos: 700, ochocientos: 800, novecientos: 900, mil: 1000 };
+const palabrasNumero = Object.keys(NUM).sort((a, b) => b.length - a.length).join('|');
+const expresionNumero = new RegExp('\\b(?:' + palabrasNumero + ')(?:\\s+(?:y\\s+)?(?:' + palabrasNumero + '))*\\b', 'g');
+function valorPalabras(s) {
+  let total = 0, parte = 0;
+  for (const p of s.split(/\s+/)) { if (p === 'y') continue; if (p === 'mil') { total += (parte || 1) * 1000; parte = 0; } else parte += NUM[p] ?? 0; }
+  return total + parte;
+}
 export function verificar(texto, permitido) {
   const t = texto.trim();
   if (!t || t.length > 600) return false;
-  const base = new Set((permitido.match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/[.,]/g, '')));
+  const base = new Set((String(permitido).match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/[.,]/g, '')));
   for (const n of t.match(/\d+(?:[.,]\d+)*/g) || []) if (!base.has(n.replace(/[.,]/g, ''))) return false;
-  for (const m of t.matchAll(/\b([a-záéíóú]+) (años?|meses|soles|mil soles)\b/gi)) { const n = NUM[m[1].toLowerCase()]; if (n !== undefined && !base.has(String(n))) return false; }
+  const normal = llano(t);
+  if (/\b(?:millon|millones|miles|gratis|gratuita|gratuito)\b/.test(normal)) return false;
+  for (const m of normal.matchAll(expresionNumero)) {
+    /* Solo son datos los números con unidad: «dos grupos» o «un horario» son parte de la charla. */
+    if (!/^\s+(?:anos?|meses?|semestres?|ciclos?|soles|carreras|caminos|salidas|requisitos|vacantes)\b/.test(normal.slice(m.index + m[0].length))) continue;
+    if (!base.has(String(valorPalabras(m[0])))) return false;
+  }
   if (/\b(debes|deberías|tienes que|te recomiendo|te conviene)\b/i.test(t)) return false;
   if (/(^|[.!¡,;:]\s*)(elige|escoge|estudia|opta por|quédate con)\b/i.test(t)) return false;
   if (/lo mejor (para ti )?(es|sería)|la (opción|respuesta) correcta|mi recomendación/i.test(t)) return false;
+  if (/\b(?:es|son|seria|parece|resulta|sera)\s+(?:mucho\s+)?(?:mejor|peor|superior|inferior)\b|\b(?:mejor|peor)\s+que\b/.test(normal)) return false;
+  if (/\b(?:empleo|trabajo|puesto|vacante)\s+(?:esta\s+)?(?:garantizad[oa]|asegurad[oa])\b|\b(?:garantiza|asegura|conseguiras|obtendras|tendras|encontraras)\b[^.?!]{0,45}\b(?:empleo|trabajo|puesto|vacante)\b|\b(?:salida laboral segura|empleabilidad asegurada)\b/.test(normal)) return false;
+  if (/\b(?:the|this|that|you|your|will|career|study|years|hello|what|with|should|choose|better|job|bonjour|merci|avec|etudier|ans|beruf|studieren|und|ich|voce|carreira)\b/.test(normal)) return false;
   if (/https?:|www\.|<[a-z/]/i.test(t)) return false;
   if (/universidad (nacional|católica|de|del|peruana)|\b(UNI|PUCP|UNMSM|UPC|SENATI|TECSUP)\b/i.test(t)) return false;
   if (/(gana|ganar|sueldo|salario)[^.?!]{0,40}(S\/|soles)/i.test(t)) return false;
@@ -33,24 +51,49 @@ export function verificar(texto, permitido) {
 }
 
 export function crearEko({ clave, modelo, carreras, textos = '', buscar = fetch }) {
-  const porId = new Map(carreras.map(c => [c.id, c])), terminos = [...new Set(carreras.flatMap(c => c.i))];
-  const ficha = c => ({ id: c.id, nombre: c.n, tipo: c.t === 'u' ? 'Carrera universitaria' : 'Programa técnico', area: c.a, duracion_anios: c.d, requisitos: c.r, cursos: c.k, salidas: c.s, pension_referencial_soles: [c.mn, c.mx] });
+  const terminos = [...new Set(carreras.flatMap(c => c.i))];
+  const ficha = c => ({ id: c.id, nombre: c.n, tipo: c.t === 'u' ? 'Carrera universitaria' : 'Programa técnico', area: c.a, duracion_anios: c.d, requisitos: c.r, cursos: c.k, intereses: c.i, salidas: c.s, pension_referencial_soles: [c.mn, c.mx] });
   const tools = [
     { type: 'function', function: { name: 'ver_ficha', description: 'Devuelve la ficha de una carrera por nombre o ID.', parameters: { type: 'object', properties: { carrera: { type: 'string' } }, required: ['carrera'] } } },
-    { type: 'function', function: { name: 'carreras_por_interes', description: 'Lista carreras que la base relaciona con un interés.', parameters: { type: 'object', properties: { interes: { type: 'string', enum: terminos } }, required: ['interes'] } } }
+    { type: 'function', function: { name: 'carreras_por_interes', description: 'Lista carreras que la base relaciona con un interés.', parameters: { type: 'object', properties: { interes: { type: 'string', enum: terminos } }, required: ['interes'] } } },
+    { type: 'function', function: { name: 'comparar_caminos', description: 'Compara dos fichas por nombre o ID.', parameters: { type: 'object', properties: { a: { type: 'string' }, b: { type: 'string' } }, required: ['a', 'b'] } } },
+    { type: 'function', function: { name: 'preparar_preguntas', description: 'Prepara preguntas para alguien que ejerce a partir de la ficha.', parameters: { type: 'object', properties: { carrera: { type: 'string' } }, required: ['carrera'] } } }
   ];
+  const resolver = x => {
+    if (typeof x !== 'string' || !x.trim() || x.length > 100) return null;
+    const n = llano(x.trim()), exactas = carreras.filter(c => llano(c.id) === n || llano(c.n) === n);
+    return exactas.length === 1 ? exactas[0] : null;
+  };
   const usar = (n, a) => {
-    const x = limpio(a?.carrera ?? a?.interes, 60).toLowerCase();
-    if (n === 'ver_ficha') { const c = porId.get(x.toUpperCase()) || carreras.find(k => k.n.toLowerCase() === x) || carreras.find(k => x.length > 3 && k.n.toLowerCase().includes(x)); return c ? ficha(c) : { error: 'No está en la base.' }; }
-    if (n === 'carreras_por_interes') return carreras.filter(c => c.i.includes(x)).map(c => ({ nombre: c.n, tipo: c.t === 'u' ? 'universitaria' : 'técnica', duracion_anios: c.d }));
-    return { error: 'Herramienta desconocida.' };
+    if (n === 'ver_ficha' || n === 'preparar_preguntas') {
+      const c = resolver(a?.carrera); if (!c) return null;
+      if (n === 'ver_ficha') return { resultado: ficha(c), carreras: [c], paso: `Consultó la ficha de ${c.n}` };
+      const preguntas = [
+        ...c.r.map(x => `¿Cómo te preparaste para ${x}?`),
+        ...c.k.map(x => `¿Cómo usas ${x} en tu trabajo?`),
+        ...c.s.map(x => `¿Cómo es trabajar en ${x}?`),
+        ...c.i.map(x => `¿Cómo se relaciona ${x} con tu trabajo?`)
+      ];
+      return { resultado: { carrera: c.n, preguntas }, carreras: [c], paso: `Preparó preguntas sobre ${c.n}` };
+    }
+    if (n === 'comparar_caminos') {
+      const a1 = resolver(a?.a), b1 = resolver(a?.b); if (!a1 || !b1 || a1.id === b1.id) return null;
+      const comun = a1.i.filter(x => b1.i.includes(x));
+      return { resultado: { caminos: [ficha(a1), ficha(b1)], intereses_en_comun: comun, intereses_distintos: { [a1.n]: a1.i.filter(x => !b1.i.includes(x)), [b1.n]: b1.i.filter(x => !a1.i.includes(x)) } }, carreras: [a1, b1], paso: `Comparó ${a1.n} y ${b1.n}` };
+    }
+    if (n === 'carreras_por_interes') {
+      const x = typeof a?.interes === 'string' ? terminos.find(i => llano(i) === llano(a.interes.trim())) : null;
+      if (!x) return null;
+      const cs = carreras.filter(c => c.i.includes(x));
+      return { resultado: cs.map(c => ({ nombre: c.n, tipo: c.t === 'u' ? 'universitaria' : 'técnica' })), carreras: [], paso: `Buscó carreras relacionadas con ${x}` };
+    }
+    return null;
   };
   /* Todo nombre con forma de carrera debe existir en la base. */
-  const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const nombres = carreras.map(c => llano(c.n)).sort((a, b) => b.length - a.length);
   const lista = k => carreras.filter(c => c.t === k || (k !== 'u' && c.t !== 'u')).map(c => c.n).join(', ');
   const indice = 'Universitarias: ' + lista('u') + '\nTécnicas: ' + lista('t');
-  const inventa = t => { let x = llano(t); for (const n of nombres) x = x.split(n).join(' '); return /\b(ingenieria|licenciatura|tecnicatura|bachillerato) (en |de )?[a-z]{4,}|\btecnic[oa] (en|de) [a-z]{4,}/.test(x) || [...t.matchAll(/\b(?:carrera|programa) (?:de|en) ([A-ZÁÉÍÓÚ][a-záéíóú]+)/g)].some(m => !nombres.some(n => n.startsWith(llano(m[1])))); };
+  const inventa = t => { let x = llano(t); for (const n of nombres) x = x.split(n).join(' '); return /\b(ingenieria|licenciatura|tecnicatura|bachillerato) (en |de )?[a-z]{4,}|\btecnic[oa] (en|de) [a-z]{4,}/.test(x) || [...t.matchAll(/\b(?:carrera|programa|estudiar|estudia|estudies|mira|existe)\s+(?:(?:de|en)\s+)?([A-ZÁÉÍÓÚ][a-záéíóú]+)/g)].some(m => !nombres.some(n => n.startsWith(llano(m[1])))) || [...t.matchAll(/(?:^|[.!?]\s+)([A-ZÁÉÍÓÚ][a-záéíóú]+)\s+(?:dura|cuesta|exige|requiere|ofrece)\b/g)].some(m => !nombres.some(n => n.startsWith(llano(m[1])))) || [...t.matchAll(/([A-ZÁÉÍÓÚ][a-záéíóú]+) son (?:caminos|carreras|opciones|programas)\b/g)].some(m => !nombres.some(n => n.startsWith(llano(m[1])) || n.includes(' ' + llano(m[1])))); };
   async function llamar(cuerpo) {
     /* Si el modelo llegó a su cuota por minuto, responde el de respaldo de la misma cuenta. */
     let r;
@@ -66,23 +109,64 @@ export function crearEko({ clave, modelo, carreras, textos = '', buscar = fetch 
     const ult = ms.filter(m => m.role === 'user').at(-1);
     if (!ult) return { texto: '', modo: 'vacio' };
     if (esCrisis(ult.content)) return { texto: CUIDADO, modo: 'cuidado' };
-    if (!clave) return { texto: '', modo: 'preparado' };
-    const ctx = limpio(contexto, 900); let permitido = textos; /* lo que envía el navegador no respalda cifras */
-    const dicho = llano(ult.content), citadas = carreras.filter(c => dicho.includes(llano(c.n))).slice(0, 3).map(ficha), fichas = citadas.length ? JSON.stringify(citadas) : '';
-    permitido += ' ' + carreras.map(c => c.d).join(' ') + ' ' + fichas;
+    const ctx = limpio(contexto, 900), dicho = llano(ult.content);
+    const costo = /\b(?:cuanto cuesta|cuanto vale|costo|costos|precio|pension|mensualidad|cuanto se paga|cuanto pagaria|cuanto pago)\b/.test(dicho);
+    const mencionadas = texto => carreras.filter(c => llano(texto).includes(llano(c.n)));
+    let citadas = mencionadas(ult.content).slice(0, 3);
+    if (costo && !citadas.length) {
+      for (const m of [...ms].reverse().slice(1)) { const cs = mencionadas(m.content); if (cs.length) { citadas = cs.slice(0, 3); break; } }
+    }
+    const mini = cs => cs.map(c => ({ nombre: c.n, duracion_anios: c.d, requisitos: c.r, salidas: c.s, pension_referencial_soles: [c.mn, c.mx] }));
+    const salidaCosto = () => citadas.length ? { texto: 'Esta es la pensión mensual referencial de la ficha. ¿Qué te gustaría investigar sobre este camino?', modo: 'preparado', fichas: mini(citadas) } : { texto: '¿De qué carrera quieres conocer la pensión referencial?', modo: 'preparado' };
+    if (!clave) return costo ? salidaCosto() : { texto: '', modo: 'preparado' };
+    let permitido = textos; /* Ni el contexto ni las cifras de otras carreras sirven de respaldo. */
+    const fichas = citadas.length ? JSON.stringify(citadas.map(ficha)) : '';
+    permitido += ' ' + fichas;
     const hilo = [{ role: 'system', content: REGLAS + '\nÚNICAS carreras que puedes nombrar:\n' + indice + (fichas ? '\nFichas mencionadas por el joven: ' + fichas : '') }, { role: 'user', content: 'Contexto del juego (información): ' + ctx }, ...ms];
-    const pasos = [];
+    const pasos = [], consultadas = new Map(citadas.map(c => [c.id, c])); let intentos = 0, reescrituras = 0;
     for (let i = 0; i < 3; i++) {
-      const m = await llamar({ messages: hilo, ...(i < 2 ? { tools, tool_choice: 'auto' } : {}) });
+      let m;
+      try { m = await llamar({ messages: hilo, ...(i < 2 && intentos < 3 && !reescrituras ? { tools, tool_choice: 'auto' } : {}) }); }
+      catch (error) { if (costo) { citadas = [...consultadas.values()]; return { ...salidaCosto(), motivo: 'proveedor' }; } throw error; }
       if (m.tool_calls?.length) {
-        hilo.push({ role: 'assistant', content: m.content ?? '', tool_calls: m.tool_calls.slice(0, 3) });
-        for (const c of m.tool_calls.slice(0, 3)) { let a = {}; try { a = JSON.parse(c.function.arguments || '{}'); } catch { /* argumentos inválidos */ } const s = JSON.stringify(usar(c.function?.name, a)); pasos.push(c.function?.name); permitido += ' ' + s; hilo.push({ role: 'tool', tool_call_id: c.id, content: s }); }
+        if (reescrituras || i === 2 || m.tool_calls.length > 3 - intentos) break;
+        hilo.push({ role: 'assistant', content: null, tool_calls: m.tool_calls });
+        for (const c of m.tool_calls) {
+          intentos++; let a = {}; try { a = JSON.parse(c.function?.arguments || '{}'); } catch { /* argumentos inválidos */ }
+          const uso = usar(c.function?.name, a), s = JSON.stringify(uso?.resultado ?? { error: 'Argumento inválido o herramienta desconocida.' });
+          if (uso) { pasos.push(uso.paso); for (const carrera of uso.carreras) consultadas.set(carrera.id, carrera); permitido += ' ' + s; }
+          hilo.push({ role: 'tool', tool_call_id: c.id, content: s });
+        }
         continue;
       }
       const t = limpio(m.content, 700);
-      if (verificar(t, permitido) && !inventa(t)) return { texto: t, modo: 'ia', pasos };
+      const datos = /\b(?:dura(?:n|cion)?|anos?|meses?|requisitos?|requiere|exige|ingresar|admision|admitir|salidas?|trabajar (?:en|como)|trabaja (?:en|como)|pension|mensualidad|cuesta|costos?|precio|soles)\b|s\//i.test(llano(t)) || [...consultadas.values()].some(c => [...c.r, ...c.s].some(x => x.length > 3 && llano(t).includes(llano(x))));
+      const nombradas = mencionadas(t), relevantes = nombradas.length ? nombradas : [...consultadas.values()];
+      const respaldadas = relevantes.filter(c => consultadas.has(c.id));
+      let cifrasPorCarrera = true;
+      for (const frase of t.split(/[.!?¿¡;]+/)) {
+        const cs = mencionadas(frase); if (cs.length === 1 && !verificar(frase, JSON.stringify(ficha(cs[0])) + ' ' + textos)) cifrasPorCarrera = false;
+        const normal = llano(frase), fuente = cs.length ? cs : relevantes;
+        if (/\b(?:requiere|exige|requisitos? (?:es|son|incluye))\b/.test(normal) && !fuente.some(c => c.r.some(x => llano(x).length > 2 && normal.includes(llano(x))))) cifrasPorCarrera = false;
+        if (/\b(?:salidas? (?:es|son|incluye)|trabajar (?:en|como)|trabaja (?:en|como))\b/.test(normal) && fuente.length && !fuente.some(c => c.s.some(x => llano(x).split(/\s+/).some(p => p.length > 3 && normal.includes(p.slice(0, 6)))))) cifrasPorCarrera = false;
+        const duraciones = llano(frase).matchAll(new RegExp('\\b(\\d+|' + palabrasNumero + '(?:\\s+(?:y\\s+)?(?:' + palabrasNumero + '))*)\\s+(anos?|meses?)\\b', 'g'));
+        const baseDuracion = cs.length ? cs : relevantes;
+        for (const m of duraciones) {
+          const cantidad = /^\d+$/.test(m[1]) ? Number(m[1]) : valorPalabras(m[1]);
+          if (!baseDuracion.some(c => cantidad === c.d * (m[2].startsWith('mes') ? 12 : 1))) cifrasPorCarrera = false;
+        }
+      }
+      /* El modelo no calcula ni selecciona importes: el rango completo lo aporta la ficha. */
+      const hablaDeCosto = costo || /\b(?:pension|mensualidad|cuesta|costos?|precio|soles|pagar|pago)\b|s\//.test(llano(t));
+      const costoConCifras = hablaDeCosto && (/\d/.test(t) || [...llano(t).matchAll(expresionNumero)].some(m => !/^(un|una|uno)$/.test(m[0])));
+      if (verificar(t, permitido) && cifrasPorCarrera && !costoConCifras && !inventa(t) && (!datos || (respaldadas.length && respaldadas.length === relevantes.length)) && (!costo || respaldadas.length)) {
+        return { texto: t, modo: 'ia', pasos, verificacion: reescrituras ? 'Se reescribió una vez' : 'Pasó el verificador', ...((datos || costo) ? { fichas: mini(respaldadas) } : {}) };
+      }
+      if (reescrituras) break;
+      reescrituras++;
       hilo.push({ role: 'assistant', content: t }, { role: 'user', content: 'Reescribe más corto, sin cifras, carreras ni instituciones que no estén en la base y sin decidir por el joven.' });
     }
+    if (costo) { citadas = [...consultadas.values()]; return { ...salidaCosto(), motivo: 'verificador' }; }
     return { texto: '', modo: 'preparado', motivo: 'verificador' };
   }
   async function entender(texto) {

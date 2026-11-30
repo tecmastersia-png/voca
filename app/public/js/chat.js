@@ -37,6 +37,13 @@ async function send(t,k,retry){
   const r=o.texto||prep(k,t);d.textContent=r;lastBot=r;
   chatLog.push({role:'assistant',content:r});
   if(o.modo!=='ia'){const label=document.createElement('small');label.className='chat-meta';label.textContent='Respuesta preparada';d.append(label);const b=document.createElement('button');b.type='button';b.className='chat-retry';b.textContent='Reintentar';b.onclick=()=>{if(busy)return;if(chatLog.at(-1)?.role==='assistant')chatLog.pop();send(t,k,d)};d.append(b)}
-  if(Array.isArray(o.pasos)){const labels=[];if(o.pasos.includes('ver_ficha'))labels.push('Consultó la ficha');if(o.pasos.includes('carreras_por_interes'))labels.push('Consultó la base');labels.forEach(t=>{const l=document.createElement('small');l.className='chat-meta';l.textContent=t;d.append(l)})}$('#log').scrollTop=1e6}
+  if(Array.isArray(o.fichas))for(const f of o.fichas){
+    const card=document.createElement('section');card.className='chat-ficha';
+    const title=document.createElement('strong');title.textContent='Ficha de '+f.nombre;card.append(title);
+    const dl=document.createElement('dl');
+    for(const [nombre,valor] of [['Duración',f.duracion_anios+' años'],['Requisitos',(f.requisitos||[]).join(', ')||'No indicados'],['Salidas',(f.salidas||[]).join(', ')||'No indicadas'],['Pensión mensual referencial','S/ '+f.pension_referencial_soles[0]+' a S/ '+f.pension_referencial_soles[1]]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=nombre;dd.textContent=valor;dl.append(dt,dd)}
+    card.append(dl);if(f.pension_referencial_soles[0]===0){const nota=document.createElement('small');nota.textContent='El 0 no significa que sea gratis.';card.append(nota)}d.append(card);
+  }
+  if(o.modo==='ia'&&o.verificacion){const detalles=document.createElement('details');detalles.className='chat-traza';const resumen=document.createElement('summary');resumen.textContent=o.verificacion;detalles.append(resumen);const lista=document.createElement('ul');for(const paso of o.pasos||[]){const item=document.createElement('li');item.textContent=paso;lista.append(item)}if(!lista.children.length){const item=document.createElement('li');item.textContent='Respondió sin consultar herramientas en este turno.';lista.append(item)}detalles.append(lista);d.append(detalles)}$('#log').scrollTop=1e6}
 $('#say').addEventListener('submit',e=>{e.preventDefault();const input=$('#ti'),t=input.value;if(!t.trim()||busy||cuidando)return;if(CRISIS.test(t)){input.value='';cuidado();return}input.value='';send(t)});
 $('#eko').onclick=openChat;$('#cx').onclick=()=>{closeChat();$('#eko').focus()};$('#cv').onclick=e=>say(lastBot,$('#cv'));

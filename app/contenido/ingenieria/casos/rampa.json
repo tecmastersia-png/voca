@@ -1,0 +1,121 @@
+{
+  "id": "rampa",
+  "estado": "borrador",
+  "titulo": "La escalera que separa",
+  "angulo": "Acceso",
+  "resumen": "La biblioteca nueva solo tiene escaleras.",
+  "mision": "que cualquiera pueda entrar por la misma puerta",
+  "personas": [
+    "La joven en silla de ruedas",
+    "El encargado de la biblioteca",
+    "El albañil"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Me leen los libros en la vereda."
+    },
+    {
+      "persona": 2,
+      "dice": "Hicimos lo que decía el plano."
+    },
+    {
+      "persona": 3,
+      "dice": "Una rampa muy parada es peor."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Recorro la entrada con ella",
+        "escena": "escuchar",
+        "resultado": "La vereda también es un obstáculo."
+      },
+      {
+        "texto": "Mido espacio y altura",
+        "escena": "investigar",
+        "resultado": "Cabe una rampa suave si da la vuelta."
+      },
+      {
+        "texto": "Los junto frente a la puerta",
+        "escena": "reunion",
+        "resultado": "El albañil dibuja una idea en el piso."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "La rampa funciona, pero se usa para patinar. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Escucho a los chicos",
+        "escena": "escuchar",
+        "resultado": "No tienen otro lugar plano."
+      },
+      {
+        "texto": "Miro a qué hora pasa",
+        "escena": "investigar",
+        "resultado": "Pasa cuando la biblioteca está llena."
+      },
+      {
+        "texto": "Acuerdo un lugar para cada uso",
+        "escena": "acuerdo",
+        "resultado": "Hay rampa libre y un rincón para patinar."
+      }
+    ]
+  },
+  "escuchar": [
+    "Quiero entrar por donde entran todos.",
+    "Ya no queda presupuesto grande.",
+    "Si es corta, queda muy parada."
+  ],
+  "pistas": [
+    "Escalón alto",
+    "Vereda rota",
+    "Plano sin rampa"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡El plano ya estaba aprobado!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Nadie me preguntó!"
+    }
+  ],
+  "razones": [
+    "Una rampa suave sí cabe",
+    "La vereda también importa",
+    "Entrar juntos es parte del servicio"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Forma",
+      "opciones": [
+        "Con giro",
+        "Recta y larga"
+      ]
+    },
+    {
+      "tema": "Vereda",
+      "opciones": [
+        "Arreglar ya",
+        "Por partes"
+      ]
+    },
+    {
+      "tema": "Probar",
+      "opciones": [
+        "Con ella",
+        "Con varios"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La biblioteca abre para todos",
+  "finales": {
+    "obras": "La rampa tiene una pendiente cómoda y barandas.",
+    "proyectos": "El proyecto se rehízo escuchando a quien la usa.",
+    "supervision": "Revisaste la medida antes de vaciar el cemento."
+  }
+}

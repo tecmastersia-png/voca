@@ -1,0 +1,121 @@
+{
+  "id": "puente",
+  "estado": "borrador",
+  "titulo": "El puente de los atajos",
+  "angulo": "Seguridad",
+  "resumen": "Un puente peatonal cruje y es el camino más corto al colegio.",
+  "mision": "que todos crucen seguros sin perder el colegio",
+  "personas": [
+    "El alumno que cruza a diario",
+    "La presidenta vecinal",
+    "La maestra de obra"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Si lo cierran, camino una hora más."
+    },
+    {
+      "persona": 2,
+      "dice": "Siempre ha crujido y nunca pasó nada."
+    },
+    {
+      "persona": 3,
+      "dice": "Yo no dejaría cruzar a mi hijo."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pregunto cuándo cruje más",
+        "escena": "escuchar",
+        "resultado": "Cruje después de la lluvia y con muchos."
+      },
+      {
+        "texto": "Reviso tablones y bases",
+        "escena": "investigar",
+        "resultado": "Una base perdió tierra por el río."
+      },
+      {
+        "texto": "Junto a quienes lo usan",
+        "escena": "reunion",
+        "resultado": "Aceptan cerrarlo si hay otra ruta."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "El puente ya es firme, pero se llena de motos. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto por qué cruzan por ahí",
+        "escena": "escuchar",
+        "resultado": "Les ahorra veinte minutos."
+      },
+      {
+        "texto": "Cuento cuántas pasan",
+        "escena": "investigar",
+        "resultado": "Casi todas pasan a la misma hora."
+      },
+      {
+        "texto": "Acuerdo horas y barandas",
+        "escena": "acuerdo",
+        "resultado": "A la hora del colegio solo cruzan personas."
+      }
+    ]
+  },
+  "escuchar": [
+    "Con lluvia lo siento moverse.",
+    "No tenemos plata para dos obras.",
+    "La base se ve hueca desde abajo."
+  ],
+  "pistas": [
+    "Tablón rajado",
+    "Base sin tierra",
+    "Marca alta del río"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Siempre exageran!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Yo paso por ahí todos los días!"
+    }
+  ],
+  "razones": [
+    "La base perdió tierra",
+    "Cruje cuando hay muchos",
+    "Hay otra ruta mientras tanto"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Mientras",
+      "opciones": [
+        "Cerrarlo",
+        "Cruzar de a uno"
+      ]
+    },
+    {
+      "tema": "Otra ruta",
+      "opciones": [
+        "Movilidad escolar",
+        "Ir en grupo"
+      ]
+    },
+    {
+      "tema": "Revisar",
+      "opciones": [
+        "Tras cada lluvia",
+        "Cada mes"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El puente vuelve a unir el barrio",
+  "finales": {
+    "obras": "La obra reforzó la base y puso barandas.",
+    "proyectos": "El plan cuidó el río, el camino y el presupuesto.",
+    "supervision": "Revisaste cada etapa y nadie cruzó antes de tiempo."
+  }
+}

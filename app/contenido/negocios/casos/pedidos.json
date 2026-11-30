@@ -1,0 +1,121 @@
+{
+  "id": "pedidos",
+  "estado": "borrador",
+  "titulo": "Los pedidos cruzados",
+  "angulo": "Procesos",
+  "resumen": "Un taller de mochilas entrega pedidos equivocados.",
+  "mision": "que cada pedido llegue a quien lo espera",
+  "personas": [
+    "La dueña del taller",
+    "El repartidor",
+    "La clienta del colegio"
+  ],
+  "introduccion": [
+    {
+      "persona": 3,
+      "dice": "Pedí azules y llegaron rojas."
+    },
+    {
+      "persona": 1,
+      "dice": "Trabajo hasta tarde y sale peor."
+    },
+    {
+      "persona": 2,
+      "dice": "Yo llevo lo que me dan."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho el recorrido de un pedido",
+        "escena": "escuchar",
+        "resultado": "Se anota en tres lugares distintos."
+      },
+      {
+        "texto": "Sigo una caja de inicio a fin",
+        "escena": "investigar",
+        "resultado": "Se mezcla en la mesa de salida."
+      },
+      {
+        "texto": "Junto a quien cose y reparte",
+        "escena": "reunion",
+        "resultado": "Descubren que nadie revisaba al final."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya no se cruzan, pero demoran. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto dónde esperan",
+        "escena": "escuchar",
+        "resultado": "Esperan la firma de la dueña."
+      },
+      {
+        "texto": "Mido cada paso",
+        "escena": "investigar",
+        "resultado": "Dos pasos se pueden juntar."
+      },
+      {
+        "texto": "Acuerdo quién decide qué",
+        "escena": "acuerdo",
+        "resultado": "La dueña ya no tiene que firmar todo."
+      }
+    ]
+  },
+  "escuchar": [
+    "Tengo mil mensajes sin leer.",
+    "Las cajas no tienen nombre.",
+    "El lunes empieza el colegio."
+  ],
+  "pistas": [
+    "Cajas sin nombre",
+    "Cuaderno y chat distintos",
+    "Mesa repleta"
+  ],
+  "reunion": [
+    {
+      "persona": 3,
+      "dice": "¡Las necesito para el lunes!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡No he dormido!"
+    }
+  ],
+  "razones": [
+    "Se mezcla en la mesa",
+    "Falta una última revisión",
+    "Una sola lista basta"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Lista",
+      "opciones": [
+        "En un cuaderno",
+        "En el celular"
+      ]
+    },
+    {
+      "tema": "Cajas",
+      "opciones": [
+        "Por color",
+        "Con nombre"
+      ]
+    },
+    {
+      "tema": "Revisa",
+      "opciones": [
+        "Quien cose",
+        "Quien reparte"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "Cada caja encuentra su casa",
+  "finales": {
+    "gestion": "El taller decide mejor porque la información está en un lugar.",
+    "emprendimiento": "La dueña volvió a tener tiempo para crear.",
+    "operaciones": "El camino de cada pedido se entiende y se cumple."
+  }
+}

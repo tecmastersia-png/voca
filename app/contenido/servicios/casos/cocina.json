@@ -1,0 +1,121 @@
+{
+  "id": "cocina",
+  "estado": "borrador",
+  "titulo": "La cocina que corre",
+  "angulo": "Equipo",
+  "resumen": "En la hora del almuerzo, la cocina es un caos.",
+  "mision": "que los platos salgan bien y nadie se queme",
+  "personas": [
+    "La jefa de cocina",
+    "El ayudante nuevo",
+    "El mozo"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Si no corremos, no sale nada."
+    },
+    {
+      "persona": 2,
+      "dice": "No sé dónde está cada cosa."
+    },
+    {
+      "persona": 3,
+      "dice": "En las mesas ya me miran feo."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho al nuevo sin apuro",
+        "escena": "escuchar",
+        "resultado": "Nadie le mostró el orden de la cocina."
+      },
+      {
+        "texto": "Miro el camino de un plato",
+        "escena": "investigar",
+        "resultado": "Cruza tres veces el mismo pasillo."
+      },
+      {
+        "texto": "Paro un minuto y los junto",
+        "escena": "reunion",
+        "resultado": "Un minuto les ahorra diez."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Los platos salen a tiempo, pero hay cansancio. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto a cada uno cómo está",
+        "escena": "escuchar",
+        "resultado": "Nadie descansa en cuatro horas."
+      },
+      {
+        "texto": "Miro qué hora es la más dura",
+        "escena": "investigar",
+        "resultado": "Media hora concentra todo."
+      },
+      {
+        "texto": "Acuerdo turnos y pausas",
+        "escena": "acuerdo",
+        "resultado": "Descansan de a uno y nadie lo nota."
+      }
+    ]
+  },
+  "escuchar": [
+    "Aprendí a los gritos.",
+    "Me da miedo preguntar.",
+    "Yo doy la cara con la gente."
+  ],
+  "pistas": [
+    "Cucharones sin lugar",
+    "Piso mojado",
+    "Pedido repetido"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Más rápido!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡No sé qué me está pidiendo!"
+    }
+  ],
+  "razones": [
+    "El plato cruza tres veces",
+    "Nadie enseñó el orden",
+    "Correr aumenta los accidentes"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Orden",
+      "opciones": [
+        "Por estación",
+        "Por color"
+      ]
+    },
+    {
+      "tema": "Enseñar",
+      "opciones": [
+        "Un padrino",
+        "Una lista"
+      ]
+    },
+    {
+      "tema": "Pausa",
+      "opciones": [
+        "Antes",
+        "Por turnos"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La cocina baila al mismo ritmo",
+  "finales": {
+    "cocina": "El equipo cocina coordinado y el nuevo ya sonríe.",
+    "pasteleria": "Cada preparación tiene su momento y su lugar.",
+    "negocio": "El negocio atiende mejor sin agotar a su gente."
+  }
+}

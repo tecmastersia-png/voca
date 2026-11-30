@@ -1,0 +1,12 @@
+{
+  "orden": 6,
+  "estado": "borrador",
+  "area": "Ingeniería",
+  "carrera": "Ingeniería Civil",
+  "casos": [
+    "puente",
+    "rampa",
+    "cancha"
+  ],
+  "sugerencia": "¿Así trabaja quien estudia Ingeniería Civil?"
+}

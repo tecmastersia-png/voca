@@ -1,0 +1,121 @@
+{
+  "id": "carta",
+  "estado": "borrador",
+  "titulo": "La carta sin historia",
+  "angulo": "Identidad",
+  "resumen": "El local cocina rico, pero nadie lo recuerda.",
+  "mision": "que el lugar tenga un sabor que lo haga único",
+  "personas": [
+    "La cocinera de la familia",
+    "El hijo que quiere cambiar todo",
+    "El cliente de siempre"
+  ],
+  "introduccion": [
+    {
+      "persona": 2,
+      "dice": "Pongamos lo que está de moda."
+    },
+    {
+      "persona": 1,
+      "dice": "Mi receta alimentó a tres generaciones."
+    },
+    {
+      "persona": 3,
+      "dice": "Yo vengo por algo que no está en la carta."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pregunto al cliente qué busca",
+        "escena": "escuchar",
+        "resultado": "Busca un guiso que nadie anota."
+      },
+      {
+        "texto": "Reviso qué plato vuelve vacío",
+        "escena": "investigar",
+        "resultado": "El de la abuela siempre vuelve limpio."
+      },
+      {
+        "texto": "Cocino con madre e hijo",
+        "escena": "reunion",
+        "resultado": "Discuten, prueban y se sorprenden."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "La carta gusta, pero es muy larga. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué no pedirían",
+        "escena": "escuchar",
+        "resultado": "Nadie pide la mitad de los platos."
+      },
+      {
+        "texto": "Cuento qué sale cada día",
+        "escena": "investigar",
+        "resultado": "Seis platos hacen casi todo."
+      },
+      {
+        "texto": "Acuerdo una carta corta",
+        "escena": "acuerdo",
+        "resultado": "Cada plato tiene una razón."
+      }
+    ]
+  },
+  "escuchar": [
+    "Nunca escribí mi receta.",
+    "Quiero que vengan mis amigos.",
+    "Su guiso me recuerda a mi casa."
+  ],
+  "pistas": [
+    "Plato vacío",
+    "Receta en una servilleta",
+    "Pizarra tachada"
+  ],
+  "reunion": [
+    {
+      "persona": 2,
+      "dice": "¡Eso ya es viejo!"
+    },
+    {
+      "persona": 1,
+      "dice": "¡Eso nos dio de comer!"
+    }
+  ],
+  "razones": [
+    "El guiso es lo que recuerdan",
+    "Lo nuevo puede nacer de ahí",
+    "Una carta corta se cuida mejor"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Estrella",
+      "opciones": [
+        "El guiso",
+        "Un postre"
+      ]
+    },
+    {
+      "tema": "Novedad",
+      "opciones": [
+        "Cada mes",
+        "En fiestas"
+      ]
+    },
+    {
+      "tema": "Contar",
+      "opciones": [
+        "En la pizarra",
+        "En la mesa"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "Las mesas se llenan de historias",
+  "finales": {
+    "cocina": "La receta familiar volvió, con una presentación nueva.",
+    "pasteleria": "Un postre nació de la mezcla de dos generaciones.",
+    "negocio": "El local tiene historia propia y la gente la cuenta."
+  }
+}

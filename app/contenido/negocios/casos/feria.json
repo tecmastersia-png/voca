@@ -1,0 +1,121 @@
+{
+  "id": "feria",
+  "estado": "borrador",
+  "titulo": "La feria sin pasillo",
+  "angulo": "Orden",
+  "resumen": "La feria crece tanto que ya nadie puede caminar.",
+  "mision": "que todos vendan y la gente pueda pasear",
+  "personas": [
+    "La vendedora antigua",
+    "El emprendedor nuevo",
+    "La clienta con su coche"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Este lugar es mío hace diez años."
+    },
+    {
+      "persona": 2,
+      "dice": "Si me mueven atrás, no vendo nada."
+    },
+    {
+      "persona": 3,
+      "dice": "Doy media vuelta: no entro con el coche."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho qué necesita cada puesto",
+        "escena": "escuchar",
+        "resultado": "No todos necesitan estar adelante."
+      },
+      {
+        "texto": "Cuento por dónde camina la gente",
+        "escena": "investigar",
+        "resultado": "Nadie llega a la última fila."
+      },
+      {
+        "texto": "Junto a antiguos y nuevos",
+        "escena": "reunion",
+        "resultado": "Prueban una idea por un día."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Se camina mejor, pero un lado vende menos. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto a quienes compran",
+        "escena": "escuchar",
+        "resultado": "No sabían que había otro lado."
+      },
+      {
+        "texto": "Comparo dos domingos",
+        "escena": "investigar",
+        "resultado": "Sin música, nadie llega al fondo."
+      },
+      {
+        "texto": "Acuerdo que roten lugares",
+        "escena": "acuerdo",
+        "resultado": "Cada mes cambia quién va adelante."
+      }
+    ]
+  },
+  "escuchar": [
+    "Mis clientes me buscan aquí.",
+    "Solo pido que me vean.",
+    "Vendría más si pudiera pasar."
+  ],
+  "pistas": [
+    "Pasillo bloqueado",
+    "Puesto sin visitas",
+    "Mapa dibujado a mano"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Yo llegué primero!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Y yo también quiero trabajar!"
+    }
+  ],
+  "razones": [
+    "La última fila está vacía",
+    "Con espacio entran más",
+    "Rotar es más justo"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Lugares",
+      "opciones": [
+        "Por sorteo",
+        "Rotan cada mes"
+      ]
+    },
+    {
+      "tema": "Pasillo",
+      "opciones": [
+        "Dos carriles",
+        "Uno ancho"
+      ]
+    },
+    {
+      "tema": "Atraer",
+      "opciones": [
+        "Música al fondo",
+        "Mapa en la entrada"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La feria se recorre completa",
+  "finales": {
+    "gestion": "Ordenaste personas, espacios y tareas sin apagar la feria.",
+    "emprendimiento": "Los nuevos encontraron su lugar y probaron ideas.",
+    "operaciones": "Todo fluye: se carga temprano y se pasea tranquilo."
+  }
+}

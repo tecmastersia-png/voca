@@ -1,0 +1,121 @@
+{
+  "id": "socios",
+  "estado": "borrador",
+  "titulo": "Los socios que no se escuchan",
+  "angulo": "Acuerdos",
+  "resumen": "Dos amigas abrieron un negocio y ya casi no se hablan.",
+  "mision": "que decidan juntas sin perder la amistad",
+  "personas": [
+    "La socia que crea",
+    "La socia que cuida los números",
+    "La ayudante"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Quiero probar sabores nuevos."
+    },
+    {
+      "persona": 2,
+      "dice": "Cada prueba nos cuesta y no lo vemos."
+    },
+    {
+      "persona": 3,
+      "dice": "Una me dice sí y la otra no."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho a cada una por separado",
+        "escena": "escuchar",
+        "resultado": "Las dos tienen miedo de fallarle a la otra."
+      },
+      {
+        "texto": "Reviso qué se vende de verdad",
+        "escena": "investigar",
+        "resultado": "Un sabor nuevo ayuda; tres no."
+      },
+      {
+        "texto": "Las siento con una sola lista",
+        "escena": "reunion",
+        "resultado": "Se ríen de algo por primera vez."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Volvieron a hablar, pero llegó una oferta grande. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué sueña cada una",
+        "escena": "escuchar",
+        "resultado": "Una quiere crecer y la otra ir despacio."
+      },
+      {
+        "texto": "Calculo si alcanza el tiempo",
+        "escena": "investigar",
+        "resultado": "Con las dos solas no alcanza."
+      },
+      {
+        "texto": "Acuerdo una prueba pequeña",
+        "escena": "acuerdo",
+        "resultado": "Aceptan la mitad y miran qué pasa."
+      }
+    ]
+  },
+  "escuchar": [
+    "Sin ideas nuevas me apago.",
+    "No duermo pensando en las cuentas.",
+    "Necesito saber a quién hacerle caso."
+  ],
+  "pistas": [
+    "Lista de ventas",
+    "Frascos sin abrir",
+    "Dos letreros distintos"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Nunca confías en mí!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Nunca miras las cuentas!"
+    }
+  ],
+  "razones": [
+    "Un sabor nuevo sí funciona",
+    "Faltaba un momento para decidir",
+    "Los números también cuidan el sueño"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Probar",
+      "opciones": [
+        "Un sabor al mes",
+        "Solo por pedido"
+      ]
+    },
+    {
+      "tema": "Decidir",
+      "opciones": [
+        "Los lunes",
+        "Las dos firman"
+      ]
+    },
+    {
+      "tema": "Avisar",
+      "opciones": [
+        "A la ayudante",
+        "En una pizarra"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "El local abre con un solo letrero",
+  "finales": {
+    "gestion": "Ahora deciden con datos y sin gritos.",
+    "emprendimiento": "El sueño sigue vivo, paso a paso.",
+    "operaciones": "El día a día se volvió claro para todos."
+  }
+}

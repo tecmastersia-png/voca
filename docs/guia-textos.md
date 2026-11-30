@@ -56,4 +56,4 @@ Los casos están en `industria/casos/mototaxi.json`, `bus.json` y `carga.json`. 
 Para comprobar ambas islas, desde la raíz: `node --test app/pruebas/*.mjs`.
 
 ## Islas (29-nov)
-Cada carpeta de `app/contenido` con `isla.json` es una isla: `social`, `industria`, `salud`, `tecnologia`, `arte`. Las últimas cuatro son **borrador** para que Loribel las perfeccione. El campo `nombre` de cada salida viene de la base y no se cambia. Una isla aparece en el juego cuando su mundo 3D está integrado.
+Cada carpeta de `app/contenido` con `isla.json` es una isla: `social`, `industria`, `salud`, `tecnologia`, `arte`, `ingenieria`, `negocios`, `servicios`. Todas menos `social` son **borrador** para que Loribel las perfeccione. El campo `nombre` de cada salida viene de la base y no se cambia. Una isla aparece en el juego cuando su mundo 3D está integrado.

@@ -13,12 +13,12 @@ https://voca.crm-ia.org (con contraseña). Guardar en GitHub no actualiza la web
 - Borrador de láminas, guion y pitch en `entrega/`.
 
 ## Plan de mundos
-En línea: Sociales e Industria. Con textos listos y mundo 3D en construcción: Salud (Enfermería), Tecnología (Desarrollo de Software) y Arte (Diseño Gráfico). Después: Ingeniería, Negocios y Servicios.
+En línea: Sociales e Industria. Con textos listos y mundo 3D en construcción: Salud (Enfermería), Tecnología (Desarrollo de Software) , Arte (Diseño Gráfico), Ingeniería (Civil), Negocios (Administración) y Servicios (Gastronomía).
 
 ## En curso
 | Quién | Qué |
 |---|---|
-| Loribel | **Perfeccionar los textos borrador** de `industria`, `salud`, `tecnologia` y `arte` (uno por vez), más baile, agua y reunión; decidir `docs/propuestas-frases.md`; opinar sobre guion y láminas |
+| Loribel | **Perfeccionar los textos borrador** de `industria`, `salud`, `tecnologia`, `arte`, `ingenieria`, `negocios` y `servicios` (una por vez), más baile, agua y reunión; decidir `docs/propuestas-frases.md`; opinar sobre guion y láminas |
 | TecMasters | Prueba en celular real, fluidez, pulir láminas 2, 4 y 5 |
 | Codex | Encargos de desarrollo en copias aparte |
 

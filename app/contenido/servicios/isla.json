@@ -1,0 +1,12 @@
+{
+  "orden": 8,
+  "estado": "borrador",
+  "area": "Servicios",
+  "carrera": "Gastronomía",
+  "casos": [
+    "cocina",
+    "sobras",
+    "carta"
+  ],
+  "sugerencia": "¿Así trabaja quien estudia Gastronomía?"
+}

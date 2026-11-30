@@ -1,0 +1,121 @@
+{
+  "id": "cancha",
+  "estado": "borrador",
+  "titulo": "La cancha que se inunda",
+  "angulo": "Agua",
+  "resumen": "Cada lluvia deja la cancha como una piscina.",
+  "mision": "que se juegue sin mandar el agua a otra casa",
+  "personas": [
+    "La capitana del equipo",
+    "El vecino de abajo",
+    "El guardián de la cancha"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Perdimos tres partidos por el barro."
+    },
+    {
+      "persona": 2,
+      "dice": "Si sacan el agua, llega a mi casa."
+    },
+    {
+      "persona": 3,
+      "dice": "Yo la barro, pero vuelve."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Escucho a los de arriba y abajo",
+        "escena": "escuchar",
+        "resultado": "El agua siempre hace el mismo camino."
+      },
+      {
+        "texto": "Sigo el agua hasta su origen",
+        "escena": "investigar",
+        "resultado": "El canal viejo está tapado."
+      },
+      {
+        "texto": "Junto al equipo y al vecino",
+        "escena": "reunion",
+        "resultado": "Dejan de pasarse el problema."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Ya no se inunda, pero hay charcos en una esquina. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto desde cuándo",
+        "escena": "escuchar",
+        "resultado": "Desde que pusieron el arco nuevo."
+      },
+      {
+        "texto": "Mido la inclinación",
+        "escena": "investigar",
+        "resultado": "Esa esquina quedó más baja."
+      },
+      {
+        "texto": "Acuerdo una mejora por etapas",
+        "escena": "acuerdo",
+        "resultado": "Se hace con lo que hay y en orden."
+      }
+    ]
+  },
+  "escuchar": [
+    "Hay torneo en un mes.",
+    "Mi sala se mojó dos veces.",
+    "Antes había un canal por aquí."
+  ],
+  "pistas": [
+    "Canal tapado con tierra",
+    "Piedra con marca de agua",
+    "Esquina hundida"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Solo queremos jugar!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Y yo no quiero nadar en mi sala!"
+    }
+  ],
+  "razones": [
+    "El canal viejo está tapado",
+    "El agua no debe ir a la casa",
+    "Se puede hacer por partes"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Primero",
+      "opciones": [
+        "Limpiar canal",
+        "Hacer zanja"
+      ]
+    },
+    {
+      "tema": "Agua",
+      "opciones": [
+        "Al jardín",
+        "A un pozo"
+      ]
+    },
+    {
+      "tema": "Cuidar",
+      "opciones": [
+        "El equipo",
+        "El barrio"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "La cancha respira después de llover",
+  "finales": {
+    "obras": "La obra llevó el agua al jardín y no a la casa.",
+    "proyectos": "El proyecto avanzó por etapas que se podían pagar.",
+    "supervision": "Comprobaste el nivel en cada esquina antes de terminar."
+  }
+}

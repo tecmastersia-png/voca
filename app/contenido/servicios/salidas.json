@@ -1,0 +1,71 @@
+[
+  {
+    "id": "cocina",
+    "nombre": "Cocina",
+    "descripcion": "Creas sabores con un equipo",
+    "pregunta": "El fuego está encendido. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pruebo y ajusto poco a poco",
+        "escena": "investigar",
+        "resultado": "Un cambio pequeño lo mejora todo."
+      },
+      {
+        "texto": "Coordino los tiempos",
+        "escena": "reunion",
+        "resultado": "Todo sale junto y caliente."
+      },
+      {
+        "texto": "Escucho a quien lo va a comer",
+        "escena": "escuchar",
+        "resultado": "Descubres un sabor que faltaba."
+      }
+    ]
+  },
+  {
+    "id": "pasteleria",
+    "nombre": "Pastelería",
+    "descripcion": "Trabajas con precisión y paciencia",
+    "pregunta": "Tienes una sola oportunidad. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Mido y hago una prueba",
+        "escena": "investigar",
+        "resultado": "La segunda queda perfecta."
+      },
+      {
+        "texto": "Explico por qué ese sabor",
+        "escena": "argumentar",
+        "resultado": "Se animan a probarlo."
+      },
+      {
+        "texto": "Acuerdo el tamaño y la hora",
+        "escena": "acuerdo",
+        "resultado": "Llega justo y sin sobras."
+      }
+    ]
+  },
+  {
+    "id": "negocio",
+    "nombre": "Negocio propio",
+    "descripcion": "Cuidas la cocina y las cuentas",
+    "pregunta": "Quieres que dure. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto por qué vuelven",
+        "escena": "escuchar",
+        "resultado": "No era por lo que pensabas."
+      },
+      {
+        "texto": "Reviso qué conviene cocinar",
+        "escena": "investigar",
+        "resultado": "Encuentras dónde se escapa el dinero."
+      },
+      {
+        "texto": "Reparto tareas con la familia",
+        "escena": "reunion",
+        "resultado": "Cada quien elige lo que hace mejor."
+      }
+    ]
+  }
+]

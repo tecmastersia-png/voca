@@ -1,0 +1,71 @@
+[
+  {
+    "id": "gestion",
+    "nombre": "Gestión de empresas",
+    "descripcion": "Ordenas personas, tiempo y recursos",
+    "pregunta": "Todos te miran. ¿Cómo sigues?",
+    "opciones": [
+      {
+        "texto": "Reviso qué está pasando de verdad",
+        "escena": "investigar",
+        "resultado": "Un dato cambia la conversación."
+      },
+      {
+        "texto": "Junto a quienes deciden",
+        "escena": "reunion",
+        "resultado": "Sale una decisión que todos entienden."
+      },
+      {
+        "texto": "Dejo claro quién hace qué",
+        "escena": "acuerdo",
+        "resultado": "Mañana ya nadie pregunta dos veces."
+      }
+    ]
+  },
+  {
+    "id": "emprendimiento",
+    "nombre": "Emprendimiento",
+    "descripcion": "Pruebas ideas en pequeño",
+    "pregunta": "Tienes una idea y poco tiempo. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto si alguien la quiere",
+        "escena": "escuchar",
+        "resultado": "Te dan una idea mejor que la tuya."
+      },
+      {
+        "texto": "Pruebo en pequeño y miro",
+        "escena": "investigar",
+        "resultado": "Aprendes sin gastar de más."
+      },
+      {
+        "texto": "Cuento la idea con sus riesgos",
+        "escena": "argumentar",
+        "resultado": "Confían porque no escondes nada."
+      }
+    ]
+  },
+  {
+    "id": "operaciones",
+    "nombre": "Operaciones",
+    "descripcion": "Haces que todo llegue a tiempo",
+    "pregunta": "Hay que cumplir mañana. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Sigo el camino de inicio a fin",
+        "escena": "investigar",
+        "resultado": "Encuentras dónde se traba."
+      },
+      {
+        "texto": "Escucho a quien lo hace cada día",
+        "escena": "escuchar",
+        "resultado": "Su truco ahorra media hora."
+      },
+      {
+        "texto": "Acuerdo pasos que se puedan cumplir",
+        "escena": "acuerdo",
+        "resultado": "El equipo termina sin correr."
+      }
+    ]
+  }
+]

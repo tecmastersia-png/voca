@@ -1,0 +1,12 @@
+{
+  "orden": 7,
+  "estado": "borrador",
+  "area": "Negocios",
+  "carrera": "Administración",
+  "casos": [
+    "feria",
+    "pedidos",
+    "socios"
+  ],
+  "sugerencia": "¿Así trabaja quien estudia Administración?"
+}

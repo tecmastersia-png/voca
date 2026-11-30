@@ -1,0 +1,121 @@
+{
+  "id": "sobras",
+  "estado": "borrador",
+  "titulo": "Lo que se bota",
+  "angulo": "Ambiente",
+  "resumen": "El restaurante bota tres bolsas de comida al día.",
+  "mision": "que se aproveche más sin arriesgar a nadie",
+  "personas": [
+    "El cocinero",
+    "La vecina del comedor",
+    "La encargada de compras"
+  ],
+  "introduccion": [
+    {
+      "persona": 1,
+      "dice": "Prefiero que sobre a que falte."
+    },
+    {
+      "persona": 2,
+      "dice": "Aquí cerca hay gente que no almuerza."
+    },
+    {
+      "persona": 3,
+      "dice": "No podemos regalar cualquier cosa."
+    }
+  ],
+  "entender": {
+    "pregunta": "¿Qué haces primero por {c}?",
+    "opciones": [
+      {
+        "texto": "Pregunto qué sobra y por qué",
+        "escena": "escuchar",
+        "resultado": "Sobra siempre la misma guarnición."
+      },
+      {
+        "texto": "Peso y separo lo que se bota",
+        "escena": "investigar",
+        "resultado": "La mitad nunca llegó al plato."
+      },
+      {
+        "texto": "Junto al cocinero y al comedor",
+        "escena": "reunion",
+        "resultado": "Hablan de lo que sí se puede."
+      }
+    ]
+  },
+  "revisar": {
+    "pregunta": "Se bota menos, pero el menú aburre. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Pregunto a los clientes",
+        "escena": "escuchar",
+        "resultado": "Quieren sorpresas, no más cantidad."
+      },
+      {
+        "texto": "Reviso qué se puede transformar",
+        "escena": "investigar",
+        "resultado": "De tres sobras nace un plato nuevo."
+      },
+      {
+        "texto": "Acuerdo un plato del día",
+        "escena": "acuerdo",
+        "resultado": "Se cocina justo y con creatividad."
+      }
+    ]
+  },
+  "escuchar": [
+    "Si falta, me culpan a mí.",
+    "Podemos recoger a las cuatro.",
+    "Hay que cuidar cómo se guarda."
+  ],
+  "pistas": [
+    "Bolsa llena de arroz",
+    "Lista de compras repetida",
+    "Huerto sin abono"
+  ],
+  "reunion": [
+    {
+      "persona": 1,
+      "dice": "¡Yo no puedo quedarme corto!"
+    },
+    {
+      "persona": 2,
+      "dice": "¡Y aquí se bota todo!"
+    }
+  ],
+  "razones": [
+    "Sobra siempre lo mismo",
+    "La mitad no llegó al plato",
+    "Con cuidado se puede compartir"
+  ],
+  "acuerdo": [
+    {
+      "tema": "Comprar",
+      "opciones": [
+        "Cada día",
+        "Por reserva"
+      ]
+    },
+    {
+      "tema": "Compartir",
+      "opciones": [
+        "Solo lo intacto",
+        "Con horario"
+      ]
+    },
+    {
+      "tema": "Lo demás",
+      "opciones": [
+        "Al huerto",
+        "A un taller"
+      ]
+    }
+  ],
+  "cambio_en_el_barrio": "Del plato al huerto",
+  "finales": {
+    "cocina": "Se cocina con medida y cada ingrediente cuenta.",
+    "pasteleria": "Frutas maduras se vuelven postres que todos piden.",
+    "negocio": "El negocio gasta menos y el barrio gana un huerto."
+  }
+}

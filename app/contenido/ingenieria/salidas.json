@@ -1,0 +1,71 @@
+[
+  {
+    "id": "obras",
+    "nombre": "Obras",
+    "descripcion": "Construyes con un equipo en el lugar",
+    "pregunta": "El equipo está listo. ¿Cómo empiezas?",
+    "opciones": [
+      {
+        "texto": "Reviso el terreno una vez más",
+        "escena": "investigar",
+        "resultado": "Evitas un error caro."
+      },
+      {
+        "texto": "Reparto tareas y cuidados",
+        "escena": "reunion",
+        "resultado": "Todos saben qué hacer y qué no."
+      },
+      {
+        "texto": "Acuerdo cómo cuidar a los vecinos",
+        "escena": "acuerdo",
+        "resultado": "La obra avanza con menos molestias."
+      }
+    ]
+  },
+  {
+    "id": "proyectos",
+    "nombre": "Proyectos",
+    "descripcion": "Piensas la solución antes de construir",
+    "pregunta": "Tienes un plano en blanco. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Escucho a quien lo va a usar",
+        "escena": "escuchar",
+        "resultado": "Aparece algo que no estaba en el plano."
+      },
+      {
+        "texto": "Comparo dos soluciones",
+        "escena": "investigar",
+        "resultado": "La más simple resulta más fuerte."
+      },
+      {
+        "texto": "Explico por qué esta idea",
+        "escena": "argumentar",
+        "resultado": "Entienden lo que cuesta y lo que cuida."
+      }
+    ]
+  },
+  {
+    "id": "supervision",
+    "nombre": "Supervisión",
+    "descripcion": "Compruebas que se haga bien",
+    "pregunta": "Te toca dar el visto bueno. ¿Qué haces?",
+    "opciones": [
+      {
+        "texto": "Mido antes de firmar",
+        "escena": "investigar",
+        "resultado": "Algo no coincide y se corrige."
+      },
+      {
+        "texto": "Pregunto al equipo qué les preocupa",
+        "escena": "escuchar",
+        "resultado": "Te avisan de un riesgo a tiempo."
+      },
+      {
+        "texto": "Muestro qué falta y por qué",
+        "escena": "argumentar",
+        "resultado": "Se molestan, pero lo arreglan."
+      }
+    ]
+  }
+]

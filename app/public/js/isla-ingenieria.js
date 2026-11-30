@@ -1,4 +1,4 @@
-﻿/* VOCA Â· IngenierÃ­a civil: isla local, script clÃ¡sico Three.js r128. */
+
 function construirIngenieria(){
   const g=new THREE.Group(), fijo=new THREE.Group(), antes={}, despues={};
   const at={puente:[-5,2],rampa:[0,-4],cancha:[5,2]};
@@ -14,7 +14,7 @@ function construirIngenieria(){
   const Y=(p,r,h,c,x,y,z)=>{const o=me(cilindroGeo,c,x,y,z);o.scale.set(r,h,r);p.add(o);return o};
   const S=(p,r,c,x,y,z)=>{const o=me(esferaGeo,c,x,y,z);o.scale.setScalar(r);p.add(o);return o};
   const P=(p,a,b,r,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);const o=Y(p,r,len,c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/len,dy/len,dz/len));return o};
-  // FusiÃ³n lineal: dos materiales, respetando los colores de terreno y emisivos.
+  
   function ingenieriaFusion(grupo){
     grupo.updateMatrixWorld(true);const inv=grupo.matrixWorld.clone().invert(),parts=[[],[]],count=[0,0];
     grupo.traverse(o=>{if(!o.isMesh)return;const e=o.material.userData.glow?1:0,geo=o.geometry,idx=geo.index,n=idx?idx.count:geo.attributes.position.count;parts[e].push({o,geo,idx,n,m:new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)});count[e]+=n});

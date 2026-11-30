@@ -1,4 +1,4 @@
-﻿/* VOCA: taller creativo y galerÃ­a. Three.js r128, script clÃ¡sico. */
+
 function construirArte(){
   const g=new THREE.Group(), fijo=new THREE.Group(), antes={}, despues={};
   const at={panaderia:[-5,2],cartel:[5,2],mural:[0,-5]};
@@ -59,10 +59,10 @@ function construirArte(){
   B(despues.cartel,1.9,1,.12,lime,5,1.9,.15);arrow(despues.cartel,5,1.9,.24,ink,1);S(despues.cartel,.18,glow(0xffea8c),5,2.58,.18);
   [-1.4,1.4].forEach(x=>B(antes.mural,.09,2.15,.1,ink,x,1.2,-5.16));[.55,1.2,1.85].forEach(y=>B(antes.mural,3,.08,.1,ink,0,y,-5.15));for(let i=0;i<5;i++)D(antes.mural,.16,.28,[pink,white,blue,yellow,lime][i],-1+i*.5,.2,-4.93);
   canvas(despues.mural,0,1.28,-5.16,3.45,2.08);const sun=S(despues.mural,.42,yellow,1.05,1.68,-4.98);sun.scale.z=.1;
-  // Diez escenas perifÃ©ricas, con siluetas distintas y circulaciÃ³n central libre.
-  // Prensa de serigrafÃ­a.
+  
+  
   B(fijo,1.8,.16,1.15,ink,-7.5,1,-6.5);[-8.2,-6.8].forEach(x=>B(fijo,.12,.9,.12,ink,x,.5,-6.5));B(fijo,1.45,.1,.9,white,-7.5,1.1,-6.5);const frame=B(fijo,1.5,.12,.9,pink,-7.5,1.55,-6.5);frame.rotation.x=-.4;B(fijo,1.15,.05,.6,lime,-7.5,1.6,-6.45);for(let i=0;i<3;i++)D(fijo,.13,.28,[pink,yellow,blue][i],-8+i*.38,1.3,-6.15);
-  // Cabina fotogrÃ¡fica.
+  
   B(fijo,1.7,2.35,1.25,blue,7.5,1.22,-6.5);B(fijo,1.4,1.75,.08,ink,7.5,1.18,-5.83);B(fijo,1.55,.18,.14,yellow,7.5,2.28,-5.74);q=D(fijo,.45,.12,white,7.5,1.4,-5.72);q.rotation.x=Math.PI/2;q=D(fijo,.27,.14,ink,7.5,1.4,-5.63);q.rotation.x=Math.PI/2;S(fijo,.1,glow(0xffedb0),8,2,-5.68);
   // Muro de muestras.
   B(fijo,1.9,2.15,.18,yellow,-9,1.14,-3);for(let i=0;i<6;i++)canvas(fijo,-9.62+(i%3)*.62,.7+Math.floor(i/3)*.9,-2.86,.5,.68);
@@ -70,12 +70,12 @@ function construirArte(){
   B(fijo,1.7,.14,1.2,white,9,1,-3);[-9.6,-8.4].forEach(v=>B(fijo,.1,.9,.1,ink,-v,.5,-3));const board=B(fijo,1.35,.1,.85,stone,9,1.26,-3);board.rotation.x=-.35;B(fijo,.8,.04,.56,white,9,1.34,-2.94);rod(fijo,[8.6,1.4,-2.8],[9.35,1.43,-3.15],.035,pink);
   // Tendederos de afiches, separados de la zona de encuentro.
   [-9,9].forEach((x,j)=>{[-.55,1.15].forEach(z=>rod(fijo,[x,.06,z],[x,2.25,z],.06,ink));rod(fijo,[x,2.16,-.55],[x,2.16,1.15],.035,ink);for(let i=0;i<3;i++){const z=-.3+i*.55;B(fijo,.06,.82,.46,[white,pink,yellow][(i+j)%3],x,1.68,z);B(fijo,.08,.18,.26,[blue,lime,pink][i],x+(j?-.04:.04),1.72,z)}});
-  // Escultura geomÃ©trica y carrito de pinturas, bajos en primer plano.
+  
   B(fijo,1.25,.18,1.05,white,-9,.13,6.2);const sculpture=S(fijo,.58,pink,-9,.78,6.2);sculpture.scale.set(.58,.55,.46);P(fijo,cone,yellow,-9,1.25,6.2,.38,.6,.38);
   B(fijo,1.2,.58,.8,pink,9,.52,6.2);B(fijo,1.35,.12,.95,white,9,.88,6.2);[8.55,9.45].forEach(x=>wheel(fijo,x,.22,6.65,.18));for(let i=0;i<4;i++)D(fijo,.13,.25,[pink,yellow,blue,lime][i],8.55+i*.3,1.07,6.2);
   // Bote volcado con charco y una bandeja de pintura en las esquinas delanteras.
   const can=D(fijo,.35,.72,blue,-5.9,.42,8.5);can.rotation.z=1.05;const puddle=D(fijo,.7,.045,pink,-5.5,.06,8.3);puddle.scale.z=.6;B(fijo,.52,.1,.65,white,5.9,.15,8.5);B(fijo,.42,.035,.52,yellow,5.9,.22,8.5);rod(fijo,[5.55,.26,8.5],[6.22,.47,8.5],.045,ink);D(fijo,.15,.35,pink,6.28,.48,8.5).rotation.z=1.2;
-  // Detalle de adoquines con ritmo irregular, geometrÃ­a compartida.
+  
   for(let i=0;i<440;i++){const a=i*2.39996,r=3.45+((i*37)%100)/100*6.2,x=Math.cos(a)*r,z=1+Math.sin(a)*r;if(Math.hypot(x,z)>10.9||Math.hypot(x,z-7)<1.65||Math.abs(x)<1.15)continue;const o=B(fijo,.15+(i%3)*.04,.018,.12,i%7?0xa3d06c:0xc5d978,x,.035,z);o.rotation.y=a}
   // Seis movimientos independientes, cada uno unido para limitar llamadas.
   const moves=[];function moving(x,y,z,build){const root=new THREE.Group(),parts=new THREE.Group();root.position.set(x,y,z);build(parts);root.add(bakeArte(parts));g.add(root);moves.push(root)}

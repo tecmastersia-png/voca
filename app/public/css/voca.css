@@ -83,7 +83,7 @@ button.bub{background:#ffc53d;min-height:44px;min-width:52px}button.bub:after{bo
   body.talk #q{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));max-height:26%;padding:12px 14px}
   body.talk #q .opts,body.talk #q .act,body.talk #q p{display:none}
   body.talk #q h1{font-size:17px}
-  #chat{left:var(--gl);width:auto;top:auto;height:52%}
+  #chat{left:var(--gl);width:auto;top:auto;height:60%}
   .opts{grid-template-columns:1fr}.opt{padding:10px 14px}
 }
 .av{margin:0;padding:0 16px 8px;font-size:12px;color:var(--soft)}#q h1:focus{outline:none}

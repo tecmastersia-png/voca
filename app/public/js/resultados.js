@@ -30,7 +30,7 @@ function paths(i){cards=top3();sel=Math.min(i,2);const x=cards[sel],c=x.c;S.scen
     +'<p>Cursos relacionados: '+c.k.map(k=>k+(V.pf&&V.pf.n[k]?' ('+V.pf.n[k]+')':'')).join(', ')+'.'+(pr?' También existe como '+tname(pr).toLowerCase()+': <b>'+pr.n+'</b>, '+pr.d+' años.':'')+'</p>'
     +'<h2>Qué podría no calzar</h2><ul class="steps3 w">'+li(doubts(x),IC.warn)+'</ul><h2>Qué averiguar</h2><ul class="steps3">'+li(learn(x),IC.ask)+'</ul>'
     +'<h2>¿Te ves ahí?</h2><div class="see">'+['Me veo','No sé','No me gusta','No es para alguien como yo'].map((f,j)=>'<button data-v="'+j+'" aria-pressed="'+((V.see||{})[c.id]===j)+'">'+f+'</button>').join('')+'</div>'
-    +'<div class="row act"><button class="main" id="fa">Conversarlo en casa</button><button class="chip" id="wi">¿Y si…?</button><button class="chip" id="mp">Seguir explorando</button></div>',
+    +'<div class="row act"><button class="main" id="fa">Conversarlo en casa</button><button class="chip" id="wi">¿Y si…?</button><button class="chip" id="mp">'+(small()?'Explorar más':'Seguir explorando')+'</button></div>',
     read:tname(c)+', '+c.d+' años. '+reasons(x).replace(/<[^>]+>/g,'')+' Podrías trabajar en '+c.s.join(', ')+'.'});
   on('[data-c]',b=>paths(+b.dataset.c));
   on('[data-v]',b=>{const j=+b.dataset.v;V.see=V.see||{};V.see[c.id]=j;if(j===2){V.no.push(c.id);toast('Bajó de tu lista. Puedes recuperarlo en ¿Y si…?');return paths(sel)}Q.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',q===b));toast(['¡Guardado!','Está bien no saber.','','No lo quitamos. Puedes conversarlo con Eko o en casa.'][j])});

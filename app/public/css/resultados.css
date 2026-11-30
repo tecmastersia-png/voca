@@ -37,3 +37,6 @@
 .trail .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
 .trail .ic svg{width:22px;height:22px}
 @media(max-width:819px){.tab3{font-size:13px;hyphens:auto;padding:9px 3px}}
+@media(max-width:819px){.outs div{padding:11px 5px;font-size:13px;overflow-wrap:normal;hyphens:auto}#q>.act:has(#wi)>*{padding-inline:11px;font-size:13.5px}#q>.act:has(#wi){gap:6px}}
+#chat dl{display:block}#chat dl dt{font-weight:700;font-size:13px;margin-top:8px}#chat dl dd{margin:1px 0 0;font-size:14px;line-height:1.35}
+.chat-ficha summary{font-weight:700;cursor:pointer;padding:3px 0}

@@ -89,7 +89,7 @@ test('el modelo no reduce un rango a una cifra y la ficha conserva sus extremos'
 });
 test('el chat presenta los datos y la traza sin interpretar HTML', () => {
   const fuente = readFileSync(new URL('../public/js/chat.js', import.meta.url), 'utf8');
-  const inicio = fuente.indexOf('  if(Array.isArray(o.fichas))'), fin = fuente.indexOf("$('#log').scrollTop=1e6}", inicio);
+  const inicio = fuente.indexOf('  if(Array.isArray(o.fichas))'), fin = fuente.indexOf('const u=d.previousElementSibling', inicio);
   assert.ok(inicio > 0 && fin > inicio);
   const elemento = tag => ({ tag, children: [], textContent: '', append(...xs) { this.children.push(...xs); } });
   const d = elemento('div'), o = { modo: 'ia', fichas: [{ nombre: 'Derecho', duracion_anios: 6, requisitos: ['examen'], salidas: ['asesoría'], pension_referencial_soles: [0, 2200] }], pasos: ['Consultó la ficha de Derecho'], verificacion: 'Pasó el verificador' };

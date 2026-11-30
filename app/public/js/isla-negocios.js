@@ -1,4 +1,4 @@
-﻿/* VOCA: plaza de emprendimientos. Script global para Three.js r128. */
+/* VOCA: plaza de emprendimientos. Script global para Three.js r128. */
 function construirNegocios(){
   const g=new THREE.Group(), fijo=new THREE.Group();
   const at={feria:[-5,2],pedidos:[5,2],socios:[0,-5]};

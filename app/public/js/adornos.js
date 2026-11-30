@@ -8,8 +8,8 @@ function adornar(M,clave){
   /* no poner nada donde ya hay una pieza alta */
   const caja=new THREE.Box3(),v=new THREE.Vector3(),ocupa=new Set();M.g.updateMatrixWorld(true);
   M.g.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;for(let i=0;i<p.count;i+=3){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);if(v.y>.16&&v.y<6)ocupa.add(Math.round(v.x*2)+','+Math.round(v.z*2))}});
-  const libre=(x,z,m)=>{if(Math.hypot(x,z)>11.6-m*.4)return false;for(const q of no)if(Math.hypot(x-q[0],z-q[1])<q[2]+m*.35)return false;const n=Math.ceil(m*2);for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)if(ocupa.has((Math.round(x*2)+i)+','+(Math.round(z*2)+j)))return false;return true};
-  const busca=(m,z0,z1)=>{for(let k=0;k<60;k++){const a=r()*6.283,d=Math.sqrt(r())*11.3,x=Math.cos(a)*d,z=Math.sin(a)*d;if((z0===undefined||z>z0)&&(z1===undefined||z<z1)&&libre(x,z,m)){no.push([x,z,m]);return [x,z]}}return null};
+  const libre=(x,z,m)=>{if(Math.hypot(x,z)>10.5-m*.5)return false;for(const q of no)if(Math.hypot(x-q[0],z-q[1])<q[2]+m*.35)return false;const n=Math.ceil(m*2);for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)if(ocupa.has((Math.round(x*2)+i)+','+(Math.round(z*2)+j)))return false;return true};
+  const busca=(m,z0,z1)=>{for(let k=0;k<60;k++){const a=r()*6.283,d=Math.sqrt(r())*10.4,x=Math.cos(a)*d,z=Math.sin(a)*d;if((z0===undefined||z>z0)&&(z1===undefined||z<z1)&&libre(x,z,m)){no.push([x,z,m]);return [x,z]}}return null};
   const A=AREAS.find(a=>ISLAS[clave]&&a[0]===ISLAS[clave].area)||AREAS[0],c=A[1],n0=occ.length,g=new THREE.Group();
   const put=(m,f,k,z0,z1)=>{for(let i=0;i<k;i++){const q=busca(m,z0,z1);if(q)f(q[0],q[1])}};
   put(1.1,(x,z)=>g.add(tree(x,z,.7+r()*.35,1+Math.floor(r()*2.99)%3)),6,-11,6);
@@ -23,5 +23,5 @@ function adornar(M,clave){
   M.occ.push(...occ.slice(n0));occ.length=n0;const b=bake(g);M.g.add(b);
   /* pasto */
   const N=small()?260:420,hg=G('ad-pasto',()=>new THREE.ConeGeometry(.035,.3,4)),I=new THREE.InstancedMesh(hg,mat(0x4fae57),N),m4=new THREE.Matrix4(),qq=new THREE.Quaternion(),ej=new THREE.Vector3(0,0,1);let k=0;
-  for(let t=0;t<N*6&&k<N;t++){const a=r()*6.283,d=Math.sqrt(r())*11.4,x=Math.cos(a)*d,z=Math.sin(a)*d;if(Math.abs(x)<1.1&&z>-5)continue;if(!libre(x,z,.1))continue;qq.setFromAxisAngle(ej,(r()-.5)*.5);m4.compose(new THREE.Vector3(x,.14,z),qq,new THREE.Vector3(1,.6+r()*.9,1));I.setMatrixAt(k++,m4)}
+  for(let t=0;t<N*6&&k<N;t++){const a=r()*6.283,d=Math.sqrt(r())*10.4,x=Math.cos(a)*d,z=Math.sin(a)*d;if(Math.abs(x)<1.1&&z>-5)continue;if(!libre(x,z,.1))continue;qq.setFromAxisAngle(ej,(r()-.5)*.5);m4.compose(new THREE.Vector3(x,.14,z),qq,new THREE.Vector3(1,.6+r()*.9,1));I.setMatrixAt(k++,m4)}
   I.count=k;I.frustumCulled=false;M.g.add(I);return M}

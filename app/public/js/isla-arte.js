@@ -1,92 +1,92 @@
-﻿/* Isla de DiseÃ±o GrÃ¡fico: taller y galerÃ­a al aire libre. */
+﻿/* VOCA: taller creativo y galerÃ­a. Three.js r128, script clÃ¡sico. */
 function construirArte(){
   const g=new THREE.Group(), fijo=new THREE.Group(), antes={}, despues={};
   const at={panaderia:[-5,2],cartel:[5,2],mural:[0,-5]};
-  const obst=[[-5,.65,.7],[5,.65,.45],[0,-6.5,.65],[-7,-6.5,.65],[7,-6.5,.65],[-9,-1,.45],[9,-1,.45],[-9,6,.4],[9,6,.4]];
-  const occ=[[-5,.65,.7,2.6],[5,.65,.45,2.8],[0,-6.5,.65,3],[-7,-6.5,.65,3],[7,-6.5,.65,3]];
   const npc={panaderia:[[-6.8,2,Math.PI/2],[-5,3.8,Math.PI],[-3.2,2,-Math.PI/2]],cartel:[[3.2,2,Math.PI/2],[5,3.8,Math.PI],[6.8,2,-Math.PI/2]],mural:[[-1.8,-5,Math.PI/2],[0,-3.2,Math.PI],[1.8,-5,-Math.PI/2]]};
   const pistas={panaderia:[[-7.2,4.2],[-5,5.3],[-2.8,4.2]],cartel:[[2.8,4.2],[5,5.3],[7.2,4.2]],mural:[[-2.2,-2.8],[0,-1.7],[2.2,-2.8]]};
-  const blanco=0xfffbef, tinta=0x27344c, rosa=0xee3d95, amarillo=0xffcf42, azul=0x54cbe1, lima=0xa9db45, gris=0xb9c1c2;
-  const geo=G('arte-cubo',()=>new THREE.BoxGeometry(1,1,1));
-  // Copia lineal a buffers tipados, evitando miles de objetos temporales.
-  function arteHornear(grupo){
-    grupo.updateMatrixWorld(true);const inv=grupo.matrixWorld.clone().invert(), piezas=[[],[]],total=[0,0];
-    grupo.traverse(o=>{if(!o.isMesh)return;const e=o.material.userData.glow?1:0,geo=o.geometry,idx=geo.index,n=idx?idx.count:geo.attributes.position.count; piezas[e].push({o,geo,idx,n,m:new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)});total[e]+=n});
-    const out=new THREE.Group();
-    for(let e=0;e<2;e++){if(!total[e])continue;const p=new Float32Array(total[e]*3),n=new Float32Array(total[e]*3),c=new Float32Array(total[e]*3);let d=0;
-      piezas[e].forEach(q=>{const a=q.geo.attributes.position.array,b=q.geo.attributes.normal.array,vc=q.geo.attributes.color,ca=vc&&vc.array,ix=q.idx&&q.idx.array,m=q.m.elements,nm=new THREE.Matrix3().getNormalMatrix(q.m).elements,col=q.o.material.color,neg=q.m.determinant()<0;
-        for(let k=0;k<q.n;k++){const j=neg?(k%3===1?k+1:k%3===2?k-1:k):k,v=(ix?ix[j]:j)*3,x=a[v],y=a[v+1],z=a[v+2],nx=b[v],ny=b[v+1],nz=b[v+2];p[d]=m[0]*x+m[4]*y+m[8]*z+m[12];p[d+1]=m[1]*x+m[5]*y+m[9]*z+m[13];p[d+2]=m[2]*x+m[6]*y+m[10]*z+m[14];n[d]=nm[0]*nx+nm[3]*ny+nm[6]*nz;n[d+1]=nm[1]*nx+nm[4]*ny+nm[7]*nz;n[d+2]=nm[2]*nx+nm[5]*ny+nm[8]*nz;c[d]=ca?ca[v]:col.r;c[d+1]=ca?ca[v+1]:col.g;c[d+2]=ca?ca[v+2]:col.b;d+=3}});
-      const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(p,3));b.setAttribute('normal',new THREE.BufferAttribute(n,3));b.setAttribute('color',new THREE.BufferAttribute(c,3));const material=e?new THREE.MeshBasicMaterial({vertexColors:true}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8});const o=new THREE.Mesh(b,material);o.castShadow=o.receiveShadow=!e;out.add(o)}return out;
-  }
-  const B=(p,w,h,d,c,x,y,z)=>{const o=me(geo,c,x,y,z);o.scale.set(w,h,d);p.add(o);return o};
-  const D=(p,r,h,c,x,y,z)=>{const o=cyl(r,r,h,c,x,y,z,12);p.add(o);return o};
-  const S=(p,r,c,x,y,z)=>{const o=me(G('arte-esfera',()=>new THREE.IcosahedronGeometry(1,1)),c,x,y,z);o.scale.setScalar(r);p.add(o);return o};
-  const palo=(p,a,b,r,c)=>{const v=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const o=D(p,r,v.length(),c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o};
-  const panel=(p,x,y,z,w,h,c)=>B(p,w,h,.08,c,x,y,z);
-  const circulo=(p,x,y,z,r,c)=>{const o=D(p,r,.04,c,x,y,z);o.rotation.x=Math.PI/2;return o};
-  const composicion=(p,x,y,z,s)=>{panel(p,x,y,z,1.2*s,.9*s,blanco);circulo(p,x-.22*s,y+.08*s,z+.06,.24*s,rosa);const q=panel(p,x+.23*s,y-.1*s,z+.07,.38*s,.34*s,azul);q.rotation.z=.35;panel(p,x+.14*s,y+.29*s,z+.08,.42*s,.07*s,amarillo)};
-  fijo.add(terrain(11.7,6.8,0x70c65c,0x747d9c));
-  const camino=p=>{fijo.add(ribbon(p,1.65,0xe4a0bf,.065),ribbon(p,1.25,0xffefd6,.08))};
-  camino([[0,11],[0,8],[0,5.6],[0,2],[0,-1],[0,-5]]);
-  camino([[0,5.8],[-2,5.1],[-3.8,3.5],[-5,2]]);camino([[0,5.8],[2,5.1],[3.8,3.5],[5,2]]);
-  // El edificio abre sus mesas hacia la plaza; una cubierta liviana marca su perfil.
-  B(fijo,13,.18,3.8,0xe8dfd2,0,.1,-7.25);
-  B(fijo,13,3.7,.22,blanco,0,1.95,-9);
-  B(fijo,13.4,.28,4.1,blanco,0,4,-7.1);
-  B(fijo,13.5,.18,.3,rosa,0,4.16,-5.12);
-  [-6.3,0,6.3].forEach(x=>{B(fijo,.22,3.9,.22,azul,x,2,-5.25);B(fijo,.48,.16,.48,amarillo,x,3.92,-5.25)});
-  for(let i=0;i<7;i++){const x=-5.55+i*1.85;panel(fijo,x,2.65,-8.84,1.35,1.4,i%2?0xe3f7f3:0xc2edf1);B(fijo,.06,1.4,.07,blanco,x,2.65,-8.77);B(fijo,1.35,.06,.07,blanco,x,2.65,-8.77)}
-  B(fijo,4.3,.13,1.1,amarillo,-3.65,1,-7.3);[-5.4,-1.9].forEach(x=>B(fijo,.12,.9,.12,tinta,x,.53,-7.3));
-  // Prensa de serigrafÃ­a con marco, bisagra y tinta.
-  B(fijo,2,.18,1.15,azul,-3.7,1.15,-7.1);const marco=B(fijo,1.45,.12,.9,rosa,-3.7,1.5,-7.25);marco.rotation.x=-.32;
-  B(fijo,1.16,.04,.66,0xf9d9e9,-3.7,1.58,-7.15);[-4.5,-2.9].forEach(x=>B(fijo,.1,.45,.1,tinta,x,1.35,-7.65));
-  for(let i=0;i<4;i++)D(fijo,.13,.26,[rosa,amarillo,azul,lima][i],-5.2+i*.37,1.25,-6.7);
-  // Estantes, papeles, cortadora y muestras en la pared.
-  B(fijo,4,.12,.75,azul,3.3,.95,-7.5);[1.5,5.1].forEach(x=>B(fijo,.1,.85,.1,tinta,x,.5,-7.5));
-  for(let i=0;i<6;i++){B(fijo,.55,.035,.65,[blanco,amarillo,rosa,azul][i%4],2.1+i*.35,1.05+i*.04,-7.4)}
-  B(fijo,1.1,.15,.7,tinta,4.35,1.14,-7.4);B(fijo,.8,.06,.5,blanco,4.35,1.25,-7.35);
-  [-5.4,-3.4,2,4].forEach((x,i)=>composicion(fijo,x,2.6,-8.68,1.05));
-  // Rueda cromÃ¡tica de gran tamaÃ±o, visible sobre la galerÃ­a.
-  const rueda=new THREE.Group();rueda.position.set(0,3,-5.08);const cols=[rosa,0xf67a4f,amarillo,lima,0x39bf91,azul,0x777bda,0xc65ac5];
-  for(let i=0;i<8;i++){const a=i*Math.PI/4;const q=B(rueda,.27,.75,.08,cols[i],Math.sin(a)*.46,Math.cos(a)*.46,0);q.rotation.z=-a}circulo(rueda,0,0,.08,.23,blanco);fijo.add(rueda);
-  // PanaderÃ­a: volumen comÃºn, sus dos identidades cambian por estado.
-  B(fijo,2.4,1.8,1,blanco,-5,.96,.2);B(fijo,2.65,.15,1.2,amarillo,-5,1.9,.2);
-  B(fijo,.65,1.12,.08,0xa8e2e6,-5.68,.65,.75);B(fijo,1.1,.65,.08,0xa8e2e6,-4.65,1,.75);
-  for(let i=0;i<5;i++)B(fijo,.51,.12,.9,i%2?blanco:rosa,-6.02+i*.51,2,.65);
-  // SeÃ±al de ruta: soporte fijo, paneles variables.
-  B(fijo,.14,2.5,.14,tinta,5,1.3,.65);D(fijo,.32,.12,azul,5,.1,.65);
-  // Muro y sus montantes, compartidos por ambas versiones.
-  B(fijo,3.8,2.4,.22,gris,0,1.3,-6.5);[-1.95,1.95].forEach(x=>B(fijo,.16,2.65,.25,blanco,x,1.4,-6.5));
+  const obst=[[-5,.3,.7],[5,.3,.55],[0,-5.9,.6],[-7.5,-6.5,.7],[7.5,-6.5,.7],[-9,-3,.7],[9,-3,.7],[-9,.3,.55],[9,.3,.55],[-9,6.2,.6],[9,6.2,.6],[-5.9,8.5,.5],[5.9,8.5,.5],[-5,-8,1.1],[-2.6,-8,1.1],[0,-8,1.1],[2.6,-8,1.1],[5,-8,1.1]];
+  const occ=[[-5,.3,.7,2.4],[5,.3,.55,2.4],[0,-5.65,.6,2.6],[-7.5,-6.5,.7,2.2],[7.5,-6.5,.7,2.3],[-9,-3,.7,2.4],[9,-3,.7,2.4],[-9,.3,.55,2.2],[9,.3,.55,2.2]];
+  const pink=0xe72983, yellow=0xffd13c, lime=0xb7df35, ink=0x29334c, white=0xfff5e6, blue=0x4ec8d4, coral=0xf87957, stone=0xe6d7ca;
+  const cube=G('arte-cubo',()=>new THREE.BoxGeometry(1,1,1));
+  const cylgeo=G('arte-cilindro',()=>new THREE.CylinderGeometry(1,1,1,16));
+  const sphere=G('arte-esfera',()=>new THREE.IcosahedronGeometry(1,2));
+  const torus=G('arte-aro',()=>new THREE.TorusGeometry(1,.035,6,48));
+  const cone=G('arte-cono',()=>new THREE.ConeGeometry(1,1,16));
+  function P(p,geo,c,x,y,z,sx,sy,sz){const o=me(geo,c,x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o}
+  const B=(p,w,h,d,c,x,y,z)=>P(p,cube,c,x,y,z,w,h,d);
+  const D=(p,r,h,c,x,y,z)=>P(p,cylgeo,c,x,y,z,r,h,r);
+  const S=(p,r,c,x,y,z)=>P(p,sphere,c,x,y,z,r,r,r);
+  const A=(p,r,c,x,y,z)=>P(p,torus,c,x,y,z,r,r,r);
+  function rod(p,a,b,r,c){const v=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a));const o=D(p,r,v.length(),c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o}
+  function bakeArte(group){group.updateMatrixWorld(true);const inv=group.matrixWorld.clone().invert(), lists=[[],[]],counts=[0,0];group.traverse(o=>{if(!o.isMesh)return;const e=o.material.userData.glow?1:0,geo=o.geometry,idx=geo.index,n=idx?idx.count:geo.attributes.position.count;lists[e].push({o,geo,idx,n,m:new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)});counts[e]+=n});const out=new THREE.Group();for(let e=0;e<2;e++){if(!counts[e])continue;const pp=new Float32Array(counts[e]*3),nn=new Float32Array(counts[e]*3),cc=new Float32Array(counts[e]*3);let d=0;lists[e].forEach(q=>{const a=q.geo.attributes.position.array,b=q.geo.attributes.normal.array,vc=q.geo.attributes.color,ca=vc&&vc.array,ix=q.idx&&q.idx.array,m=q.m.elements,nm=new THREE.Matrix3().getNormalMatrix(q.m).elements,col=q.o.material.color,neg=q.m.determinant()<0;for(let k=0;k<q.n;k++){const j=neg?(k%3===1?k+1:k%3===2?k-1:k):k,v=(ix?ix[j]:j)*3,x=a[v],y=a[v+1],z=a[v+2],nx=b[v],ny=b[v+1],nz=b[v+2];pp[d]=m[0]*x+m[4]*y+m[8]*z+m[12];pp[d+1]=m[1]*x+m[5]*y+m[9]*z+m[13];pp[d+2]=m[2]*x+m[6]*y+m[10]*z+m[14];nn[d]=nm[0]*nx+nm[3]*ny+nm[6]*nz;nn[d+1]=nm[1]*nx+nm[4]*ny+nm[7]*nz;nn[d+2]=nm[2]*nx+nm[5]*ny+nm[8]*nz;cc[d]=ca?ca[v]:col.r;cc[d+1]=ca?ca[v+1]:col.g;cc[d+2]=ca?ca[v+2]:col.b;d+=3}});const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pp,3));geo.setAttribute('normal',new THREE.BufferAttribute(nn,3));geo.setAttribute('color',new THREE.BufferAttribute(cc,3));const m=e?new THREE.MeshBasicMaterial({vertexColors:true}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8});const mesh=new THREE.Mesh(geo,m);mesh.castShadow=mesh.receiveShadow=!e;out.add(mesh)}return out}
+  function disc(p,r,h,c,x,y,z){return D(p,r,h,c,x,y,z)}
+  function canvas(p,x,y,z,w,h){B(p,w,h,.10,ink,x,y,z);B(p,w-.12,h-.12,.04,white,x,y,z+.07);const s=S(p,.25, pink,x-w*.23,y+h*.12,z+.12);s.scale.set(.25,.2125,.03);const q=B(p,w*.35,h*.26,.04,blue,x+w*.18,y-h*.13,z+.13);q.rotation.z=.35;B(p,w*.34,.1,.04,yellow,x+w*.12,y+h*.29,z+.14)}
+  function wheel(p,x,y,z,r){const o=D(p,r,.13,ink,x,y,z);o.rotation.x=Math.PI/2;const q=D(p,r*.54,.15,white,x,y,z+.08);q.rotation.x=Math.PI/2}
+  fijo.add(terrain(11.0,6.8,0x75c858,0x897895));
+  // Dos caminos ribeteados y una plaza circular de piedra.
+  const path=pts=>{fijo.add(ribbon(pts,1.85,0xc66e96,.055),ribbon(pts,1.6,white,.067),ribbon(pts,1.37,stone,.079))};
+  path([[0,10.9],[0,8],[0,5],[0,2],[0,-1],[0,-4.8]]);path([[-6.5,1],[-4.5,1.2],[-2.4,1.5],[0,1.5],[2.5,1.5],[4.5,1.2],[6.5,1]]);
+  disc(fijo,3.55,.08,0xbc7290,0,.07,1);disc(fijo,3.38,.08,white,0,.12,1);disc(fijo,3.18,.08,stone,0,.17,1);
+  [1.15,2.1,2.95].forEach((r,i)=>{const o=A(fijo,r,i===1?pink:0xbca9a2,0,.225,1);o.rotation.x=Math.PI/2});
+  for(let i=0;i<96;i++){const a=i*Math.PI*2/96,r=3.04;const q=B(fijo,.13,.025,.22,i%4?0xd2bfb5:yellow,Math.cos(a)*r,.23,1+Math.sin(a)*r);q.rotation.y=-a}
+  // Teselas pulidas en dos coronas de la plaza.
+  for(let i=0;i<150;i++){const a=i*Math.PI*2/(i<80?40:70),r=i<40?1.65:i<80?2.55:2.78;const tile=S(fijo,.075,[pink,yellow,lime,blue][i%4],Math.cos(a)*r,.24,1+Math.sin(a)*r);tile.scale.y=.012}
+  // Fachada de dos cuerpos con esquinas curvas, grandes ventanas iluminadas y escalones.
+  B(fijo,13,.2,3.5,0xc894a7,0,.1,-7.25);
+  B(fijo,7.6,4.35,3.35,pink,-2.55,2.27,-7.25);B(fijo,5.25,3.65,3.35,0xc91d71,3.88,1.92,-7.25);
+  [-6.35,1.25].forEach(x=>{const c=D(fijo,.3,4.35,pink,x,2.27,-5.62)});
+  B(fijo,7.9,.2,3.6,white,-2.55,4.55,-7.25);B(fijo,5.4,.2,3.6,yellow,3.88,3.85,-7.25);
+  B(fijo,7.8,.16,.22,yellow,-2.55,4.72,-5.5);B(fijo,5.35,.16,.22,white,3.88,4.02,-5.5);
+  [-5.25,-3.35,-1.45,2.1,4.1,5.8].forEach((x,i)=>{const h=i<3?2.65:2.2,y=i<3?2.45:2.1;B(fijo,1.53,h,.13,ink,x,y,-5.48);B(fijo,1.37,h-.18,.08,glow(i%2?0xffdf91:0xffefbc),x,y,-5.38);B(fijo,.075,h,.12,white,x,y,-5.31);B(fijo,1.48,.075,.12,white,x,y-.12,-5.31);B(fijo,1.65,.12,.25,white,x,y-h/2-.07,-5.25)});
+  // Toldos rayados, cubierta y lucernarios.
+  [[-4.3,3.75],[3.95,3.35]].forEach(([x,y],j)=>{for(let i=0;i<8;i++){const q=B(fijo,.44,.1,1.0,i%2?white:yellow,x-1.54+i*.44,y,-5.05);q.rotation.x=-.18}B(fijo,3.55,.15,.13,j?pink:lime,x,y-.1,-4.55)});
+  B(fijo,2.3,.18,1.1,ink,-3.1,4.72,-7.25);for(let i=0;i<4;i++)B(fijo,.48,.045,.9,blue,-3.87+i*.51,4.83,-7.25);
+  B(fijo,1.8,.18,.9,ink,4.1,4.02,-7.2);for(let i=0;i<3;i++)B(fijo,.48,.04,.7,blue,3.55+i*.55,4.13,-7.2);
+  for(let i=0;i<3;i++)B(fijo,4.5+i*.45,.13,.38,white,0,.12+i*.13,-5.25-i*.3);
+  // Pincel inclinado y gota como silueta visible sobre el techo.
+  const brush=new THREE.Group();brush.position.set(-.4,4.72,-7.05);brush.rotation.z=-.65;
+  D(brush,.18,2.45,yellow,0,1.23,0);D(brush,.22,.35,white,0,2.48,0);const tip=P(brush,cone,pink,0,2.98,0,.38,.75,.38);brush.scale.setScalar(1.05);fijo.add(brush);
+  const drop=new THREE.Group();drop.position.set(2.05,4.45,-7);const ds=S(drop,.62,blue,0,.57,0);ds.scale.set(1,1.15,.7);P(drop,cone,blue,0,1.27,0,.6,1.15,.42);S(drop,.13,white,-.2,.75,.41);fijo.add(drop);
+  // Los tres problemas comparten una base y cambian mediante grupos independientes.
+  B(fijo,2.6,1.65,1.1,white,-5,.88,.05);B(fijo,2.8,.2,1.3,yellow,-5,1.8,.05);B(fijo,.7,1.15,.08,blue,-5.75,.68,.64);B(fijo,1.1,.7,.08,blue,-4.55,1,.64);
+  B(fijo,.14,2.25,.14,ink,5,1.17,.05);D(fijo,.32,.12,ink,5,.08,.05);
+  B(fijo,3.7,2.3,.24,0xc7bec1,0,1.25,-5.36);[-1.9,1.9].forEach(x=>B(fijo,.15,2.5,.3,white,x,1.35,-5.36));
   ['panaderia','cartel','mural'].forEach(k=>{antes[k]=new THREE.Group();despues[k]=new THREE.Group();g.add(antes[k],despues[k]);despues[k].visible=false});
-  // Dos rÃ³tulos parecidos y un gesto de confusiÃ³n, sin texto.
-  [-5.63,-4.37].forEach(x=>{panel(antes.panaderia,x,1.55,.79,1,.35,0xdabda5);circulo(antes.panaderia,x,1.55,.85,.12,0xcba88e)});
-  circulo(antes.panaderia,-5,2.5,.72,.12,amarillo);B(antes.panaderia,.08,.22,.08,amarillo,-5,2.7,.72);
-  panel(despues.panaderia,-5,1.55,.8,2.2,.48,rosa);circulo(despues.panaderia,-5.55,1.55,.87,.18,amarillo);panel(despues.panaderia,-4.75,1.55,.87,.55,.2,blanco);panel(despues.panaderia,-4.15,1.55,.87,.25,.25,azul);
-  const flecha=(p,x,y,z,c,direccion)=>{B(p,.75,.12,.06,c,x,y,z);const o=B(p,.31,.12,.06,c,x+direccion*.31,y+.1,z);o.rotation.z=-direccion*.7;const q=B(p,.31,.12,.06,c,x+direccion*.31,y-.1,z);q.rotation.z=direccion*.7};
-  panel(antes.cartel,5,2.05,.76,1.6,.8,0xe4ddce);flecha(antes.cartel,5,2.2,.83,rosa,1);flecha(antes.cartel,5,1.9,.84,azul,-1);
-  panel(despues.cartel,5,2.05,.76,1.6,.8,0x4abf8d);flecha(despues.cartel,5,2.05,.83,blanco,1);circulo(despues.cartel,5,2.64,.76,.14,glow(0xffe88a));
-  [-1.5,1.5].forEach(x=>{B(antes.mural,.09,2.3,.09,tinta,x,1.15,-6.25);});[.55,1.15,1.8].forEach(y=>B(antes.mural,3.2,.08,.12,tinta,0,y,-6.25));
-  [-.8,-.4,0,.4,.8].forEach((x,i)=>D(antes.mural,.14,.25,[gris,blanco,rosa,azul,amarillo][i],x,.17,-6.02));
-  panel(despues.mural,0,1.3,-6.35,3.55,2.15,blanco);circulo(despues.mural,-.85,1.65,-6.28,.52,rosa);circulo(despues.mural,.68,1.05,-6.27,.58,azul);const forma=panel(despues.mural,.7,1.8,-6.2,.8,.65,amarillo);forma.rotation.z=.45;panel(despues.mural,-.65,.68,-6.19,1.1,.2,lima);
-  // Caballetes, carteles tendidos, esculturas y cabina fotogrÃ¡fica.
-  [[-8,-4],[8,-4],[-8,3.5],[8,3.5]].forEach(([x,z],i)=>{palo(fijo,[x-.45,.05,z],[x,1.9,z],.045,tinta);palo(fijo,[x+.45,.05,z],[x,1.9,z],.045,tinta);palo(fijo,[x,1.5,z],[x,0,z-.6],.04,tinta);composicion(fijo,x,1.2,z+.09,.75)});
-  [[-8.2,6],[8.2,6]].forEach(([x,z],i)=>{B(fijo,1.4,.15,1,blanco,x,.13,z);D(fijo,.3,1.1,i?rosa:azul,x,.72,z);const s=S(fijo,.48,i?amarillo:lima,x,1.5,z);s.scale.y=1.3});
-  [-1,1].forEach(side=>{const x=side*8.9;palo(fijo,[x,0,-1],[x,2.7,-1],.06,azul);palo(fijo,[x,0,2],[x,2.7,2],.06,azul);palo(fijo,[x,2.6,-1],[x,2.6,2],.025,tinta);for(let i=0;i<3;i++){const z=-.6+i*.95;const p=B(fijo,.05,.76,.65,[rosa,amarillo,blanco][i],x,2.1,z);B(fijo,.06,.12,.38,[blanco,azul,rosa][i],x+side*.04,2.15,z)}});
-  B(fijo,1.8,2.5,1.2,azul,7.5,1.3,-6.5);B(fijo,1.5,1.9,.08,tinta,7.5,1.28,-5.85);B(fijo,1.3,.15,.12,amarillo,7.5,2.42,-5.78);circulo(fijo,7.5,1.6,-5.76,.33,0xc8f3f1);circulo(fijo,7.5,1.6,-5.7,.19,tinta);
-  // Carrito de pinturas y piezas dispersas en la periferia.
-  B(fijo,1,.55,.65,rosa,-7,.55,-6.5);B(fijo,1.15,.12,.8,blanco,-7,.88,-6.5);[-7.37,-6.63].forEach(x=>[-6.8,-6.2].forEach(z=>S(fijo,.12,tinta,x,.15,z)));for(let i=0;i<4;i++)D(fijo,.11,.23,cols[i*2],-7.4+i*.26,1.06,-6.5);
-  [[-9,-7],[9,-7],[-10,0],[10,0],[-9,7],[9,7],[-5,9.7],[5,9.7]].forEach(([x,z],i)=>{D(fijo,.15,1.15,0x946543,x,.57,z);S(fijo,.67,i%2?0x42af76:0x87cf63,x,1.65,z);S(fijo,.42,i%2?0x86d46f:0xa8dc77,x+.4,1.8,z);S(fijo,.35,0x5cbb6d,x-.4,1.65,z)});
-  [[-6,8], [6,8],[-9,-2.7],[9,-2.7]].forEach(([x,z])=>{fijo.add(bench(x,z,0));S(fijo,.32,0x4bb777,x+1,.3,z)});
-  [[-7,5.5],[7,5.5],[-3,9],[3,9],[-9,-5],[9,-5]].forEach(([x,z],i)=>{S(fijo,.35,0x50b96e,x,.25,z);S(fijo,.12,cols[i],x,.55,z)});
-  // Muestras de papel y macizos bajos dan ritmo al césped sin cerrar la plaza.
-  [[-7.1,7.4],[7.1,7.4],[-8,-5.1],[8,-5.1]].forEach(([x,z],i)=>{const o=B(fijo,1.45,.025,.8,blanco,x,.07,z);o.rotation.y=i*.35;const q=B(fijo,.46,.035,.32,cols[i*2],x,.09,z);q.rotation.y=.35+i*.35;D(fijo,.16,.035,cols[(i*2+2)%8],x+.4,.1,z+.15)});
-  for(let i=0;i<36;i++){const a=i*2.4,r=8.5+(i%3)*.48,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x,z-7)<1.8)continue;const q=B(fijo,.06,.13,.06,i%4?0x76c65d:amarillo,x,.1,z);q.rotation.z=(i%3-1)*.25}
-  // Retrato ficticio de una clienta que duda ante los rótulos similares.
-  D(antes.panaderia,.14,.6,0x34455d,-4.05,.36,.35);D(antes.panaderia,.2,.7,azul,-4.05,1,.35);S(antes.panaderia,.22,0xc99472,-4.05,1.52,.35);S(antes.panaderia,.23,tinta,-4.05,1.69,.31);palo(antes.panaderia,[-4.05,1.25,.35],[-4.35,1.53,.35],.065,0xc99472);
-  // Un solo bloque fijo y estados independientes reducen llamadas de dibujo.
-  g.add(arteHornear(fijo));Object.keys(antes).forEach(k=>{const a=arteHornear(antes[k]),d=arteHornear(despues[k]);antes[k].clear();despues[k].clear();antes[k].add(a);despues[k].add(d)});
-  const movil=new THREE.Group();movil.position.set(-7,1.25,-6.5);const pincel=B(movil,.06,.65,.06,amarillo,0,0,0);pincel.rotation.z=.2;g.add(movil);
-  function anim(t,dt){if(typeof calm!=='undefined'&&calm)return;movil.rotation.z=.12*Math.sin(t*1.2)}
+  [-5.65,-4.35].forEach(x=>{B(antes.panaderia,1.14,.47,.1,0xc6b5a9,x,1.48,.7);const q=D(antes.panaderia,.18,.05,white,x,1.48,.78);q.rotation.x=Math.PI/2});
+  B(despues.panaderia,2.42,.62,.1,pink,-5,1.49,.72);let q=D(despues.panaderia,.24,.08,yellow,-5.65,1.49,.8);q.rotation.x=Math.PI/2;B(despues.panaderia,.75,.16,.06,white,-4.7,1.51,.8);B(despues.panaderia,.34,.23,.06,blue,-4.1,1.51,.8);
+  function arrow(p,x,y,z,c,dir){B(p,.95,.16,.08,c,x,y,z);const a=B(p,.4,.16,.08,c,x+dir*.4,y+.12,z);a.rotation.z=-dir*.7;const b=B(p,.4,.16,.08,c,x+dir*.4,y-.12,z);b.rotation.z=dir*.7}
+  B(antes.cartel,1.9,1,.12,white,5,1.9,.15);arrow(antes.cartel,5,2.15,.24,pink,1);arrow(antes.cartel,5,1.65,.25,blue,-1);
+  B(despues.cartel,1.9,1,.12,lime,5,1.9,.15);arrow(despues.cartel,5,1.9,.24,ink,1);S(despues.cartel,.18,glow(0xffea8c),5,2.58,.18);
+  [-1.4,1.4].forEach(x=>B(antes.mural,.09,2.15,.1,ink,x,1.2,-5.16));[.55,1.2,1.85].forEach(y=>B(antes.mural,3,.08,.1,ink,0,y,-5.15));for(let i=0;i<5;i++)D(antes.mural,.16,.28,[pink,white,blue,yellow,lime][i],-1+i*.5,.2,-4.93);
+  canvas(despues.mural,0,1.28,-5.16,3.45,2.08);const sun=S(despues.mural,.42,yellow,1.05,1.68,-4.98);sun.scale.z=.1;
+  // Diez escenas perifÃ©ricas, con siluetas distintas y circulaciÃ³n central libre.
+  // Prensa de serigrafÃ­a.
+  B(fijo,1.8,.16,1.15,ink,-7.5,1,-6.5);[-8.2,-6.8].forEach(x=>B(fijo,.12,.9,.12,ink,x,.5,-6.5));B(fijo,1.45,.1,.9,white,-7.5,1.1,-6.5);const frame=B(fijo,1.5,.12,.9,pink,-7.5,1.55,-6.5);frame.rotation.x=-.4;B(fijo,1.15,.05,.6,lime,-7.5,1.6,-6.45);for(let i=0;i<3;i++)D(fijo,.13,.28,[pink,yellow,blue][i],-8+i*.38,1.3,-6.15);
+  // Cabina fotogrÃ¡fica.
+  B(fijo,1.7,2.35,1.25,blue,7.5,1.22,-6.5);B(fijo,1.4,1.75,.08,ink,7.5,1.18,-5.83);B(fijo,1.55,.18,.14,yellow,7.5,2.28,-5.74);q=D(fijo,.45,.12,white,7.5,1.4,-5.72);q.rotation.x=Math.PI/2;q=D(fijo,.27,.14,ink,7.5,1.4,-5.63);q.rotation.x=Math.PI/2;S(fijo,.1,glow(0xffedb0),8,2,-5.68);
+  // Muro de muestras.
+  B(fijo,1.9,2.15,.18,yellow,-9,1.14,-3);for(let i=0;i<6;i++)canvas(fijo,-9.62+(i%3)*.62,.7+Math.floor(i/3)*.9,-2.86,.5,.68);
+  // Mesa de dibujo.
+  B(fijo,1.7,.14,1.2,white,9,1,-3);[-9.6,-8.4].forEach(v=>B(fijo,.1,.9,.1,ink,-v,.5,-3));const board=B(fijo,1.35,.1,.85,stone,9,1.26,-3);board.rotation.x=-.35;B(fijo,.8,.04,.56,white,9,1.34,-2.94);rod(fijo,[8.6,1.4,-2.8],[9.35,1.43,-3.15],.035,pink);
+  // Tendederos de afiches, separados de la zona de encuentro.
+  [-9,9].forEach((x,j)=>{[-.55,1.15].forEach(z=>rod(fijo,[x,.06,z],[x,2.25,z],.06,ink));rod(fijo,[x,2.16,-.55],[x,2.16,1.15],.035,ink);for(let i=0;i<3;i++){const z=-.3+i*.55;B(fijo,.06,.82,.46,[white,pink,yellow][(i+j)%3],x,1.68,z);B(fijo,.08,.18,.26,[blue,lime,pink][i],x+(j?-.04:.04),1.72,z)}});
+  // Escultura geomÃ©trica y carrito de pinturas, bajos en primer plano.
+  B(fijo,1.25,.18,1.05,white,-9,.13,6.2);const sculpture=S(fijo,.58,pink,-9,.78,6.2);sculpture.scale.set(.58,.55,.46);P(fijo,cone,yellow,-9,1.25,6.2,.38,.6,.38);
+  B(fijo,1.2,.58,.8,pink,9,.52,6.2);B(fijo,1.35,.12,.95,white,9,.88,6.2);[8.55,9.45].forEach(x=>wheel(fijo,x,.22,6.65,.18));for(let i=0;i<4;i++)D(fijo,.13,.25,[pink,yellow,blue,lime][i],8.55+i*.3,1.07,6.2);
+  // Bote volcado con charco y una bandeja de pintura en las esquinas delanteras.
+  const can=D(fijo,.35,.72,blue,-5.9,.42,8.5);can.rotation.z=1.05;const puddle=D(fijo,.7,.045,pink,-5.5,.06,8.3);puddle.scale.z=.6;B(fijo,.52,.1,.65,white,5.9,.15,8.5);B(fijo,.42,.035,.52,yellow,5.9,.22,8.5);rod(fijo,[5.55,.26,8.5],[6.22,.47,8.5],.045,ink);D(fijo,.15,.35,pink,6.28,.48,8.5).rotation.z=1.2;
+  // Detalle de adoquines con ritmo irregular, geometrÃ­a compartida.
+  for(let i=0;i<440;i++){const a=i*2.39996,r=3.45+((i*37)%100)/100*6.2,x=Math.cos(a)*r,z=1+Math.sin(a)*r;if(Math.hypot(x,z)>10.9||Math.hypot(x,z-7)<1.65||Math.abs(x)<1.15)continue;const o=B(fijo,.15+(i%3)*.04,.018,.12,i%7?0xa3d06c:0xc5d978,x,.035,z);o.rotation.y=a}
+  // Seis movimientos independientes, cada uno unido para limitar llamadas.
+  const moves=[];function moving(x,y,z,build){const root=new THREE.Group(),parts=new THREE.Group();root.position.set(x,y,z);build(parts);root.add(bakeArte(parts));g.add(root);moves.push(root)}
+  moving(8.9,2.05,-.1,p=>{const o=A(p,.57,pink,0,0,0);for(let i=0;i<8;i++){const a=i*Math.PI/4;const b=B(p,.34,.34,.08,[pink,coral,yellow,lime,blue,white,0x8880df,0xdd68b9][i],Math.sin(a)*.4,Math.cos(a)*.4,0);b.rotation.z=-a}S(p,.12,white,0,0,.1)});
+  moving(-9,2.2,.25,p=>{B(p,.12,.65,.12,yellow,0,0,0);P(p,cone,pink,0,.46,0,.18,.3,.18)});
+  moving(9,1.3,6.2,p=>{B(p,.08,.65,.08,ink,0,0,0);P(p,cone,yellow,0,.44,0,.15,.28,.15)});
+  moving(-7.5,1.65,-6.5,p=>{B(p,.9,.08,.12,blue,0,0,0);D(p,.08,.17,white,.45,0,0)});
+  moving(-9,.85,6.2,p=>{const b=S(p,.25,lime,0,0,0);b.scale.set(1,1,.8)});
+  moving(7.5,2.53,-6.5,p=>{const a=A(p,.22,yellow,0,0,0);S(p,.12,glow(0xffe5a1),0,0,.03)});
+  g.add(bakeArte(fijo));Object.keys(antes).forEach(k=>{const a=bakeArte(antes[k]),d=bakeArte(despues[k]);antes[k].clear();despues[k].clear();antes[k].add(a);despues[k].add(d)});
+  function anim(t,dt){if(typeof calm!=='undefined'&&calm)return;moves[0].rotation.z=t*.28;moves[1].rotation.z=.12*Math.sin(t*1.1);moves[2].rotation.z=.15*Math.sin(t*1.3);moves[3].rotation.z=.08*Math.sin(t*.9);moves[4].rotation.y=t*.22;moves[5].rotation.z=.1*Math.sin(t*1.4)}
   return {g,at,obst,occ,npc,pistas,antes,despues,anim};
 }
 

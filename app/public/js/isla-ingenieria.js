@@ -1,9 +1,9 @@
-/* VOCA · Ingeniería civil: isla local, script clásico Three.js r128. */
+﻿/* VOCA Â· IngenierÃ­a civil: isla local, script clÃ¡sico Three.js r128. */
 function construirIngenieria(){
   const g=new THREE.Group(), fijo=new THREE.Group(), antes={}, despues={};
   const at={puente:[-5,2],rampa:[0,-4],cancha:[5,2]};
-  const obst=[[-8.8,-4.5,.7],[8.5,-4.8,.65],[-9,5.8,.45],[9,5.8,.45],[-5,-8.4,1],[5,-8.5,.8]];
-  const occ=[[-8.8,-4.5,.7,4.5],[8.5,-4.8,.7,3],[-5,-8.4,1,4.3],[5,-8.5,.8,3.5]];
+  const obst=[[-9,-4.4,.65],[8.7,-4.3,.85],[-8.9,-1.6,.55],[8.8,-.9,.65],[-9,2.4,.48],[9,2.3,.55],[-8,7.1,.6],[8,7.1,.6],[-6.2,8.7,.4],[6.3,8.6,.4],[8,5.1,.3],[-5,-8,1.1],[-3.2,-8,.8],[3.2,-8,.8],[5,-8,1.1]];
+  const occ=[[-9,-4.4,.65,6.2],[8.7,-4.3,.85,2.3],[-8.9,-1.6,.55,2.1],[8.8,-.9,.65,2.4]];
   const npc={puente:[[-6.9,2,Math.PI/2],[-5,3.9,Math.PI],[-3.1,2,-Math.PI/2]],rampa:[[-1.9,-4,Math.PI/2],[0,-2.1,Math.PI],[1.9,-4,-Math.PI/2]],cancha:[[3.1,2,Math.PI/2],[5,3.9,Math.PI],[6.9,2,-Math.PI/2]]};
   const pistas={puente:[[-7.5,4.4],[-5.8,-1.2],[-2.8,4.8]],rampa:[[-3.2,-4.7],[0,-7.2],[3.2,-4.7]],cancha:[[2.8,4.8],[5.8,-1.2],[7.5,4.4]]};
   const naranja=0xf47836, amarillo=0xffcf4b, cielo=0x68c9e2, oscuro=0x354f5c, crema=0xfff1d9, gris=0xb8b6aa, madera=0xc58d5a, verde=0x57b876;
@@ -14,7 +14,7 @@ function construirIngenieria(){
   const Y=(p,r,h,c,x,y,z)=>{const o=me(cilindroGeo,c,x,y,z);o.scale.set(r,h,r);p.add(o);return o};
   const S=(p,r,c,x,y,z)=>{const o=me(esferaGeo,c,x,y,z);o.scale.setScalar(r);p.add(o);return o};
   const P=(p,a,b,r,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);const o=Y(p,r,len,c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/len,dy/len,dz/len));return o};
-  // Fusión lineal: dos materiales, respetando los colores de terreno y emisivos.
+  // FusiÃ³n lineal: dos materiales, respetando los colores de terreno y emisivos.
   function ingenieriaFusion(grupo){
     grupo.updateMatrixWorld(true);const inv=grupo.matrixWorld.clone().invert(),parts=[[],[]],count=[0,0];
     grupo.traverse(o=>{if(!o.isMesh)return;const e=o.material.userData.glow?1:0,geo=o.geometry,idx=geo.index,n=idx?idx.count:geo.attributes.position.count;parts[e].push({o,geo,idx,n,m:new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)});count[e]+=n});
@@ -23,66 +23,51 @@ function construirIngenieria(){
         for(let k=0;k<q.n;k++){const kk=neg?(k%3===1?k+1:k%3===2?k-1:k):k,j=ix?ix[kk]:kk,x=pa.getX(j),y=pa.getY(j),z=pa.getZ(j),nx=na.getX(j),ny=na.getY(j),nz=na.getZ(j);pos[d]=m[0]*x+m[4]*y+m[8]*z+m[12];pos[d+1]=m[1]*x+m[5]*y+m[9]*z+m[13];pos[d+2]=m[2]*x+m[6]*y+m[10]*z+m[14];nor[d]=nm[0]*nx+nm[3]*ny+nm[6]*nz;nor[d+1]=nm[1]*nx+nm[4]*ny+nm[7]*nz;nor[d+2]=nm[2]*nx+nm[5]*ny+nm[8]*nz;col[d]=ca?ca.getX(j):c.r;col[d+1]=ca?ca.getY(j):c.g;col[d+2]=ca?ca.getZ(j):c.b;d+=3}});
       const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));const material=e?new THREE.MeshBasicMaterial({vertexColors:true}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8});const mesh=new THREE.Mesh(geo,material);mesh.castShadow=mesh.receiveShadow=!e;out.add(mesh)}return out;
   }
-  fijo.add(terrain(11.75,6.5,0x6bc879,0x777c84));
-  const camino=p=>{fijo.add(ribbon(p,1.55,0xc5a681,.045));fijo.add(ribbon(p,1.16,0xf8e5c1,.065))};
-  camino([[0,11],[0,8.8],[0,6.1],[0,3.8],[0,0],[0,-4]]);camino([[0,5],[-2,4.8],[-3.8,3.4],[-5,2]]);camino([[0,5],[2,4.8],[3.8,3.4],[5,2]]);
-  // Edificio abierto: estructura de obra, ventanas, andamio y terraza.
-  B(fijo,9.3,.17,3.8,0xd9c9ad,0,.12,-7.2);B(fijo,9,3.8,.22,crema,0,2,-8.9);
-  B(fijo,9.4,.2,4,0xd4d4c8,0,4.05,-7.1);B(fijo,9.5,.13,4.05,naranja,0,4.2,-7.1);
-  [-4.4,4.4].forEach(x=>{B(fijo,.22,3.9,3.7,0xe8ded0,x,2.05,-7.05);B(fijo,.3,3.8,.3,gris,x,2,-5.25)});
-  [-2.9,0,2.9].forEach(x=>{B(fijo,2.3,1.5,.07,oscuro,x,2.5,-8.75);B(fijo,2.08,1.28,.08,0x99dce3,x,2.5,-8.69);B(fijo,.07,1.3,.09,crema,x,2.5,-8.63);B(fijo,2.1,.06,.09,crema,x,2.5,-8.63)});
-  B(fijo,9.1,.3,.35,amarillo,0,3.65,-5.25);B(fijo,3.8,.12,2.2,0xc6b9a4,0,.25,-6.2);
-  // Mesa de planos: lámina técnica gráfica sin letras.
-  B(fijo,2,.12,1.15,madera,-2.5,.95,-6.35);[-3.25,-1.75].forEach(x=>[-6.7,-6].forEach(z=>B(fijo,.09,.87,.09,oscuro,x,.5,z)));
-  B(fijo,1.7,.025,.9,0xe4f7f2,-2.5,1.03,-6.35);for(let i=0;i<5;i++)B(fijo,1.25,.01,.018,cielo,-2.5,1.05,-6.69+i*.15);for(let i=0;i<4;i++)B(fijo,.018,.01,.65,cielo,-3.05+i*.35,1.05,-6.35);
-  // Andamios en fachada lateral, diagonales y plataformas.
-  [-4.2,-3.2].forEach(x=>[-5.35,-6.25].forEach(z=>P(fijo,[x,.1,z],[x,3.5,z],.035,oscuro)));
-  [1,2.1,3.2].forEach(y=>{B(fijo,1.2,.08,1.05,madera,-3.7,y,-5.8);P(fijo,[-4.2,y,-5.3],[-3.2,y+.85,-5.3],.025,oscuro)});
-  // Grúa torre: base, entramado, pluma, contrapeso y carga suspendida.
-  B(fijo,1.2,.18,1.2,gris,-8.8,.12,-4.5);for(const x of [-9.12,-8.48])for(const z of [-4.82,-4.18])P(fijo,[x,.2,z],[x,6.3,z],.055,amarillo);
-  for(let y=.5;y<6.2;y+=.65){P(fijo,[-9.12,y,-4.15],[-8.48,y+.6,-4.15],.025,amarillo);P(fijo,[-9.12,y,-4.84],[-8.48,y+.6,-4.84],.025,amarillo);P(fijo,[-9.12,y,-4.15],[-8.48,y,-4.15],.035,amarillo)}
-  B(fijo,6.6,.18,.25,amarillo,-6.4,6.35,-4.5);B(fijo,1,.42,.7,gris,-9.8,6.18,-4.5);for(let x=-8.8;x< -3.2;x+=.6)P(fijo,[x,6.35,-4.5],[x+.6,6.85,-4.5],.025,amarillo);P(fijo,[-8.8,6.85,-4.5],[-3.2,6.35,-4.5],.035,amarillo);
-  P(fijo,[-4.1,6.3,-4.5],[-4.1,4.65,-4.5],.018,oscuro);B(fijo,.75,.22,.65,gris,-4.1,4.48,-4.5);
-  // Caseta y estantería de materiales ordenados.
-  B(fijo,2.1,1.8,1.6,0xf4dfbf,7.8,.95,-6.2);B(fijo,2.3,.16,1.8,cielo,7.8,1.94,-6.2);B(fijo,.65,1.2,.05,oscuro,7.25,.72,-5.37);B(fijo,.62,.6,.06,0x9cdae1,8.2,1.2,-5.36);
-  for(let i=0;i<4;i++)for(let j=0;j<2;j++)B(fijo,.48,.24,.7,i%2?0xbdb7a9:0xd5c3a8,6.2+i*.5,.18+j*.25,-8.2);
-  // Excavadora genérica con orugas y brazo articulado.
-  B(fijo,2.1,.35,1.25,oscuro,8.2,.34,-3.3);[-3.82,-2.78].forEach(z=>{B(fijo,2.15,.36,.25,oscuro,8.2,.28,z);for(let i=0;i<5;i++)Y(fijo,.14,.27,gris,7.45+i*.36,.28,z).rotation.x=Math.PI/2});
-  B(fijo,1.5,.45,1.05,amarillo,8.2,.72,-3.3);B(fijo,.75,.85,.85,naranja,8.55,1.33,-3.3);B(fijo,.58,.5,.035,cielo,8.55,1.4,-2.86);
-  P(fijo,[7.65,.95,-3.3],[6.65,2,-3.3],.13,amarillo);P(fijo,[6.65,2,-3.3],[6.05,.9,-3.3],.12,amarillo);B(fijo,.65,.23,.7,gris,5.86,.75,-3.3);
-  // Mezcladora, con tambor inclinado y rueda.
-  B(fijo,1.15,.18,.7,oscuro,-7.8,.32,-7);[-8.2,-7.4].forEach(x=>Y(fijo,.18,.16,oscuro,x,.18,-6.6).rotation.x=Math.PI/2);
-  const tambor=Y(fijo,.48,.9,naranja,-7.8,1,-7);tambor.rotation.z=-.55;P(fijo,[-8.2,.4,-7],[-7.8,1,-7],.055,gris);P(fijo,[-7.4,.4,-7],[-7.8,1,-7],.055,gris);
-  // Riachuelo visible bajo el puente.
-  fijo.add(ribbon([[-9,-.4],[-7.3,.2],[-5,1],[-3,1.4],[-1.5,1.5]],1.15,0x59c7de,.08));
-  // Teodolito sobre trípode y tubos apilados.
-  [[-7.6,-1.9],[-8.2,-1.5],[-7.8,-1.15]].forEach(([x,z])=>P(fijo,[x,.08,z],[-7.85,1.15,-1.55],.035,amarillo));Y(fijo,.18,.14,oscuro,-7.85,1.2,-1.55);B(fijo,.55,.25,.25,amarillo,-7.85,1.42,-1.55);
-  for(let i=0;i<4;i++)Y(fijo,.2,1.15,0x9ca9a4,7.5+i*.42,.23,-7.8).rotation.x=Math.PI/2;
-  // Vegetación y mobiliario en los márgenes.
-  [[-9,6],[-9.8,1],[-9.4,-7],[9.4,6],[9.7,.2],[9.4,-7],[-5.7,9.4],[5.7,9.4]].forEach(([x,z],i)=>{Y(fijo,.12,1,0x86664d,x,.5,z);S(fijo,.65,i%2?0x45a968:0x67c777,x,1.45,z);S(fijo,.46,0x89d787,x+.35,1.8,z+.1);S(fijo,.4,0x55b974,x-.4,1.5,z)});
-  [[-8.8,7.5],[8.8,7.5],[-6.8,-8.6],[6.7,-8.8],[-9,3.7],[9,3.7]].forEach(([x,z],i)=>{S(fijo,.35,verde,x,.28,z);S(fijo,.23,0x88d78b,x+.27,.3,z+.1);S(fijo,.08,i%2?amarillo:crema,x,.6,z)});
-  fijo.add(bench(-4.1,8.8,0),bench(4.1,8.8,0));
-  // Conos, pilas de tablones y detalles de trabajo periféricos.
-  [[-8.1,3.9],[8.3,3.9],[-6,-6.7],[6,-6.6]].forEach(([x,z])=>{B(fijo,.35,.05,.35,oscuro,x,.06,z);const o=me(G('ingenieria-cono',()=>new THREE.ConeGeometry(.16,.45,8)),naranja,x,.3,z);fijo.add(o);Y(fijo,.115,.06,crema,x,.27,z)});
-  for(let i=0;i<4;i++)B(fijo,1.3,.1,.18,madera,-6.2,.14+i*.11,-8.7);
-  // Taller de proyecto abierto: paneles de planos, muestras y estructura.
-  B(fijo,2.25,1.45,.08,0x416b79,2.35,2.3,-8.53);
-  B(fijo,2.04,1.25,.035,0xc1e9e8,2.35,2.3,-8.46);
-  for(let i=0;i<6;i++)B(fijo,1.72,.025,.02,0x76b5c6,2.35,1.85+i*.18,-8.42);
-  for(let i=0;i<5;i++)B(fijo,.025,.95,.02,0x76b5c6,1.65+i*.35,2.3,-8.42);
-  B(fijo,1.6,.8,.03,crema,-.25,2.2,-8.47);
-  for(let i=0;i<4;i++)B(fijo,1.25,.025,.02,cielo,-.25,1.96+i*.16,-8.43);
-  [-2.8,0,2.8].forEach(x=>{B(fijo,.12,3.4,.14,0xc8c9bd,x,1.8,-8.4);B(fijo,.28,.12,.3,naranja,x,3.55,-8.35)});
-  B(fijo,1.45,.1,.55,amarillo,2.8,.9,-6.3);[-.55,.55].forEach(dx=>B(fijo,.08,.8,.08,oscuro,2.8+dx,.5,-6.3));
-  for(let i=0;i<4;i++)B(fijo,.25,.18,.3,[gris,naranja,cielo,amarillo][i],2.27+i*.35,1.05,-6.3);
-  // Bancos de materiales, jardineras y mojones dejan despejada la plaza.
-  [[-7.2,7.35],[7.2,7.35]].forEach(([x,z],i)=>{B(fijo,1.3,.22,.7,0xb79a7a,x,.15,z);B(fijo,1.15,.12,.55,0x63955f,x,.32,z);for(let j=0;j<5;j++){S(fijo,.14,0x5ebd77,x-.45+j*.22,.44,z);S(fijo,.055,j%2?amarillo:crema,x-.45+j*.22,.57,z)}});
-  [[-6.8,-2.8],[6.9,-1.2]].forEach(([x,z],i)=>{B(fijo,1.05,.14,.7,madera,x,.16,z);for(let j=0;j<3;j++)B(fijo,.9,.1,.15,i?gris:0xd2b28a,x,.28+j*.11,z)});
-  // Juntas y franjas de seguridad acompa?an la entrada al edificio.
-  for(let i=0;i<7;i++){B(fijo,.55,.012,.025,0xd6bd9a,0,.085,5.8-i*.67);B(fijo,.18,.025,.32,i%2?oscuro:amarillo,-1.25+i*.4,.22,-5.05)}
-  // Una carretilla y rollos de planos junto a la zona de trabajo.
-  B(fijo,.8,.25,.55,naranja,6.2,.55,-6.3);P(fijo,[5.8,.45,-6.3],[6.65,.2,-6.3],.045,oscuro);Y(fijo,.18,.12,oscuro,6.62,.2,-6.3).rotation.x=Math.PI/2;
-  for(let i=0;i<3;i++)Y(fijo,.11,.8,crema,-1.8,.22,-7.4+i*.24).rotation.z=Math.PI/2;
+  // Topograf?a, plaza de piedra y recorridos con doble borde.
+  fijo.add(terrain(10.95,6.5,0x5cba70,0x6f7c80));
+  const plaza=me(G('ingenieria-plaza',()=>new THREE.CircleGeometry(3.35,210,0,Math.PI*2)),0xc7bba5,0,.055,1.8);plaza.rotation.x=-Math.PI/2;fijo.add(plaza);
+  const aroGeo=G('ingenieria-aro',()=>new THREE.TorusGeometry(1,.025,6,100));
+  [1.45,2.35,3.25].forEach((r,i)=>{const o=me(aroGeo,i===1?naranja:0x7c8c8c,0,.08,1.8);o.rotation.x=Math.PI/2;o.scale.setScalar(r);fijo.add(o)});
+  function camino(q){fijo.add(ribbon(q,1.75,0x687f84,.045),ribbon(q,1.53,0xe5cfaa,.06),ribbon(q,1.25,0xc8c1ae,.075))}
+  camino([[0,10.8],[0,8],[0,5],[0,2],[0,-2],[0,-4.8]]);camino([[0,3],[-2,2.6],[-5,2]]);camino([[0,3],[2,2.6],[5,2]]);
+  // Pavimento continuo subdividido: las juntas forman una trama de obra.
+  const losaGeo=G('ingenieria-losetas',()=>{const q=new THREE.PlaneGeometry(5.3,4.2,145,145),a=q.attributes.position,c=[];for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),v=((Math.floor((x+3)*3)+Math.floor((y+3)*3))%2)?0.88:0.96;c.push(v,v*.97,v*.9)}q.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return q});
+  const losa=me(losaGeo,0xc9c6b7,0,.08,1.5);losa.rotation.x=-Math.PI/2;fijo.add(losa);
+  // Dos vol?menes de hormig?n, fachada acristalada y cubierta t?cnica.
+  B(fijo,12.8,.25,3.5,0x7c8c8b,0,.14,-7.25);
+  B(fijo,8.2,4.45,3.35,0xb8c7c3,-2.2,2.32,-7.25);B(fijo,4.4,3.7,3.35,0x24718b,4.05,1.95,-7.25);
+  B(fijo,8.4,.2,3.55,0xf07831,-2.2,4.65,-7.25);B(fijo,4.6,.2,3.55,0xf8a038,4.05,3.88,-7.25);
+  [-5.85,-3.7,-1.5,.7,2.8,5.0].forEach((x,i)=>{const h=i<4?2.45:2.05,y=i<4?2.35:2.05;B(fijo,1.87,h,.1,oscuro,x,y,-5.53);B(fijo,1.68,h-.2,.08,glow(i%2?0xffd18a:0x9be5ed),x,y,-5.45);B(fijo,.065,h-.15,.08,crema,x,y,-5.38);B(fijo,1.7,.065,.08,crema,x,y+.2,-5.37);B(fijo,1.9,.12,.65,i%2?amarillo:naranja,x,y+h/2+.22,-5.28)});
+  [-6.3,1.95,6.3].forEach(x=>B(fijo,.22,3.8,.25,0xe7dfcf,x,1.95,-5.46));
+  B(fijo,12.8,.2,.35,0x315e71,0,3.75,-5.42);B(fijo,7.8,.08,.16,glow(0xffb75e),-2.2,4.41,-5.32);
+  for(let i=0;i<4;i++)B(fijo,4.5-i*.3,.13,.4,0xd1c5ad,0,.12+i*.13,-4.65-i*.3);
+  for(let i=0;i<9;i++)B(fijo,.45,.15,.5,i%2?0x548698:0xe4a449,-5.2+i*.65,4.82,-7.6);
+  // Casco tridimensional sobre comp?s abierto; cilindro semiesf?rico compartido.
+  const cascoGeo=G('ingenieria-casco',()=>new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2));const casco=me(cascoGeo,amarillo,-2.3,4.82,-7.1);casco.scale.set(1.25,1.05,.85);fijo.add(casco);
+  B(fijo,2.85,.12,1.9,0xf39826,-2.3,4.87,-7.05);B(fijo,.16,.8,.12,0xffd95a,-2.3,5.35,-6.27);
+  P(fijo,[1.15,6.05,-6.8],[.25,4.9,-6.8],.09,0xffd05b);P(fijo,[1.15,6.05,-6.8],[2.05,4.9,-6.8],.09,0xffd05b);Y(fijo,.16,.16,oscuro,1.15,6.05,-6.8).rotation.x=Math.PI/2;
+  // Gr?a, fuste triangulado y pluma giratoria.
+  B(fijo,1.1,.18,1.1,gris,-9,.12,-4.4);
+  [-.3,.3].forEach(dx=>[-.3,.3].forEach(dz=>P(fijo,[-9+dx,.2,-4.4+dz],[-9+dx,5.8,-4.4+dz],.055,amarillo)));
+  for(let y=.4;y<5.8;y+=.55){P(fijo,[-9.3,y,-4.08],[-8.7,y+.53,-4.08],.027,amarillo);P(fijo,[-9.3,y,-4.72],[-8.7,y+.53,-4.72],.027,amarillo);P(fijo,[-9.3,y,-4.08],[-8.7,y,-4.08],.03,amarillo)}
+  const craneParts=new THREE.Group();B(craneParts,5.1,.16,.22,amarillo,1.55,0,0);B(craneParts,1,.42,.7,oscuro,-.65,-.2,0);for(let x=0;x<3.7;x+=.55)P(craneParts,[x,.06,0],[x+.55,.55,0],.03,amarillo);P(craneParts,[0,.58,0],[3.8,.06,0],.035,amarillo);P(craneParts,[3.3,0,0],[3.3,-1.25,0],.025,oscuro);B(craneParts,.75,.22,.6,gris,3.3,-1.37,0);const grua=ingenieriaFusion(craneParts);grua.position.set(-9,5.95,-4.4);g.add(grua);
+  // Excavadora con orugas y pala.
+  B(fijo,2,.36,1.1,oscuro,8.7,.3,-4.3);[-4.8,-3.8].forEach(z=>{B(fijo,2,.32,.22,oscuro,8.7,.22,z);for(let i=0;i<5;i++)Y(fijo,.13,.23,gris,7.95+i*.36,.24,z).rotation.x=Math.PI/2});B(fijo,1.45,.48,.95,naranja,8.7,.72,-4.3);B(fijo,.75,.85,.83,amarillo,9.05,1.34,-4.3);B(fijo,.59,.52,.04,glow(0x95dfea),9.05,1.38,-3.87);P(fijo,[8.1,.95,-4.3],[7.35,1.95,-4.3],.13,amarillo);P(fijo,[7.35,1.95,-4.3],[6.8,.9,-4.3],.12,amarillo);B(fijo,.6,.24,.7,gris,6.65,.75,-4.3);
+  // Andamio y torre de agua.
+  [-9.4,-8.4].forEach(x=>[-2.1,-1.2].forEach(z=>P(fijo,[x,.1,z],[x,2.4,z],.045,oscuro)));[.8,1.7,2.35].forEach(y=>{B(fijo,1.15,.08,1,madera,-8.9,y,-1.65);P(fijo,[-9.4,y,-1.1],[-8.4,y+.55,-1.1],.035,naranja)});
+  [8.35,9.25].forEach(x=>[-1.3,-.5].forEach(z=>P(fijo,[x,.1,z],[x,1.65,z],.06,oscuro)));Y(fijo,.65,1.05,0x438ba3,8.8,1.9,-.9);Y(fijo,.7,.12,amarillo,8.8,2.45,-.9);
+  // Mezcladora animada, mesa de maqueta, teodolito, tuber?as y vigas.
+  B(fijo,1.1,.18,.65,oscuro,-9,.3,2.4);[-9.35,-8.65].forEach(x=>Y(fijo,.17,.16,oscuro,x,.18,2.75).rotation.x=Math.PI/2);P(fijo,[-9.4,.35,2.4],[-9,1.1,2.4],.05,gris);P(fijo,[-8.6,.35,2.4],[-9,1.1,2.4],.05,gris);
+  const drumParts=new THREE.Group();Y(drumParts,.48,.9,naranja,0,0,0);B(drumParts,.95,.12,.12,crema,0,0,0);const tambor=ingenieriaFusion(drumParts);tambor.position.set(-9,1.05,2.4);tambor.rotation.z=-.55;g.add(tambor);
+  B(fijo,1.6,.14,1.05,madera,9,.8,2.3);[-.65,.65].forEach(dx=>[-.4,.4].forEach(dz=>B(fijo,.1,.8,.1,oscuro,9+dx,.4,2.3+dz)));for(let i=0;i<6;i++)B(fijo,.22,.25+(i%3)*.15,.25,[0xd1c8b4,0x478ba3,0xf18c3d][i%3],8.5+(i%3)*.45,1+(i%3)*.075,2.05+Math.floor(i/3)*.42);
+  [[-8.35,6.75],[-7.65,6.75],[-8,7.5]].forEach(([x,z])=>P(fijo,[x,.08,z],[-8,1.15,7.05],.04,amarillo));Y(fijo,.19,.13,oscuro,-8,1.2,7.05);B(fijo,.6,.27,.28,amarillo,-8,1.42,7.05);Y(fijo,.13,.15,oscuro,-7.68,1.42,7.05).rotation.z=Math.PI/2;
+  for(let i=0;i<4;i++)Y(fijo,.19,1.15,i%2?0x8aa5ab:0xc9d0c8,7.4+i*.37,.23,7.1).rotation.x=Math.PI/2;
+  for(let i=0;i<4;i++)B(fijo,1.25,.12,.22,0x628398,6.3,.14+i*.13,8.6);
+  for(let i=0;i<3;i++){B(fijo,.65,.09,.3,oscuro,-6.2+i*.25,.09+i*.12,8.7);B(fijo,.55,.08,.23,naranja,-6.2+i*.25,.18+i*.12,8.7)}
+  // Agua del puente y se?ales de seguridad.
+  fijo.add(ribbon([[-9,.4],[-7.2,.8],[-5,1],[-3,1.3]],1.2,0x45bdd3,.07));
+  [[-9.5,4.7],[9.5,4.7],[6.6,6.9],[-7.4,8.5]].forEach(([x,z])=>{B(fijo,.38,.06,.38,oscuro,x,.08,z);const o=me(G('ingenieria-cono',()=>new THREE.ConeGeometry(.18,.48,12)),naranja,x,.35,z);fijo.add(o);Y(fijo,.125,.06,crema,x,.34,z)});
+  B(fijo,1.35,.16,.1,amarillo,8,.8,5.1);[-.55,.55].forEach(dx=>P(fijo,[8+dx,.1,5.1],[8+dx,.85,5.1],.05,oscuro));
   g.add(ingenieriaFusion(fijo));
   ['puente','rampa','cancha'].forEach(k=>{antes[k]=new THREE.Group();despues[k]=new THREE.Group();despues[k].visible=false;g.add(antes[k],despues[k])});
   // Los tres cambios son conjuntos completos y visibles al alternar.
@@ -93,7 +78,9 @@ function construirIngenieria(){
   ingenieriaEstado(despues.rampa,p=>{const r=B(p,2,.12,2.3,0xd2d1c3,0,.31,-4);r.rotation.x=-.12;[-1.1,1.1].forEach(x=>{P(p,[x,.7,-5],[x,.95,-3],.055,cielo);[-5,-4,-3].forEach((z,i)=>P(p,[x,.18+i*.12,z],[x,.7+i*.12,z],.04,oscuro))});B(p,2.1,.12,.5,crema,0,.45,-2.8)});
   function ingenieriaCancha(p,seca){B(p,2.8,.1,2.25,seca?0xe6a36b:0x8da69d,5,.12,2);[-1.2,1.2].forEach(dx=>B(p,.045,.018,2.05,crema,5+dx,.19,2));[-.96,.96].forEach(dz=>B(p,2.4,.018,.045,crema,5,.19,2+dz));B(p,.04,.02,2,crema,5,.2,2);if(seca){[-1.3,1.3].forEach(dx=>{B(p,.14,.04,2.3,oscuro,5+dx,.2,2);for(let j=0;j<9;j++)B(p,.12,.02,.035,gris,5+dx,.23,1.08+j*.23)})}else{[[-.6,-.4],[.55,.45],[.1,-.6]].forEach(([x,z],i)=>{const o=Y(p,.32+i*.06,.025,cielo,5+x,.205,2+z);o.scale.z=.55})}}
   ingenieriaEstado(antes.cancha,p=>ingenieriaCancha(p,false));ingenieriaEstado(despues.cancha,p=>ingenieriaCancha(p,true));
-  const baliza=S(g,.11,glow(0xffdf87),-8.8,6.95,-4.5),agua=S(g,.09,glow(0xc3f4f3),-6.8,.15,.35);
-  function ingenieriaAnim(t,dt){if(typeof calm!=='undefined'&&calm)return;baliza.scale.setScalar(.85+.15*Math.sin(t*1.8));agua.scale.setScalar(.8+.2*Math.sin(t*1.3))}
+  const baliza=S(g,.12,glow(0xffc850),-9,6.2,-4.4), agua=S(g,.11,glow(0xb8f4f5),-6.8,.14,.65);
+  const indicador=S(g,.11,glow(0xffbc51),8.8,2.55,-.9), reflejo=S(g,.09,glow(0xcaf6f6),-7.8,.14,.6);
+  function ingenieriaAnim(t,dt){if(typeof calm!=='undefined'&&calm)return;grua.rotation.y=.18*Math.sin(t*.27);tambor.rotation.y=t*.8;baliza.scale.setScalar(.85+.15*Math.sin(t*1.8));agua.scale.setScalar(.8+.2*Math.sin(t*1.3));indicador.position.y=2.55+.08*Math.sin(t*1.5);indicador.scale.setScalar(.9+.1*Math.sin(t*2.1));reflejo.scale.setScalar(.85+.15*Math.sin(t*1.7+1))}
   return {g,at,obst,occ,npc,pistas,antes,despues,anim:ingenieriaAnim};
 }
+

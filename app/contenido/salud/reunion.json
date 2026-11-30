@@ -1,0 +1,22 @@
+[
+  {
+    "texto": "Preguntar cómo se siente cada quien",
+    "respuesta": "Nadie me lo había preguntado.",
+    "sube": 24
+  },
+  {
+    "texto": "Explicar con palabras simples",
+    "respuesta": "Ah, ahora sí se entiende.",
+    "sube": 28
+  },
+  {
+    "texto": "Cuidar que nadie quede expuesto",
+    "respuesta": "Gracias, así me siento en confianza.",
+    "sube": 26
+  },
+  {
+    "texto": "Hablar más despacio y cerca",
+    "respuesta": "Con calma es más fácil.",
+    "sube": 22
+  }
+]

@@ -40,7 +40,9 @@ async function understand(tx){if(CRISIS.test(tx)){if($('#tx'))$('#tx').value='';
   return L}
 
 /* --- lo vivido en el juego se confirma antes de contar --- */
-function confirmGame(){S.p=null;S.st=null;clearB();goHome();if(ok)rings.visible=false;guardarDatos();const g=[...new Set(Object.values(progreso).flatMap(p=>p.log).filter(x=>!Object.values(S.patNo||{}).includes(x.tag)).map(x=>G2I[x.tag]))].filter(i=>!V.int.includes(i));
+/* lo vivido en todas las islas: cómo actuó y el tema de las islas donde no dijo «no me vi» */
+function vivido(){guardarDatos();const h=Object.values(progreso).flatMap(p=>p.log).filter(x=>!Object.values(S.patNo||{}).includes(x.tag)).map(x=>G2I[x.tag]),t=Object.keys(progreso).flatMap(k=>{const p=progreso[k],c=DB.find(x=>x.id===ISLAS[k].carreraId);return c&&Object.keys(p.solved).some(q=>p.feel[q]!==2)?c.i.slice(0,2):[]});return [...new Set(t.concat(h))].filter(i=>i&&TERMS.includes(i)&&!V.int.includes(i))}
+function confirmGame(){S.p=null;S.st=null;clearB();goHome();if(ok)rings.visible=false;const g=vivido();
   if(!g.length)return ask();S.scene='avatar';S.face=0;nav(1);stand();
   el({tag:'Lo que hiciste en el juego',t:'¿Cuánto de esto es tuyo?',p:'Jugarlo no significa que te guste. Marca solo lo que sí.',eko:1,wide:1,hint:'Piensa en qué momento se te pasó el tiempo volando.',body:fichas(g.map(i=>ficha('g',i,i,V.game.includes(i))).join(''))+'<div class="row act"><button class="main" id="n">Ver mis caminos</button></div>',read:g.join(', ')});
   on('[data-g]',b=>{const i=b.dataset.g,j=V.game.indexOf(i);j>=0?V.game.splice(j,1):V.game.push(i);b.setAttribute('aria-pressed',V.game.includes(i));sfx('pop')});on('#n',ask)}
@@ -48,7 +50,7 @@ function stand(){if(ok){avatar.position.set(0,.06,7);avatar.rotation.y=0;orbit=0
 let asked=[];
 /* --- la pregunta que separa caminos --- */
 function ask(back){
-  let q;if(back===true){q=asked.pop();if(!q){const g=S.log.map(x=>G2I[x.tag]).filter(i=>i&&!V.int.includes(i));return g.length?confirmGame():mapView()}delete V.ask[q.i];V.int=V.int.filter(i=>i!==q.i)}else q=Object.keys(V.ask).length<4?nextQ():null;
+  let q;if(back===true){q=asked.pop();if(!q){const g=vivido();return g.length?confirmGame():mapView()}delete V.ask[q.i];V.int=V.int.filter(i=>i!==q.i)}else q=Object.keys(V.ask).length<4?nextQ():null;
   if(!q)return paths(0);S.scene='avatar';S.face=0;S.suit=null;nav(1);if(ok)dressUp();stand();S.ctx='VOCA pregunta por un interés que separa caminos: '+q.i+'.';S.topic='tus caminos';S.sugs='¿Para qué me preguntas esto?';resetChat();
   const y=q.y.slice(0,3).map(c=>c.n).join(', ');
   el({tag:'La pregunta que separa caminos',t:'¿Te interesa '+q.i+'?',p:(q.h?'Lo insinuaste al hablar de ti. ':'')+'Te lo pregunto porque acerca o aleja: '+y+'.',eko:1,wide:1,hint:'¿Recuerdas alguna vez que lo hiciste? ¿Cómo te sentiste?',body:optH(['Sí','No','No sé'])+'<div class="row act"><button class="chip" id="bk">Volver</button></div>'});

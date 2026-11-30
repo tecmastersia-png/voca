@@ -79,11 +79,13 @@ function pInv(x,done){const D=SC[S.p.id];let c=0;
   mini('Investigar','Encuentra tres pistas. Tócalas o camina hasta la luz.','<span class="cnt">0 de 3 pistas</span><div class="row act"><button class="main" id="nx">Ir a la más cercana</button></div>');
   let ni=0;on('#nx',()=>{if(!ok){if(ni<3)take(ni++);return}const A=avatar.position,l=fx.items.filter(o=>o.visible).sort((a,b)=>a.position.distanceTo(A)-b.position.distanceTo(A))[0];if(l)go(l.position.x,l.position.z,()=>S.st&&S.st.grab(l))});skip(x,done)}
 /* Juntar a las partes: reunión con clima */
+/* cada isla puede tener su propia forma de llevar la reunión */
+const mvs=()=>ISLAS[islaActiva].MV||MV;
 function pDia(x,done){const D=SC[S.p.id],N=cast();let lv=20,rd=0,used=[];
   const round=()=>{const w=D.m[rd],n=N[w[0]];if(ok){clearB();n.userData.talk=tnow+2.4;bub(n,w[1]);sfx('tense');emote(N[(w[0]+1)%3],'!')}
-    mini('Reunión','«'+w[1]+'» ¿Qué haces?','<div class="mt" role="img" aria-label="Clima de la reunión"><i style="width:'+lv+'%"></i></div><div class="opts">'+MV.map((m,i)=>used.includes(i)?'':'<button class="opt" data-m="'+i+'">'+m[0]+'</button>').join('')+'</div>');
-    on('[data-m]',b=>{const m=MV[+b.dataset.m];used.push(+b.dataset.m);lv+=m[2];$('.mt i').style.width=lv+'%';Q.querySelectorAll('[data-m]').forEach(q=>q.disabled=true);sfx('warm');if(ok){S.st.speak=tnow+1;clearB();N[w[0]].userData.talk=tnow+1.8;bub(N[w[0]],m[1]);emote(N[(w[0]+2)%3],'♥')}rd++;later(()=>rd<2?round():end(),2200)});skip(x,done)};
-  const end=()=>{S.note='En la reunión: '+used.map(u=>MV[u][0].toLowerCase()).join(' y ')+'. Los dos lados aceptaron seguir conversando.';if(ok){clearB();N.forEach((n,i)=>{n.userData.talk=tnow+1.6;later(()=>emote(n,'♥'),i*180)});confetti(ROOM.com[0],2.4,0)}outro(x,done)};
+    mini('Reunión','«'+w[1]+'» ¿Qué haces?','<div class="mt" role="img" aria-label="Clima de la reunión"><i style="width:'+lv+'%"></i></div><div class="opts">'+mvs().map((m,i)=>used.includes(i)?'':'<button class="opt" data-m="'+i+'">'+m[0]+'</button>').join('')+'</div>');
+    on('[data-m]',b=>{const m=mvs()[+b.dataset.m];used.push(+b.dataset.m);lv+=m[2];$('.mt i').style.width=lv+'%';Q.querySelectorAll('[data-m]').forEach(q=>q.disabled=true);sfx('warm');if(ok){S.st.speak=tnow+1;clearB();N[w[0]].userData.talk=tnow+1.8;bub(N[w[0]],m[1]);emote(N[(w[0]+2)%3],'♥')}rd++;later(()=>rd<2?round():end(),2200)});skip(x,done)};
+  const end=()=>{S.note='En la reunión: '+used.map(u=>mvs()[u][0].toLowerCase()).join(' y ')+'. Los dos lados aceptaron seguir conversando.';if(ok){clearB();N.forEach((n,i)=>{n.userData.talk=tnow+1.6;later(()=>emote(n,'♥'),i*180)});confetti(ROOM.com[0],2.4,0)}outro(x,done)};
   if(!ok)return round();
   cut(()=>{put('com',[[-1,-1.9],[1.05,-1.9],[2.25,-.25]],[-2.2,.35]);const L=new THREE.Vector3(ROOM.com[0],0,ROOM.com[1]-.2);N.forEach(n=>n.userData.look=L);stage({room:1,look:L,dist:8,h:4.3,ang:.12,ty:1.05,mf:1.75});round()})}
 /* Argumentar: elegir y ordenar razones frente al público */

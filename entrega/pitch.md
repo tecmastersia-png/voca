@@ -30,7 +30,7 @@ El recorrido familiar permite compartir, comparar y acordar un siguiente paso. E
 
 ## 3:35–4:00 · Estado y cierre
 
-Hoy hay ocho islas, 24 casos, y modos sin IA y sin 3D. Pasan 61 pruebas automáticas. Proponemos probar VOCA con colegios y en ferias de Manantial para ayudar a jóvenes y familias a explorar caminos; esa aplicación es una hipótesis por validar. El siguiente paso es probar el recorrido en un celular y validar los casos con profesionales del Perú. VOCA orienta; el joven decide.
+Hoy hay ocho islas, 24 casos, y modos sin IA y sin 3D. Pasan 67 pruebas automáticas. Proponemos probar VOCA con colegios y en ferias de Manantial para ayudar a jóvenes y familias a explorar caminos; esa aplicación es una hipótesis por validar. El siguiente paso es probar el recorrido en un celular y validar los casos con profesionales del Perú. VOCA orienta; el joven decide.
 
 ## Preguntas difíciles
 

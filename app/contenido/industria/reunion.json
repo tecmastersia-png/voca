@@ -1,0 +1,22 @@
+[
+  {
+    "texto": "Preguntar qué vio cada quien",
+    "respuesta": "Yo escuché el ruido primero.",
+    "sube": 24
+  },
+  {
+    "texto": "Mostrar la pieza sobre la mesa",
+    "respuesta": "Ahora sí entiendo cuál es.",
+    "sube": 28
+  },
+  {
+    "texto": "Explicar el riesgo sin asustar",
+    "respuesta": "Así, claro, sí lo pensamos.",
+    "sube": 26
+  },
+  {
+    "texto": "Pedir un minuto de calma",
+    "respuesta": "Está bien, respiremos.",
+    "sube": 22
+  }
+]

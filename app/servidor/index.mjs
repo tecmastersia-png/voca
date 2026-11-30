@@ -27,6 +27,14 @@ export function crearServidor(op = {}) {
     const l = (cubos.get(ip) || []).filter(x => ya - x < 60000); if (l.length >= max) return false;
     l.push(ya); cubos.set(ip, l); total++; return true;
   };
+  const fallos = new Map(); /* intentos de clave fallidos por origen */
+  const origen = req => String(env.TRAS_PROXY ? (req.headers['x-forwarded-for'] || '').split(',').at(-1).trim() : req.socket.remoteAddress);
+  const frenado = (req, sumar) => {
+    const ip = origen(req), ya = Date.now(); if (fallos.size > 5000) fallos.clear();
+    const l = (fallos.get(ip) || []).filter(x => ya - x < 60000); if (sumar) l.push(ya);
+    l.length ? fallos.set(ip, l) : fallos.delete(ip);
+    return l.length > Number(env.LIMITE_CLAVE || 20);
+  };
   const acceso = req => {
     if (!env.ACCESO_CLAVE) return true;
     const m = /^Basic (.+)$/.exec(req.headers.authorization || ''); if (!m) return false;
@@ -40,12 +48,14 @@ export function crearServidor(op = {}) {
     try {
       const u = new URL(req.url, 'http://x');
       if (u.pathname === '/salud') return json(res, 200, { ok: true });
+      if (env.ACCESO_CLAVE && req.headers.authorization && frenado(req)) return json(res, 429, { error: 'Demasiados intentos. Espera un minuto.' });
+      if (!acceso(req) && req.headers.authorization) frenado(req, true);
       if (!acceso(req)) return enviar(res, 401, 'Acceso con contraseña', 'text/plain; charset=utf-8', { 'WWW-Authenticate': 'Basic realm="VOCA", charset="UTF-8"' });
       if (u.pathname.startsWith('/api/')) {
         if (req.method !== 'POST') return json(res, 405, { error: 'Método no permitido' });
         if (!/^application\/json/.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Formato no permitido' });
         const o = req.headers.origin; if (o && new URL(o).host !== req.headers.host) return json(res, 403, { error: 'Origen no permitido' });
-        const ip = String(env.TRAS_PROXY ? (req.headers['x-forwarded-for'] || '').split(',').at(-1).trim() : req.socket.remoteAddress);
+        const ip = origen(req);
         if (!limite(ip)) return json(res, 429, { error: 'Demasiadas preguntas. Espera un momento.' });
         const c = await cuerpo(req); if (!c || typeof c !== 'object') return json(res, 400, { error: 'Datos inválidos' });
         if (total > 900) return json(res, 200, { texto: '', intereses: [], modo: 'preparado', motivo: 'cupo del día' });

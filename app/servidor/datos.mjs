@@ -65,7 +65,7 @@ export function cargarContenido(carpeta) {
   const islas = {};
   for (const n of fs.readdirSync(carpeta).filter(n => fs.existsSync(path.join(carpeta, n, 'isla.json')))) {
     const m = j(`${n}/isla.json`);
-    islas[n] = { ...m, casos: m.casos.map(id => j(`${n}/casos/${id}.json`)), salidas: j(`${n}/salidas.json`), orden_casos: m.casos };
+    islas[n] = { ...m, casos: m.casos.map(id => j(`${n}/casos/${id}.json`)), salidas: j(`${n}/salidas.json`), orden_casos: m.casos, reunion: fs.existsSync(path.join(carpeta, n, 'reunion.json')) ? j(`${n}/reunion.json`) : null };
   }
   return { islas, eko: j('social/eko.json'), reunion: j('social/reunion.json') };
 }
@@ -86,7 +86,7 @@ export function paraJuego(contenido, carreras = []) {
     return { PROB, SCX, PATHS, area, carrera, carreraId: ficha?.id || null };
   };
   const ISLAS = {};
-  for (const [k, v] of Object.entries(contenido.islas).sort((a, b) => a[1].orden - b[1].orden)) ISLAS[k] = { ...crear(k, v.orden_casos, v.area, v.carrera), borrador: v.estado === 'borrador', sug: v.sugerencia || '' };
+  for (const [k, v] of Object.entries(contenido.islas).sort((a, b) => a[1].orden - b[1].orden)) ISLAS[k] = { ...crear(k, v.orden_casos, v.area, v.carrera), borrador: v.estado === 'borrador', sug: v.sugerencia || '', MV: v.reunion ? v.reunion.map(r => [r.texto, r.respuesta, r.sube]) : null };
   return { ISLAS, EKO: contenido.eko, MV: contenido.reunion.map(r => [r.texto, r.respuesta, r.sube]) };
 }
 export function revisarContenido(cont) {

@@ -11,8 +11,10 @@ function prep(k,t){
   if(k==='oficio'&&islaActiva!=='social')return 'En este caso escuchas, comparas opciones y trabajas con un equipo. ¿Qué te gustaría probar?';
   return PREP[k];
 }
-async function pedir(ruta,cuerpo,signal){const r=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal});const o=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(o.error||'error'),{code:r.status});return o}
-const CRISIS=/suicid|matarme|quitarme la vida|no quiero (seguir )?vivi(r|endo)|(me quiero|quiero|quisiera) morir|no vale la pena vivir|mejor (estar )?muert[oa]|sin mí estarían mejor|nadie me extrañaría|autolesi|lastimarme|hacerme daño|me golpea|me pega|abus[oa]|violar|cortarme|desaparecer para siempre/i;
+/* una red colgada no deja a Eko esperando para siempre */
+function plazo(s){const a=new AbortController(),t=setTimeout(()=>a.abort(),35000);if(s)s.addEventListener('abort',()=>{clearTimeout(t);a.abort()});return a.signal}
+async function pedir(ruta,cuerpo,signal){const r=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo),signal:plazo(signal)});const o=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(o.error||'error'),{code:r.status});return o}
+const CRISIS=/suicid|matarme|me (voy a|quiero|quisiera|podría|gustaría) matar|quitarme la vida|(acabar|terminar) con mi vida|ya no quiero (estar (aquí|acá|viv[oa])|existir)|dejar de existir|no quiero (seguir )?existir|me hago daño|me corto(?! (el|un) (pelo|cabello|dedo))|me quiero (cortar|lastimar|ahorcar)|ahorcarme|no quiero (seguir )?vivi(r|endo)|(me quiero|quiero|quisiera) morir|no vale la pena vivir|mejor (estar )?muert[oa]|sin mí estarían mejor|nadie me extrañaría|autolesi|lastimarme|hacerme daño|me golpea|me pega|abus[oa]|violar|cortarme|desaparecer para siempre/i;
 const CUIDADO='Lo que cuentas importa más que el juego. Por favor, habla ahora con un adulto de confianza o con un servicio de emergencia de tu zona. No tienes que pasar por esto a solas. ¿Hay alguien cerca a quien puedas avisar?';
 let cuidando=false,avance=false,salir=false;
 function cuidado(texto){

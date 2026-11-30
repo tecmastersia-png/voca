@@ -1,0 +1,22 @@
+[
+  {
+    "texto": "Ir a verlo en el lugar",
+    "respuesta": "Desde aquí se entiende mejor.",
+    "sube": 24
+  },
+  {
+    "texto": "Mostrar la maqueta",
+    "respuesta": "¡Ahí está el problema!",
+    "sube": 28
+  },
+  {
+    "texto": "Preguntar quién lo usa cada día",
+    "respuesta": "Yo paso con mi abuelita.",
+    "sube": 26
+  },
+  {
+    "texto": "Comparar dos soluciones",
+    "respuesta": "La segunda nos molesta menos.",
+    "sube": 22
+  }
+]

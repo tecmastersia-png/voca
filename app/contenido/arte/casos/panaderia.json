@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La marca que se parece",
   "angulo": "Identidad",
-  "resumen": "Una panadería nueva se parece demasiado a la de enfrente.",
+  "resumen": "El letrero de una panadería nueva se parece tanto al de enfrente que los clientes se confunden.",
   "mision": "que la panadería tenga voz propia",
   "personas": [
     "La panadera nueva",
@@ -28,7 +28,7 @@
     "pregunta": "¿Qué haces primero por {c}?",
     "opciones": [
       {
-        "texto": "Pregunto qué hace único su pan",
+        "texto": "Pregunto qué tiene de especial su pan",
         "escena": "escuchar",
         "resultado": "Usa la receta de su abuela, de Cusco."
       },
@@ -38,9 +38,9 @@
         "resultado": "Mismo color, misma forma, misma letra."
       },
       {
-        "texto": "Los junto antes de pelear",
+        "texto": "Los junto para que conversen",
         "escena": "reunion",
-        "resultado": "Se enteran de que aman lo mismo."
+        "resultado": "Se calman: ninguno quiere confundir a los clientes."
       }
     ]
   },
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Símbolo",
+      "tema": "¿Qué dibujo la representa?",
       "opciones": [
-        "La estrella",
-        "El horno"
+        "La estrella del molde de su abuela",
+        "El horno donde hace el pan"
       ]
     },
     {
-      "tema": "Color",
+      "tema": "¿Qué color usará?",
       "opciones": [
-        "Amarillo",
-        "Azul"
+        "Amarillo, como el pan recién hecho",
+        "Azul, distinto al de enfrente"
       ]
     },
     {
-      "tema": "Probar",
+      "tema": "¿Dónde lo prueba primero?",
       "opciones": [
-        "En la bolsa",
-        "En el letrero"
+        "En las bolsas, que cuestan menos",
+        "En el letrero de la puerta"
       ]
     }
   ],

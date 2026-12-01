@@ -2,7 +2,7 @@
   "id": "cel",
   "titulo": "El celular que llegó roto",
   "angulo": "Consumo",
-  "resumen": "Un celular llegó roto y nadie se hace cargo.",
+  "resumen": "Una joven compró un celular y le llegó roto. La tienda y el repartidor dicen que no fueron ellos.",
   "mision": "descubrir en qué momento se rompió y quién responde",
   "personas": [
     "La joven que lo compró",
@@ -90,24 +90,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Solución",
+      "tema": "¿Qué solución recibe la compradora?",
       "opciones": [
-        "Cambiar equipo",
-        "Devolver dinero"
+        "Le cambian el celular",
+        "Le devuelven su dinero"
       ]
     },
     {
-      "tema": "Plazo",
+      "tema": "¿En cuánto tiempo?",
       "opciones": [
-        "Tres días",
-        "Una semana"
+        "En tres días",
+        "En una semana"
       ]
     },
     {
-      "tema": "Desde hoy",
+      "tema": "¿Qué cambia en las entregas?",
       "opciones": [
-        "Abrir la caja al recibir",
-        "Tomar foto al entregar"
+        "La caja se abre al recibirla",
+        "Se toma una foto al entregar"
       ]
     }
   ],

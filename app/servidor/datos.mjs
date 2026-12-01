@@ -54,7 +54,7 @@ export function revisarCaso(c, salidas = ['abogacia', 'asesoria', 'sector_public
   dice(c.introduccion, 'introduccion', 3, 70); dice(c.reunion, 'reunion', 2, 50);
   for (const k of ['entender', 'revisar']) { if (!c[k]) { e.push(`${d}: falta ${k}.`); continue; } txt(c[k].pregunta, `la pregunta de ${k}`, 90); if (lista(c[k].opciones, `opciones de ${k}`, 3)) c[k].opciones.forEach((o, i) => { txt(o.texto, `${k}, opción ${i + 1}`, 44); txt(o.resultado, `${k}, resultado ${i + 1}`, 90); if (!ESC[o.escena]) e.push(`${d}: ${k}, opción ${i + 1}: la escena debe ser ${ESCENAS.join(', ')}.`); }); }
   for (const [k, m] of [['escuchar', 50], ['pistas', 34], ['razones', 44]]) if (lista(c[k], k, 3)) c[k].forEach((x, i) => txt(x, `${k} ${i + 1}`, m));
-  if (lista(c.acuerdo, 'acuerdo', 3)) c.acuerdo.forEach((a, i) => { txt(a.tema, `tema ${i + 1} del acuerdo`, 16); if (lista(a.opciones, `opciones del acuerdo ${i + 1}`, 2)) a.opciones.forEach(o => txt(o, `opción del acuerdo ${i + 1}`, 28)); });
+  if (lista(c.acuerdo, 'acuerdo', 3)) c.acuerdo.forEach((a, i) => { txt(a.tema, `tema ${i + 1} del acuerdo`, 44); if (lista(a.opciones, `opciones del acuerdo ${i + 1}`, 2)) a.opciones.forEach(o => txt(o, `opción del acuerdo ${i + 1}`, 44)); });
   for (const k of salidas) txt(c.finales?.[k], `final de ${k}`, 120);
   return e;
 }

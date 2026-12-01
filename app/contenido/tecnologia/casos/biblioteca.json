@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La app que se cae",
   "angulo": "Confianza",
-  "resumen": "La app de la biblioteca se cae justo en época de exámenes.",
+  "resumen": "La app para reservar libros deja de funcionar justo en época de exámenes.",
   "mision": "que cualquiera pueda reservar un libro sin sufrir",
   "personas": [
     "La estudiante apurada",
@@ -40,7 +40,7 @@
       {
         "texto": "Junto a quien usa y a quien programa",
         "escena": "reunion",
-        "resultado": "Por fin hablan del mismo problema."
+        "resultado": "Encuentran juntos en qué momento falla."
       }
     ]
   },
@@ -66,7 +66,7 @@
   },
   "escuchar": [
     "Toco de nuevo porque no sé si cargó.",
-    "El cuaderno nunca se apaga.",
+    "El cuaderno de papel nunca falla.",
     "No probé con cien personas a la vez."
   ],
   "pistas": [
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Primero",
+      "tema": "¿Qué se arregla primero?",
       "opciones": [
-        "Avisar que carga",
-        "Evitar doble toque"
+        "Que la app avise que está cargando",
+        "Que un doble toque no la trabe"
       ]
     },
     {
-      "tema": "Probar",
+      "tema": "¿Con quién se prueba?",
       "opciones": [
         "Con un salón",
-        "Con dos salones"
+        "Con dos salones a la vez"
       ]
     },
     {
-      "tema": "Respaldo",
+      "tema": "¿Y si vuelve a fallar?",
       "opciones": [
-        "Cuaderno",
-        "Copia diaria"
+        "Se anota en el cuaderno",
+        "Se usa la copia de cada día"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La biblioteca presta con luz verde",
+  "cambio_en_el_barrio": "Cualquiera reserva su libro sin problemas",
   "finales": {
     "programacion": "El equipo arregló la causa y el código quedó más claro.",
     "soporte": "La gente sabe qué hacer y a quién avisar si algo falla.",

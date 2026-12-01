@@ -44,7 +44,7 @@ function intro(i){const p=S.p;if(!p)return;clearB();S.scene='site';
   const b=p.it[i];S.client=b[0];if(ok){rings.visible=true;ringAt();aim();const n=cast()[b[0]];n.userData.talk=tnow+2.2;bub(n,b[1]);sfx('pop')}
   S.ctx='Se presenta el caso: '+p.s;el({tag:p.n+' · qué pasa',t:p.c[b[0]]+': «'+b[1]+'»',eko:1,body:'<div class="row act"><button class="main" id="n">Siguiente</button><button class="chip" id="s">Saltar</button></div>'});on('#n',()=>intro(i+1));on('#s',()=>intro(3))}
 function client(){const p=S.p;S.scene='site';S.ctx='Problema: '+p.s+' El joven elige a quién atender.';resetChat();if(ok){rings.visible=true;ringAt();aim()}
-  el({tag:p.n,t:'¿A quién quieres ayudar?',p:p.s,eko:1,body:optH(p.c.map(esc),S.client)+'<div class="row act"><button class="main" id="n">Ayudar</button></div>',read:p.c.join(', ')});
+  el({tag:p.n,t:'¿A quién quieres ayudar?',eko:1,body:optH(p.c.map(esc),S.client)+'<div class="row act"><button class="main" id="n">Ayudar</button></div>',read:p.c.join(', ')});
   on('.opt',b=>{S.client=+b.dataset.i;Q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));ringAt();aim();hi()});on('#n',suit)}
 function aim(){if(!ok)return;const n=npcs[S.p.id][S.client],A=avatar.position;npcs[S.p.id].forEach(m=>{m.userData.look=m===n?cp.p:A});orbit=bestView([A,n.position],(A.x+n.position.x)/2,(A.z+n.position.z)/2,S.p.cam,small()?10.2:7.6,[3.7,4.9,6.2,7.6],[n])}
 function hi(){if(!ok)return;const n=npcs[S.p.id][S.client];n.userData.talk=tnow+1.2;sfx('pop');emote(n,'!')}
@@ -56,10 +56,10 @@ function moment(){const p=S.p;S.scene='site';S.st=null;S.pick=null;S.first=null;
   const q=S.k===0?p.q1:S.k===1?S.path.q:p.q3,o=S.k===0?p.o1:S.k===1?S.path.o:p.o3;S.ctx='Problema: '+p.s+' Atiende a: '+p.c[S.client]+'. Trabaja desde: '+S.path.n+'. Pregunta actual: '+fill(q)+' Opciones: '+o.map(x=>fill(x[0])).join('; ')+'.';resetChat();
   el({tag:'Paso 1 de 3 · Entender el problema',t:esc(fill(q)),p:'Misión: '+p.mi+'.',eko:1,hint:EKO.por_momento[S.k],body:optH(o.map(x=>'<span class="oi">'+icoI({esc:'escuchar',inv:'investigar',dia:'reunión',arg:'argumentar',reg:'acuerdo'}[x[1]])+esc(fill(x[0]))+'</span>'),-1)+'<div class="row act"><button class="main" id="n" disabled>Decidir</button></div>',read:o.map(x=>fill(x[0])).join('. ')});
   on('.opt',b=>{S.pick=+b.dataset.i;if(S.first===null)S.first=S.pick;Q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#n').disabled=false});
-  on('#n',()=>{const x=o[S.pick];S.log.push({p:p.id,m:S.k,tag:x[1],chg:S.first!==S.pick,ask:S.asked,c:p.c[S.client],path:S.path.n});S.note='';play(x,()=>{S.case.push([['Investigaste','Actuaste','Revisaste'][S.k],fill(x[0]),S.note||fill(x[2])]);S.k++;S.k<3?moment():triumph()})})}
+  on('#n',()=>{const x=o[S.pick];S.log.push({p:p.id,m:S.k,tag:x[1],chg:S.first!==S.pick,ask:S.asked,c:p.c[S.client],path:S.path.n});S.note='';play(x,()=>{S.case.push([['Primer paso','Actuaste','Revisaste'][S.k],fill(x[0]),S.note||fill(x[2])]);S.k++;S.k<3?moment():triumph()})})}
 /* 2: practicar una tarea del oficio. 3: todo caso se cierra con un acuerdo. */
-function obra(){const p=S.p,paso=S.k,tag=paso===1?'pra':'reg',x=paso===1?null:['Cerraron con un acuerdo','reg','Todas las partes firmaron.'];S.log.push({p:p.id,m:paso,tag,chg:false,ask:false,c:p.c[S.client],path:S.path.n});S.note='';
-  const sigue=()=>{S.case.push(paso===1?['Practicaste',(ISLAS[islaActiva].PRACTICAS[p.id]||{}).titulo||'Una tarea del oficio',S.note||'']:['Acordaste','Cómo seguir',S.note||'']);S.k++;S.k<3?moment():triumph()};
+function obra(){const p=S.p,paso=S.k,tag=paso===1?'pra':'reg',x=paso===1?null:['Cerraron con un acuerdo','reg','Todos aceptaron el acuerdo'];S.log.push({p:p.id,m:paso,tag,chg:false,ask:false,c:p.c[S.client],path:S.path.n});S.note='';
+  const sigue=()=>{S.case.push(paso===1?['Practicaste',(ISLAS[islaActiva].PRACTICAS[p.id]||{}).titulo||'Una tarea del oficio',S.note||'']:['Acordaste',S.note?'Tres cambios que todos aceptaron':'Cómo seguir','']);S.k++;S.k<3?moment():triumph()};
   if(paso===1)return practica(sigue);
   play(x,sigue)}
 function feel(){el({tag:S.p.n,t:'¿Te gustó hacer este trabajo?',p:'Así ayuda alguien de '+ISLAS[islaActiva].carrera+'.',body:optH(['Sí, me gustó','Todavía no sé','No me gustó'])});on('.opt',b=>{const i=+b.dataset.i;S.feel[S.p.id]=i;i===2?why():done()})}

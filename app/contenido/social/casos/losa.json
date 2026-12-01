@@ -2,7 +2,7 @@
   "id": "losa",
   "titulo": "La losa en disputa",
   "angulo": "Convivencia",
-  "resumen": "Quieren cerrar la losa a las 6 p. m. por el ruido.",
+  "resumen": "Un grupo baila de noche en la losa deportiva y el ruido no deja dormir a una vecina. Quieren cerrarla.",
   "mision": "que unos puedan dormir y otros puedan bailar",
   "personas": [
     "El grupo de baile",
@@ -29,7 +29,7 @@
       {
         "texto": "Escucho también al otro lado",
         "escena": "escuchar",
-        "resultado": "Te cuentan algo que nadie había dicho."
+        "resultado": "Te cuentan que solo ensayan 40 minutos."
       },
       {
         "texto": "Mido el ruido una noche",
@@ -90,28 +90,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Hora",
+      "tema": "¿Hasta qué hora se usa la losa?",
       "opciones": [
-        "Hasta las 8",
-        "Hasta las 9"
+        "Hasta las 8 de la noche",
+        "Hasta las 9 de la noche"
       ]
     },
     {
-      "tema": "Volumen",
+      "tema": "¿Cómo será la música?",
       "opciones": [
-        "Parlante pequeño",
-        "Sin parlante"
+        "Con un parlante pequeño",
+        "Con palmas, sin parlante"
       ]
     },
     {
-      "tema": "Revisar",
+      "tema": "¿Cuándo revisan el acuerdo?",
       "opciones": [
-        "En 15 días",
+        "En quince días",
         "En un mes"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La losa vuelve a encenderse",
+  "cambio_en_el_barrio": "En la losa se baila y el barrio descansa",
   "finales": {
     "abogacia": "La losa no se cierra. Quedó un límite de volumen y se respeta el descanso.",
     "asesoria": "Los dos lados firmaron: hay ensayo, con volumen bajo y hora fija.",

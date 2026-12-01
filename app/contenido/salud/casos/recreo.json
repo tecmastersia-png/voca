@@ -35,12 +35,12 @@
       {
         "texto": "Recorro el patio y mido la sombra",
         "escena": "investigar",
-        "resultado": "Solo hay una franja y está cerrada."
+        "resultado": "Solo hay una zona con sombra y está cerrada."
       },
       {
         "texto": "Junto a la delegada y al profe",
         "escena": "reunion",
-        "resultado": "Cambian el problema por una idea."
+        "resultado": "Proponen jugar a otra hora y buscar sombra."
       }
     ]
   },
@@ -71,7 +71,7 @@
   ],
   "pistas": [
     "Bebedero seco",
-    "Franja de sombra cerrada",
+    "Zona con sombra cerrada",
     "Gorras olvidadas"
   ],
   "reunion": [
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Agua",
+      "tema": "¿De dónde toman agua?",
       "opciones": [
-        "Arreglar bebedero",
-        "Llevar botella"
+        "Se arregla el bebedero del patio",
+        "Cada uno trae su botella"
       ]
     },
     {
-      "tema": "Sombra",
+      "tema": "¿De dónde sale la sombra?",
       "opciones": [
-        "Abrir la franja",
-        "Poner un toldo"
+        "Se abre la zona techada",
+        "Se pone un toldo en el patio"
       ]
     },
     {
-      "tema": "Juego",
+      "tema": "¿Cuándo se juega?",
       "opciones": [
-        "Temprano",
-        "Por turnos"
+        "Más temprano, con menos sol",
+        "Por turnos cortos"
       ]
     }
   ],

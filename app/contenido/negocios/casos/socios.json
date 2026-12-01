@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "Los socios que no se escuchan",
   "angulo": "Acuerdos",
-  "resumen": "Dos amigas abrieron un negocio y ya casi no se hablan.",
+  "resumen": "Dos amigas abrieron una juguería. Una quiere probar sabores y la otra cuidar la plata: casi no se hablan.",
   "mision": "que decidan juntas sin perder la amistad",
   "personas": [
     "La socia que crea",
@@ -17,7 +17,7 @@
     },
     {
       "persona": 2,
-      "dice": "Cada prueba nos cuesta y no lo vemos."
+      "dice": "Cada sabor que probamos nos cuesta dinero."
     },
     {
       "persona": 3,
@@ -35,12 +35,12 @@
       {
         "texto": "Reviso qué se vende de verdad",
         "escena": "investigar",
-        "resultado": "Un sabor nuevo ayuda; tres no."
+        "resultado": "Un sabor nuevo vende bien; tres a la vez, no."
       },
       {
-        "texto": "Las siento con una sola lista",
+        "texto": "Las reúno con las ventas a la vista",
         "escena": "reunion",
-        "resultado": "Se ríen de algo por primera vez."
+        "resultado": "Ven los mismos números y vuelven a conversar."
       }
     ]
   },
@@ -65,7 +65,7 @@
     ]
   },
   "escuchar": [
-    "Sin ideas nuevas me apago.",
+    "Sin ideas nuevas me desanimo.",
     "No duermo pensando en las cuentas.",
     "Necesito saber a quién hacerle caso."
   ],
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Probar",
+      "tema": "¿Cómo prueban sabores nuevos?",
       "opciones": [
-        "Un sabor al mes",
-        "Solo por pedido"
+        "Un sabor nuevo cada mes",
+        "Solo cuando alguien lo pide"
       ]
     },
     {
-      "tema": "Decidir",
+      "tema": "¿Cómo toman las decisiones?",
       "opciones": [
-        "Los lunes",
-        "Las dos firman"
+        "En una reunión todos los lunes",
+        "Solo si las dos firman"
       ]
     },
     {
-      "tema": "Avisar",
+      "tema": "¿Cómo se entera la ayudante?",
       "opciones": [
-        "A la ayudante",
-        "En una pizarra"
+        "Se lo cuentan en persona",
+        "Lo leen en una pizarra"
       ]
     }
   ],
-  "cambio_en_el_barrio": "El local abre con un solo letrero",
+  "cambio_en_el_barrio": "Las dos socias deciden juntas",
   "finales": {
     "gestion": "Ahora deciden con datos y sin gritos.",
     "emprendimiento": "El sueño sigue vivo, paso a paso.",

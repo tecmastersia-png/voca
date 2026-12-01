@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La salida que confunde",
   "angulo": "Claridad",
-  "resumen": "En el simulacro, la mitad del salón salió por otro lado.",
+  "resumen": "En el simulacro de sismo, medio salón salió por el lado equivocado: los carteles confunden.",
   "mision": "que cualquiera encuentre la salida sin pensar",
   "personas": [
     "El alumno nuevo",
@@ -17,7 +17,7 @@
     },
     {
       "persona": 2,
-      "dice": "Yo gritaba y nadie me oía."
+      "dice": "Yo avisaba por dónde salir y nadie me oía."
     },
     {
       "persona": 3,
@@ -28,19 +28,19 @@
     "pregunta": "¿Qué haces primero por {c}?",
     "opciones": [
       {
-        "texto": "Pido que recorran lo que hicieron",
+        "texto": "Pido que repitan el camino que hicieron",
         "escena": "escuchar",
         "resultado": "Todos dudaron en la misma esquina."
       },
       {
-        "texto": "Camino la ruta mirando señales",
+        "texto": "Recorro la salida y miro cada señal",
         "escena": "investigar",
         "resultado": "Dos flechas apuntan a lados opuestos."
       },
       {
         "texto": "Junto a brigada y dirección",
         "escena": "reunion",
-        "resultado": "Aceptan que bonito no basta."
+        "resultado": "Aceptan que el cartel, además de bonito, debe entenderse."
       }
     ]
   },
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Señal",
+      "tema": "¿Cómo marcamos el camino?",
       "opciones": [
-        "Una sola flecha",
-        "Línea en el piso"
+        "Con una sola flecha grande",
+        "Con una línea pintada en el piso"
       ]
     },
     {
-      "tema": "Altura",
+      "tema": "¿A qué altura van los carteles?",
       "opciones": [
-        "A los ojos",
-        "También abajo"
+        "A la altura de los ojos",
+        "Arriba y también cerca del piso"
       ]
     },
     {
-      "tema": "Probar",
+      "tema": "¿Cómo lo probamos?",
       "opciones": [
-        "Sin avisar",
-        "Con los chicos"
+        "Con un simulacro sin avisar",
+        "Con los más pequeños del colegio"
       ]
     }
   ],

@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La carta sin historia",
   "angulo": "Identidad",
-  "resumen": "El local cocina rico, pero nadie lo recuerda.",
+  "resumen": "Un restaurante familiar cocina rico, pero la gente no recuerda sus platos y no vuelve.",
   "mision": "que el lugar tenga un sabor que lo haga único",
   "personas": [
     "La cocinera de la familia",
@@ -30,17 +30,17 @@
       {
         "texto": "Pregunto al cliente qué busca",
         "escena": "escuchar",
-        "resultado": "Busca un guiso que nadie anota."
+        "resultado": "Busca el guiso de la abuela, que no está en la carta."
       },
       {
         "texto": "Reviso qué plato vuelve vacío",
         "escena": "investigar",
-        "resultado": "El de la abuela siempre vuelve limpio."
+        "resultado": "El guiso de la abuela: nadie deja nada."
       },
       {
         "texto": "Cocino con madre e hijo",
         "escena": "reunion",
-        "resultado": "Discuten, prueban y se sorprenden."
+        "resultado": "Prueban juntos y a los dos les gusta."
       }
     ]
   },
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Estrella",
+      "tema": "¿Cuál será el plato principal?",
       "opciones": [
-        "El guiso",
-        "Un postre"
+        "El guiso de la familia",
+        "Un postre nuevo con su receta"
       ]
     },
     {
-      "tema": "Novedad",
+      "tema": "¿Cada cuánto hay algo nuevo?",
       "opciones": [
-        "Cada mes",
-        "En fiestas"
+        "Una vez al mes",
+        "En las fiestas del barrio"
       ]
     },
     {
-      "tema": "Contar",
+      "tema": "¿Cómo se cuenta su historia?",
       "opciones": [
-        "En la pizarra",
-        "En la mesa"
+        "En la pizarra de la entrada",
+        "La cuentan al servir"
       ]
     }
   ],
-  "cambio_en_el_barrio": "Las mesas se llenan de historias",
+  "cambio_en_el_barrio": "La gente vuelve por el plato de la familia",
   "finales": {
     "cocina": "La receta familiar volvió, con una presentación nueva.",
     "pasteleria": "Un postre nació de la mezcla de dos generaciones.",

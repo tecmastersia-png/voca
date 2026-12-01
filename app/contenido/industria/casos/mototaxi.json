@@ -33,9 +33,9 @@
         "resultado": "Falla solo en bajada y con lluvia."
       },
       {
-        "texto": "Busco huellas en la mototaxi",
+        "texto": "Reviso la mototaxi por debajo",
         "escena": "investigar",
-        "resultado": "Hay líquido donde no debería haberlo."
+        "resultado": "Hay líquido de freno goteando en el piso."
       },
       {
         "texto": "Junto a todos antes de tocar nada",
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Hoy",
+      "tema": "¿Qué pasa hoy con la mototaxi?",
       "opciones": [
-        "No sale",
-        "Solo prueba en el patio"
+        "No sale hasta que frene bien",
+        "Solo se prueba dentro del patio"
       ]
     },
     {
-      "tema": "Prueba",
+      "tema": "¿Cómo probamos el freno?",
       "opciones": [
-        "En bajada",
-        "Con peso"
+        "Bajando una pendiente despacio",
+        "Con el peso de tres pasajeros"
       ]
     },
     {
-      "tema": "Control",
+      "tema": "¿Cada cuánto se revisa después?",
       "opciones": [
-        "Cada mes",
+        "Una vez al mes",
         "Cada quince días"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La mototaxi vuelve con luz verde",
+  "cambio_en_el_barrio": "La mototaxi vuelve a trabajar con frenos seguros",
   "finales": {
     "diagnostico": "El equipo halló la fuga, cambió la manguera y la mototaxi pasó la prueba.",
     "mantenimiento": "El taller reparó, probó y anotó cada paso. Ahora hay un control fijo.",

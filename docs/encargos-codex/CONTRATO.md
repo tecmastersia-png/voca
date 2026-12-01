@@ -47,7 +47,7 @@ Todo vive dentro de la función: **ningún global nuevo**. Colores sRGB → siem
 6. **Arte:** escenario completo con primer plano, medio y fondo; luz con dirección e intención (hora del día, lámparas), sombras, materiales con textura y rugosidad distinta, objetos reconocibles hechos de muchas piezas; detalles peruanos sobrios. Ningún plano vacío, nada flotando, enterrado ni atravesado. Cámara que cuenta: se acerca a lo importante.
 7. **Vida:** algo se mueve siempre (personas, agua, vapor, máquinas, luz), con `dt`, sin `Math.random` en el dibujo (usa semilla).
 8. **Celular vertical 390×844:** con `an` todo lo necesario se ve sin girar; zonas tocables ≥ 44 px; nada detrás de la cabecera ni del pie.
-9. **Rendimiento:** ≤ 170 000 triángulos y ≤ 260 llamadas; usa `InstancedMesh` o reutiliza geometrías y materiales; nada de crear objetos en `paso`. Sin posprocesos.
+9. **Rendimiento:** ≤ 170 000 triángulos y ≤ 400 llamadas (objetivo 260); usa `InstancedMesh` o reutiliza geometrías y materiales; nada de crear objetos en `paso`. Sin posprocesos.
 10. **Textos:** español claro de Perú, tuteo, frases cortas, sin tecnicismo sin explicar; todos en `sim.textos` o datos del JSON (sin `<`). Con tildes y signos de apertura. `titulo` ≤ 44 letras, `resultado` ≤ 90 y en pasado.
 11. **Cuidado:** casos ficticios; sin sangre, armas ni sustos; salud siempre «simulación», sin dosis ni tratamientos reales; derecho sin culpables ni leyes citadas; electricidad y cocina sin instrucciones peligrosas para casa. Nunca decir que una carrera «es para ti» ni citar sueldos, universidades o marcas.
 12. **Números de juego:** costos y límites son valores ficticios; el `lectura` del informe lo dice cuando haga falta («valores del simulador»).

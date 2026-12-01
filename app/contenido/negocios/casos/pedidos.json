@@ -35,7 +35,7 @@
       {
         "texto": "Sigo una caja de inicio a fin",
         "escena": "investigar",
-        "resultado": "Se mezcla en la mesa de salida."
+        "resultado": "Los pedidos se mezclan en la última mesa."
       },
       {
         "texto": "Junto a quien cose y reparte",
@@ -81,7 +81,7 @@
     },
     {
       "persona": 1,
-      "dice": "¡No he dormido!"
+      "dice": "¡Estoy trabajando sin descanso!"
     }
   ],
   "razones": [
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Lista",
+      "tema": "¿Dónde se anotan los pedidos?",
       "opciones": [
-        "En un cuaderno",
-        "En el celular"
+        "En un solo cuaderno",
+        "En una lista en el celular"
       ]
     },
     {
-      "tema": "Cajas",
+      "tema": "¿Cómo se marcan las cajas?",
       "opciones": [
-        "Por color",
-        "Con nombre"
+        "Con un color por cliente",
+        "Con el nombre de quien la espera"
       ]
     },
     {
-      "tema": "Revisa",
+      "tema": "¿Quién revisa antes de enviar?",
       "opciones": [
-        "Quien cose",
-        "Quien reparte"
+        "La persona que cose",
+        "La persona que reparte"
       ]
     }
   ],
-  "cambio_en_el_barrio": "Cada caja encuentra su casa",
+  "cambio_en_el_barrio": "Cada pedido llega a quien lo pidió",
   "finales": {
     "gestion": "El taller decide mejor porque la información está en un lugar.",
     "emprendimiento": "La dueña volvió a tener tiempo para crear.",

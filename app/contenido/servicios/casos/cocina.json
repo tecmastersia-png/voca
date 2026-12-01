@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La cocina que corre",
   "angulo": "Equipo",
-  "resumen": "En la hora del almuerzo, la cocina es un caos.",
+  "resumen": "A la hora del almuerzo, la cocina del restaurante se desordena y los platos salen tarde.",
   "mision": "que los platos salgan bien y nadie se queme",
   "personas": [
     "La jefa de cocina",
@@ -35,12 +35,12 @@
       {
         "texto": "Miro el camino de un plato",
         "escena": "investigar",
-        "resultado": "Cruza tres veces el mismo pasillo."
+        "resultado": "Cada plato cruza tres veces el mismo pasillo."
       },
       {
         "texto": "Paro un minuto y los junto",
         "escena": "reunion",
-        "resultado": "Un minuto les ahorra diez."
+        "resultado": "En un minuto se reparten las tareas."
       }
     ]
   },
@@ -65,12 +65,12 @@
     ]
   },
   "escuchar": [
-    "Aprendí a los gritos.",
+    "Aprendí sola y con apuro.",
     "Me da miedo preguntar.",
-    "Yo doy la cara con la gente."
+    "Los clientes me reclaman a mí."
   ],
   "pistas": [
-    "Cucharones sin lugar",
+    "Utensilios sin un lugar fijo",
     "Piso mojado",
     "Pedido repetido"
   ],
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Orden",
+      "tema": "¿Cómo ordenamos los utensilios?",
       "opciones": [
-        "Por estación",
-        "Por color"
+        "Cada uno junto a donde se usa",
+        "Con un color por tipo de comida"
       ]
     },
     {
-      "tema": "Enseñar",
+      "tema": "¿Cómo aprende el ayudante nuevo?",
       "opciones": [
-        "Un padrino",
-        "Una lista"
+        "Con un compañero que lo guía",
+        "Con una lista de pasos a la vista"
       ]
     },
     {
-      "tema": "Pausa",
+      "tema": "¿Cuándo descansa el equipo?",
       "opciones": [
-        "Antes",
-        "Por turnos"
+        "Todos, antes de abrir",
+        "De a uno, por turnos"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La cocina baila al mismo ritmo",
+  "cambio_en_el_barrio": "Los platos salen a tiempo y sin correr",
   "finales": {
     "cocina": "El equipo cocina coordinado y el nuevo ya sonríe.",
     "pasteleria": "Cada preparación tiene su momento y su lugar.",

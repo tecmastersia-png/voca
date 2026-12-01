@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La campaña sin gente",
   "angulo": "Confianza",
-  "resumen": "Hoy hay campaña de salud gratuita y casi nadie se acerca.",
+  "resumen": "Hoy hay una campaña de vacunación gratuita en el barrio y casi nadie se acerca.",
   "mision": "que el barrio confíe y pueda decidir informado",
   "personas": [
     "La mamá que duda",
@@ -17,7 +17,7 @@
     },
     {
       "persona": 2,
-      "dice": "Toqué puertas toda la mañana. Nada."
+      "dice": "Invité casa por casa y no vino nadie."
     },
     {
       "persona": 3,
@@ -40,7 +40,7 @@
       {
         "texto": "Los junto a conversar",
         "escena": "reunion",
-        "resultado": "Dejan de retarse y aparecen dudas reales."
+        "resultado": "Dejan de discutir y cuentan qué dudas tienen."
       }
     ]
   },
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Horario",
+      "tema": "¿Cuándo atiende la campaña?",
       "opciones": [
-        "Por la tarde",
-        "El sábado"
+        "Por la tarde, después del colegio",
+        "El sábado por la mañana"
       ]
     },
     {
-      "tema": "Aviso",
+      "tema": "¿Cómo se avisa al barrio?",
       "opciones": [
-        "Puerta a puerta",
-        "Con el colegio"
+        "De puerta en puerta",
+        "Con una nota desde el colegio"
       ]
     },
     {
-      "tema": "Fila",
+      "tema": "¿Cómo se ordena la espera?",
       "opciones": [
-        "Con números",
-        "Con sillas"
+        "Con números de atención",
+        "Con sillas según la llegada"
       ]
     }
   ],

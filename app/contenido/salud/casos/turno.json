@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El turno que se perdió",
   "angulo": "Organización",
-  "resumen": "Una nota del turno anterior se perdió y todos están tensos.",
+  "resumen": "En la posta se perdió la nota del turno anterior y nadie sabe qué necesita un paciente.",
   "mision": "que nadie quede sin atención por un papel",
   "personas": [
     "La hija que espera",
@@ -33,7 +33,7 @@
         "resultado": "Ella recuerda un detalle importante."
       },
       {
-        "texto": "Busco la nota en el módulo",
+        "texto": "Busco la nota en el escritorio",
         "escena": "investigar",
         "resultado": "Estaba debajo de otra carpeta."
       },
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "La nota",
+      "tema": "¿Dónde se escriben los pendientes?",
       "opciones": [
-        "En la pizarra",
-        "En una hoja"
+        "En la pizarra de la sala",
+        "En una sola hoja por paciente"
       ]
     },
     {
-      "tema": "El cambio",
+      "tema": "¿Cómo se entrega el turno?",
       "opciones": [
-        "De a dos",
-        "Frente a la familia"
+        "Hablan quien sale y quien entra",
+        "También está la familia"
       ]
     },
     {
-      "tema": "Revisar",
+      "tema": "¿Cada cuánto se revisa si funciona?",
       "opciones": [
-        "Cada día",
-        "Cada semana"
+        "Todos los días",
+        "Una vez por semana"
       ]
     }
   ],
-  "cambio_en_el_barrio": "El módulo trabaja con luz verde",
+  "cambio_en_el_barrio": "Los turnos se entregan sin perder nada",
   "finales": {
     "hospitales": "El cambio de turno ahora se hace de a dos y se confirma.",
     "comunitaria": "La familia sabe a quién preguntar y qué sigue.",

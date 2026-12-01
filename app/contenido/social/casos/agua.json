@@ -2,7 +2,7 @@
   "id": "agua",
   "titulo": "El agua turbia",
   "angulo": "Ambiente",
-  "resumen": "El agua baja turbia y todos culpan al taller.",
+  "resumen": "El agua de la quebrada baja turbia y todos culpan al taller, pero nadie lo ha comprobado.",
   "mision": "saber de dónde viene y lograr que se limpie",
   "personas": [
     "Las familias de la quebrada",
@@ -90,24 +90,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Primero",
+      "tema": "¿Qué se hace primero?",
       "opciones": [
-        "Reparar el tubo",
-        "Medir otra vez"
+        "Reparar el tubo oxidado",
+        "Medir el agua otra vez"
       ]
     },
     {
-      "tema": "Anota",
+      "tema": "¿Quién anota cómo sale el agua?",
       "opciones": [
-        "El colegio",
-        "Las familias"
+        "El colegio, con su cuaderno",
+        "Las familias, por turnos"
       ]
     },
     {
-      "tema": "Revisar",
+      "tema": "¿Cada cuánto se revisa?",
       "opciones": [
-        "Cada semana",
-        "Cada mes"
+        "Una vez por semana",
+        "Una vez al mes"
       ]
     }
   ],

@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El puente de los atajos",
   "angulo": "Seguridad",
-  "resumen": "Un puente peatonal cruje y es el camino más corto al colegio.",
+  "resumen": "Un puente peatonal cruje al cruzarlo y es el camino más corto para llegar al colegio.",
   "mision": "que todos crucen seguros sin perder el colegio",
   "personas": [
     "El alumno que cruza a diario",
@@ -30,7 +30,7 @@
       {
         "texto": "Pregunto cuándo cruje más",
         "escena": "escuchar",
-        "resultado": "Cruje después de la lluvia y con muchos."
+        "resultado": "Cruje después de la lluvia y cuando cruzan muchos a la vez."
       },
       {
         "texto": "Reviso tablones y bases",
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Mientras",
+      "tema": "¿Qué hacemos mientras se arregla?",
       "opciones": [
-        "Cerrarlo",
-        "Cruzar de a uno"
+        "Cerrar el puente por completo",
+        "Dejar pasar de a una persona"
       ]
     },
     {
-      "tema": "Otra ruta",
+      "tema": "¿Cómo llegan al colegio?",
       "opciones": [
-        "Movilidad escolar",
-        "Ir en grupo"
+        "Con una movilidad compartida",
+        "En grupo, por el otro camino"
       ]
     },
     {
-      "tema": "Revisar",
+      "tema": "¿Cuándo se vuelve a revisar?",
       "opciones": [
-        "Tras cada lluvia",
-        "Cada mes"
+        "Después de cada lluvia fuerte",
+        "Una vez al mes"
       ]
     }
   ],

@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El mural en disputa",
   "angulo": "Participación",
-  "resumen": "El barrio no se pone de acuerdo sobre qué pintar.",
+  "resumen": "Hay una pared para pintar un mural, pero los vecinos no se ponen de acuerdo sobre qué dibujar.",
   "mision": "que el muro cuente algo de todos",
   "personas": [
     "La vecina de siempre",
@@ -21,7 +21,7 @@
     },
     {
       "persona": 3,
-      "dice": "Si pelean, lo dejo gris."
+      "dice": "Si siguen peleando, dejo mi pared sin pintar."
     }
   ],
   "entender": {
@@ -33,14 +33,14 @@
         "resultado": "Todas hablan de la misma fiesta."
       },
       {
-        "texto": "Busco huellas del barrio",
+        "texto": "Busco fotos y recuerdos del barrio",
         "escena": "investigar",
-        "resultado": "Hay fotos, colores y un baile."
+        "resultado": "En las fotos se repite un baile que todos conocen."
       },
       {
-        "texto": "Los siento frente al muro",
+        "texto": "Los reúno frente a la pared",
         "escena": "reunion",
-        "resultado": "Dibujan juntos en una servilleta."
+        "resultado": "Hacen juntos un primer dibujo con ideas de todos."
       }
     ]
   },
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Tema",
+      "tema": "¿Qué pintamos en el muro?",
       "opciones": [
-        "La fiesta",
-        "El camino"
+        "La fiesta que todos recuerdan",
+        "El camino que unió al barrio"
       ]
     },
     {
-      "tema": "Pintan",
+      "tema": "¿Quiénes lo pintan?",
       "opciones": [
-        "Por cuadras",
-        "Todos un día"
+        "Cada cuadra pinta una parte",
+        "Todo el barrio el mismo día"
       ]
     },
     {
-      "tema": "Cuidan",
+      "tema": "¿Cuándo lo cuidamos?",
       "opciones": [
-        "Cada mes",
-        "Cada fiesta"
+        "Una limpieza cada mes",
+        "Un repaso antes de cada fiesta"
       ]
     }
   ],

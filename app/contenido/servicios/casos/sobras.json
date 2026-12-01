@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "Lo que se bota",
   "angulo": "Ambiente",
-  "resumen": "El restaurante bota tres bolsas de comida al día.",
+  "resumen": "Un restaurante bota tres bolsas de comida al día mientras cerca hay gente que la necesita.",
   "mision": "que se aproveche más sin arriesgar a nadie",
   "personas": [
     "El cocinero",
@@ -30,17 +30,17 @@
       {
         "texto": "Pregunto qué sobra y por qué",
         "escena": "escuchar",
-        "resultado": "Sobra siempre la misma guarnición."
+        "resultado": "Todos los días sobra arroz."
       },
       {
         "texto": "Peso y separo lo que se bota",
         "escena": "investigar",
-        "resultado": "La mitad nunca llegó al plato."
+        "resultado": "La mitad de esa comida ni se sirvió."
       },
       {
         "texto": "Junto al cocinero y al comedor",
         "escena": "reunion",
-        "resultado": "Hablan de lo que sí se puede."
+        "resultado": "Encuentran qué comida se puede compartir."
       }
     ]
   },
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Comprar",
+      "tema": "¿Cómo se compra la comida?",
       "opciones": [
-        "Cada día",
-        "Por reserva"
+        "Un poco cada día",
+        "Según los platos reservados"
       ]
     },
     {
-      "tema": "Compartir",
+      "tema": "¿Qué se comparte con el comedor?",
       "opciones": [
-        "Solo lo intacto",
-        "Con horario"
+        "Solo lo que no llegó a servirse",
+        "Lo apto, a una hora fija"
       ]
     },
     {
-      "tema": "Lo demás",
+      "tema": "¿Qué hacemos con las cáscaras?",
       "opciones": [
-        "Al huerto",
-        "A un taller"
+        "Abono para el huerto",
+        "Se dan a un taller de compost"
       ]
     }
   ],
-  "cambio_en_el_barrio": "Del plato al huerto",
+  "cambio_en_el_barrio": "Se bota menos y el huerto crece",
   "finales": {
     "cocina": "Se cocina con medida y cada ingrediente cuenta.",
     "pasteleria": "Frutas maduras se vuelven postres que todos piden.",

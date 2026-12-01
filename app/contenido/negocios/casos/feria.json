@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La feria sin pasillo",
   "angulo": "Orden",
-  "resumen": "La feria crece tanto que ya nadie puede caminar.",
+  "resumen": "La feria creció tanto que los puestos tapan el paso y los del fondo no venden.",
   "mision": "que todos vendan y la gente pueda pasear",
   "personas": [
     "La vendedora antigua",
@@ -21,7 +21,7 @@
     },
     {
       "persona": 3,
-      "dice": "Doy media vuelta: no entro con el coche."
+      "dice": "No puedo entrar con el coche de mi bebé."
     }
   ],
   "entender": {
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Lugares",
+      "tema": "¿Cómo se reparten los lugares?",
       "opciones": [
         "Por sorteo",
-        "Rotan cada mes"
+        "Rotando cada mes"
       ]
     },
     {
-      "tema": "Pasillo",
+      "tema": "¿Cómo será el pasillo?",
       "opciones": [
-        "Dos carriles",
-        "Uno ancho"
+        "Dos caminos: uno de ida y uno de vuelta",
+        "Un solo camino bien ancho"
       ]
     },
     {
-      "tema": "Atraer",
+      "tema": "¿Cómo llevamos gente al fondo?",
       "opciones": [
-        "Música al fondo",
-        "Mapa en la entrada"
+        "Con música al final del pasaje",
+        "Con un mapa en la entrada"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La feria se recorre completa",
+  "cambio_en_el_barrio": "La gente recorre toda la feria",
   "finales": {
     "gestion": "La feria ordenó personas, espacios y tareas sin apagarse.",
     "emprendimiento": "Los nuevos encontraron su lugar y probaron ideas.",

@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El juego que no todos ven",
   "angulo": "Inclusión",
-  "resumen": "Un juego escolar usa colores que no todos distinguen.",
+  "resumen": "Un juego del colegio se juega solo con colores, y hay alumnos que no los distinguen.",
   "mision": "que todos puedan jugar de verdad",
   "personas": [
     "El alumno que no distingue colores",
@@ -40,7 +40,7 @@
       {
         "texto": "Junto a quien juega y a quien crea",
         "escena": "reunion",
-        "resultado": "Nace una idea mejor que la original."
+        "resultado": "Se les ocurre usar también formas."
       }
     ]
   },
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Señal",
+      "tema": "¿Qué se agrega además del color?",
       "opciones": [
-        "Formas",
-        "Sonidos"
+        "Una forma distinta en cada botón",
+        "Un sonido distinto en cada botón"
       ]
     },
     {
-      "tema": "Elegir",
+      "tema": "¿Cuándo se elige esa ayuda?",
       "opciones": [
-        "Al empezar",
-        "En opciones"
+        "Al empezar el juego",
+        "En el menú de opciones"
       ]
     },
     {
-      "tema": "Probar",
+      "tema": "¿Con quién se prueba?",
       "opciones": [
-        "Con tres alumnos",
-        "Con un salón"
+        "Con tres alumnos distintos",
+        "Con todo el salón"
       ]
     }
   ],
-  "cambio_en_el_barrio": "El juego brilla para todos",
+  "cambio_en_el_barrio": "Todos pueden jugar, distingan o no los colores",
   "finales": {
     "programacion": "El código cambió: el color ya no es la única pista.",
     "soporte": "Quien tenga dudas encuentra ayuda dentro del juego.",

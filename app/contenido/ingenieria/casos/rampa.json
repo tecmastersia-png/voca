@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La escalera que separa",
   "angulo": "Acceso",
-  "resumen": "La biblioteca nueva solo tiene escaleras.",
+  "resumen": "La biblioteca nueva solo tiene escaleras y una joven en silla de ruedas no puede entrar.",
   "mision": "que cualquiera pueda entrar por la misma puerta",
   "personas": [
     "La joven en silla de ruedas",
@@ -13,7 +13,7 @@
   "introduccion": [
     {
       "persona": 1,
-      "dice": "Me leen los libros en la vereda."
+      "dice": "Me quedo en la vereda: no puedo subir."
     },
     {
       "persona": 2,
@@ -21,7 +21,7 @@
     },
     {
       "persona": 3,
-      "dice": "Una rampa muy parada es peor."
+      "dice": "Una rampa muy inclinada es peligrosa."
     }
   ],
   "entender": {
@@ -67,7 +67,7 @@
   "escuchar": [
     "Quiero entrar por donde entran todos.",
     "Ya no queda presupuesto grande.",
-    "Si es corta, queda muy parada."
+    "Si es corta, queda muy inclinada."
   ],
   "pistas": [
     "Escalón alto",
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Forma",
+      "tema": "¿Qué forma tendrá la rampa?",
       "opciones": [
-        "Con giro",
-        "Recta y larga"
+        "Con un giro y un descanso",
+        "Recta y más larga"
       ]
     },
     {
-      "tema": "Vereda",
+      "tema": "¿Qué hacemos con la vereda rota?",
       "opciones": [
-        "Arreglar ya",
-        "Por partes"
+        "Arreglarla toda de una vez",
+        "Arreglarla por partes"
       ]
     },
     {
-      "tema": "Probar",
+      "tema": "¿Con quién la probamos?",
       "opciones": [
-        "Con ella",
-        "Con varios"
+        "Con la joven en silla de ruedas",
+        "Con ella y también con mayores"
       ]
     }
   ],

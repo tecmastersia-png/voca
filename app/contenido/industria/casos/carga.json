@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El cargador que se apaga",
   "angulo": "Energía",
-  "resumen": "El cargador de autos eléctricos se apaga de noche y hay una fila esperando.",
+  "resumen": "El cargador de autos eléctricos se apaga cada noche y hay conductores esperando su turno.",
   "mision": "que cargue sin riesgo y que todos tengan su turno",
   "personas": [
     "La repartidora con auto eléctrico",
@@ -30,7 +30,7 @@
       {
         "texto": "Pregunto a qué hora pasa",
         "escena": "escuchar",
-        "resultado": "Siempre después de las siete."
+        "resultado": "Se apaga siempre después de las siete, cuando prenden el letrero."
       },
       {
         "texto": "Sigo el cable y miro el tablero",
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Mientras tanto",
+      "tema": "¿Qué hacemos hasta la reparación?",
       "opciones": [
-        "Apagar el letrero",
+        "Apagar el letrero mientras carga",
         "Cargar solo de día"
       ]
     },
     {
-      "tema": "Turnos",
+      "tema": "¿Cuánto dura cada turno?",
       "opciones": [
-        "De 30 minutos",
-        "De una hora"
+        "Treinta minutos por auto",
+        "Una hora por auto"
       ]
     },
     {
-      "tema": "Revisa",
+      "tema": "¿Quién revisa la instalación?",
       "opciones": [
-        "Persona autorizada",
-        "Taller y vecino"
+        "Una persona autorizada, cada mes",
+        "La persona autorizada junto al vecino"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La estación carga con luz verde",
+  "cambio_en_el_barrio": "La estación carga toda la noche sin apagarse",
   "finales": {
     "diagnostico": "El equipo probó una causa a la vez. El problema era compartir la línea.",
     "mantenimiento": "El equipo separó la línea con una persona autorizada y dejó control.",

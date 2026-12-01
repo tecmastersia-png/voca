@@ -72,7 +72,7 @@ button.bub{background:#ffc53d;min-height:44px;min-width:52px}button.bub:after{bo
 #bd{display:flex;gap:5px;background:#0b1f4b66;border-radius:999px;padding:5px}
 #bd span{width:34px;height:34px;border-radius:50%;background:#ffffff38;color:#ffffffb0;display:grid;place-items:center}#bd span.y{background:#ffc53d;color:#3a2600;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}#bd svg{width:20px;height:20px}
 .mt{height:14px;border-radius:14px;background:#dfe6f8;overflow:hidden}.mt i{display:block;height:100%;width:20%;border-radius:14px;background:linear-gradient(90deg,#ff8a5c,#ffc53d,#23c08a);background-size:420px;transition:width .6s}
-.doc{display:grid;gap:8px}.doc>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.doc b{min-width:86px;font-weight:600;font-size:15px}
+.doc{display:grid;gap:12px}.doc>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.doc b{grid-column:1/-1;font-weight:600;font-size:15px}.doc .chip{border-radius:14px;text-align:left;font-size:14.5px;line-height:1.25}
 .cnt{font-weight:700;color:var(--violet)}
 @media(prefers-reduced-motion:reduce){.bub,#bd span.y{animation:none}}
 .pill i{font-style:normal}

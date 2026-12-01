@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El bus que gasta de más",
   "angulo": "Consumo",
-  "resumen": "El bus escolar consume más que antes y el colegio quiere cambiarlo.",
+  "resumen": "El bus escolar gasta más combustible que antes y el colegio piensa comprar otro sin saber por qué.",
   "mision": "saber por qué gasta tanto antes de gastar más",
   "personas": [
     "El chofer del bus",
@@ -13,7 +13,7 @@
   "introduccion": [
     {
       "persona": 2,
-      "dice": "Es más fácil comprar otro y ya."
+      "dice": "Es más fácil comprar otro bus."
     },
     {
       "persona": 1,
@@ -40,7 +40,7 @@
       {
         "texto": "Junto al chofer y a la directora",
         "escena": "reunion",
-        "resultado": "Dejan de culparse y miran los datos."
+        "resultado": "Dejan de culparse y revisan juntos los datos."
       }
     ]
   },
@@ -91,24 +91,24 @@
   ],
   "acuerdo": [
     {
-      "tema": "Primero",
+      "tema": "¿Qué se hace primero?",
       "opciones": [
-        "Ajustar lo barato",
-        "Cambiar la ruta"
+        "Inflar llantas y cambiar el filtro",
+        "Cambiar la ruta con subidas"
       ]
     },
     {
-      "tema": "Medir",
+      "tema": "¿Cada cuánto se mide el consumo?",
       "opciones": [
-        "Cada semana",
-        "Cada mes"
+        "Una vez por semana",
+        "Una vez al mes"
       ]
     },
     {
-      "tema": "Anotar",
+      "tema": "¿Quién anota los datos?",
       "opciones": [
-        "El chofer",
-        "La practicante"
+        "El chofer, al terminar su ruta",
+        "La practicante, en el taller"
       ]
     }
   ],

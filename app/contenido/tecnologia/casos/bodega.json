@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "El sistema que cobra doble",
   "angulo": "Cuidado",
-  "resumen": "El sistema de la bodega a veces cobra dos veces.",
+  "resumen": "La caja de la bodega a veces cobra dos veces el mismo producto.",
   "mision": "que nadie pague de más y la bodega pueda vender",
   "personas": [
     "La dueña de la bodega",
@@ -17,7 +17,7 @@
     },
     {
       "persona": 1,
-      "dice": "Si apago el sistema, pierdo la tarde."
+      "dice": "Si apago el sistema, no puedo vender hoy."
     },
     {
       "persona": 3,
@@ -33,12 +33,12 @@
         "resultado": "Pasa cuando la lectora suena dos veces."
       },
       {
-        "texto": "Comparo tickets con ventas",
+        "texto": "Comparo las boletas con las ventas",
         "escena": "investigar",
         "resultado": "Son siete casos, todos de ayer."
       },
       {
-        "texto": "Los siento a los tres",
+        "texto": "Reúno a los tres",
         "escena": "reunion",
         "resultado": "El practicante cuenta qué cambió."
       }
@@ -67,7 +67,7 @@
   "escuchar": [
     "La máquina pita y yo vuelvo a pasar.",
     "No pido que cierre, solo que corrija.",
-    "Lo subí sin probar. Tenía apuro."
+    "Cambié el programa sin probarlo."
   ],
   "pistas": [
     "Ticket repetido",
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Hoy",
+      "tema": "¿Cómo se cobra hoy?",
       "opciones": [
-        "Volver atrás",
-        "Cobrar a mano"
+        "Con la versión anterior del sistema",
+        "A mano, con boleta"
       ]
     },
     {
-      "tema": "Vecinos",
+      "tema": "¿Cómo se repara el doble cobro?",
       "opciones": [
-        "Devolver",
-        "Vale de compra"
+        "Se devuelve el dinero",
+        "Se da un vale por ese monto"
       ]
     },
     {
-      "tema": "Pruebas",
+      "tema": "¿Cómo se prueba el arreglo?",
       "opciones": [
-        "Con dos personas",
-        "Con ventas viejas"
+        "Dos personas cobran a la vez",
+        "Se repiten las ventas de ayer"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La bodega cobra bien y tranquila",
+  "cambio_en_el_barrio": "La bodega cobra lo justo",
   "finales": {
     "programacion": "Se volvió a una versión segura y se corrigió con calma.",
     "soporte": "La dueña sabe qué mirar y a quién llamar.",

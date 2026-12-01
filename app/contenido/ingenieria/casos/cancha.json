@@ -3,7 +3,7 @@
   "estado": "borrador",
   "titulo": "La cancha que se inunda",
   "angulo": "Agua",
-  "resumen": "Cada lluvia deja la cancha como una piscina.",
+  "resumen": "Cada vez que llueve, la cancha se inunda y el agua puede terminar en la casa del vecino.",
   "mision": "que se juegue sin mandar el agua a otra casa",
   "personas": [
     "La capitana del equipo",
@@ -21,14 +21,14 @@
     },
     {
       "persona": 3,
-      "dice": "Yo la barro, pero vuelve."
+      "dice": "Yo saco el agua, pero vuelve a llenarse."
     }
   ],
   "entender": {
     "pregunta": "¿Qué haces primero por {c}?",
     "opciones": [
       {
-        "texto": "Escucho a los de arriba y abajo",
+        "texto": "Escucho al equipo y al vecino",
         "escena": "escuchar",
         "resultado": "El agua siempre hace el mismo camino."
       },
@@ -40,7 +40,7 @@
       {
         "texto": "Junto al equipo y al vecino",
         "escena": "reunion",
-        "resultado": "Dejan de pasarse el problema."
+        "resultado": "Aceptan buscar una salida que no dañe a nadie."
       }
     ]
   },
@@ -91,28 +91,28 @@
   ],
   "acuerdo": [
     {
-      "tema": "Primero",
+      "tema": "¿Qué se hace primero?",
       "opciones": [
-        "Limpiar canal",
-        "Hacer zanja"
+        "Limpiar el canal que está tapado",
+        "Abrir una zanja nueva"
       ]
     },
     {
-      "tema": "Agua",
+      "tema": "¿A dónde llevamos el agua?",
       "opciones": [
-        "Al jardín",
-        "A un pozo"
+        "Al jardín de la esquina",
+        "A un pozo que la absorbe"
       ]
     },
     {
-      "tema": "Cuidar",
+      "tema": "¿Quién limpia el canal?",
       "opciones": [
-        "El equipo",
-        "El barrio"
+        "El equipo, antes de cada torneo",
+        "El barrio, por turnos"
       ]
     }
   ],
-  "cambio_en_el_barrio": "La cancha respira después de llover",
+  "cambio_en_el_barrio": "La cancha se seca después de llover",
   "finales": {
     "obras": "La obra llevó el agua al jardín y no a la casa.",
     "proyectos": "El proyecto avanzó por etapas que se podían pagar.",

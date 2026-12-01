@@ -28,3 +28,12 @@ button.sim-e{min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;ba
 .sim.con-inf .sim-pie,.sim.con-inf .sim-etq,.sim.con-inf .sim-acc{display:none}
 @media(max-width:560px){.sim-cab{flex-wrap:nowrap;padding-left:14px;padding-right:12px}.sim-cab h1{font-size:17px}.sim-obj{font-size:13.5px}.sim-acc{flex-direction:column}.sim-acc button{font-size:13px;padding:0 10px;min-height:40px}.sim-ctl button{padding:5px 10px;font-size:14px}.sim-m b{font-size:16px}.sim-med{gap:2px 14px}.sim-aviso{top:calc(128px + env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.sim-aviso{transition:none}}
+
+.sim-cod{pointer-events:auto;display:grid;gap:8px;width:min(680px,100%)}.sim-cod[hidden]{display:none!important}.sim.con-panel .sim-ctl{order:3}
+.sim-lin{list-style:none;counter-reset:l;margin:0;padding:8px;border-radius:12px;background:#0d1823f2;border:1px solid #ffffff24;max-height:min(230px,30vh);overflow:auto;display:grid;gap:3px}
+.sim-lin li{counter-increment:l;display:flex;align-items:center}.sim-lin li:before{content:counter(l);width:24px;color:#7f93a5;font-size:13px;font-variant-numeric:tabular-nums}
+.sim-lin button{flex:0 1 auto;text-align:left;min-height:36px;padding:3px 12px;border-radius:7px;background:#1d2d3b;border:1px solid transparent;font-size:14.5px}.sim-lin button.blo{background:#3a3320;color:#f6d995}.sim-lin button[aria-pressed=true]{border-color:#8ad1ff}.sim-lin button.act{background:#1d6b46;color:#fff}.sim-lin button.mala{background:#a8321f;color:#fff}
+.sim-her,.sim-pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.sim-her button,.sim-pal button{min-height:42px;padding:0 12px;border-radius:9px;background:#16232fd9;border:1px solid #ffffff2e;font-size:14px}.sim-pal button.blo{background:#3a3320;color:#f6d995}
+.sim-cod.corre .sim-her,.sim-cod.corre .sim-pal{display:none}
+@media(max-width:560px){.sim-pal button{padding:0 9px;font-size:13.5px;min-height:40px}.sim-her button{min-height:40px}}
+@media(min-width:900px){.sim.con-panel .sim-pie:has(.sim-cod:not([hidden])){inset:64px 0 0 auto;width:452px;align-content:center;background:linear-gradient(90deg,#0a111900,#0a1119e6 18%)}.sim.con-panel .sim-lin{max-height:44vh}.sim.con-panel .sim-aviso{left:calc(50% - 220px)}}

@@ -14,10 +14,10 @@ const [, , isla, caso] = process.argv, out = path.join(os.tmpdir(), 'voca-fotos'
     await g.evaluate('snd=false'); let n = 0, pasos = 0, quieto = 0; const t0 = Date.now();
     const foto = async () => { await g.screenshot({ path: path.join(out, `${caso}-${w}-${String(n++).padStart(2, '0')}.png`), timeout: 60000 }); };
     await foto(); let ult = Date.now(), ms = [];
-    while (Date.now() - t0 < 170000 && n < 14) {
+    while (Date.now() - t0 < 170000 && n < 22) {
       if (await g.evaluate('!!document.querySelector(".sim-inf")')) { await g.waitForTimeout(900); await foto(); break; }
       const hizo = await g.evaluate('simActual.paso1()'); if (hizo) { pasos++; quieto = 0; } else quieto++;
-      await g.waitForTimeout(hizo ? 650 : 900); if (Date.now() - ult > 5500) { ult = Date.now(); await foto(); ms.push(await g.evaluate('new Promise(r=>{let k=0,a=performance.now();const f=()=>++k<20?requestAnimationFrame(f):r((performance.now()-a)/20);requestAnimationFrame(f)})')); }
+      await g.waitForTimeout(hizo ? 900 : 900); if (Date.now() - ult > 3800) { ult = Date.now(); await foto(); ms.push(await g.evaluate('new Promise(r=>{let k=0,a=performance.now();const f=()=>++k<20?requestAnimationFrame(f):r((performance.now()-a)/20);requestAnimationFrame(f)})')); }
     }
     console.log(w + 'x' + h, n + ' fotos', pasos + ' pasos', await g.evaluate('"triángulos "+R.info.render.triangles+", llamadas "+R.info.render.calls'), 'ms por cuadro', ms.length ? (ms.reduce((x, y) => x + y) / ms.length).toFixed(1) : '-', await g.evaluate('document.querySelector(".sim-inf")?"llegó al informe":"NO llegó al informe"'));
     console.log(await g.evaluate('[...document.querySelectorAll(".sim-inf td")].map(x=>x.textContent).join(" | ")')); await g.close();

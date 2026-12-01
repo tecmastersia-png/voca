@@ -31,12 +31,12 @@
     "manguera": "Conecta los dos extremos",
     "purga": "Abre el grifo y bombea",
     "armar": "Devuelve la rueda a su sitio",
-   "aprieta": "Gira los pernos para ajustarlos",
+    "aprieta": "Gira los pernos para ajustarlos",
     "pista": "Suelta antes de la meta",
     "fin": "¡Prueba terminada!",
     "subio": "¡Bien hecho!",
     "suelto": "¡Genial!",
-   "ajustado": "¡Perfecto!",
+    "ajustado": "¡Perfecto!",
     "fuera": "¡Eso es!",
     "encontro": "¡Encontraste la fuga!",
     "conecto": "¡Buen trabajo!",
@@ -52,11 +52,96 @@
     "coloca": "Acerca la rueda al eje.",
     "abierto": "Bombea para sacar el aire.",
     "cerrado": "Abre el grifo.",
-   "cierraAhora": "Cierra el grifo.",
-   "aunAire": "Aún queda aire. Sigue bombeando.",
+    "cierraAhora": "Cierra el grifo.",
+    "aunAire": "Aún queda aire. Sigue bombeando.",
     "frenando": "¡Vamos frenando!",
     "linea": "META",
     "aire": "Aire"
+   }
+  },
+  "sim": {
+   "nombre": "mototaxi",
+   "titulo": "El freno de la mototaxi",
+   "resultado": "Encontraste la falla, reparaste el freno y lo probaste.",
+   "requisitos": {
+    "distancia": 11.5,
+    "marca": 12,
+    "costo": 90,
+    "manguera": 35
+   },
+   "pastillas": [
+    {
+     "n": "Pastilla básica",
+     "precio": 20,
+     "mu": 0.36,
+     "calor": 0.18,
+     "dice": "barata, pierde fuerza al calentarse",
+     "lectura": "La pastilla básica es barata, pero se calienta: en la tercera frenada ya necesita más metros. Hoy ahorra, mañana arriesga."
+    },
+    {
+     "n": "Pastilla media",
+     "precio": 45,
+     "mu": 0.42,
+     "calor": 0.1,
+     "dice": "frena fuerte, calienta un poco",
+     "lectura": "La pastilla media cumple y cabe en lo que la dueña puede pagar. En bajadas largas conviene revisarla seguido. Son valores del simulador."
+    },
+    {
+     "n": "Pastilla reforzada",
+     "precio": 80,
+     "mu": 0.41,
+     "calor": 0.04,
+     "dice": "no pierde fuerza, cuesta más",
+     "lectura": "La reforzada casi no pierde fuerza, pero pasa del presupuesto de la dueña. Conviene explicarle la diferencia y que ella decida."
+    }
+   ],
+   "puntos": [
+    "Salida de la bomba",
+    "Manguera",
+    "Rueda"
+   ],
+   "lecturas": [
+    "La bomba da buena presión: no está ahí la falla.",
+    "Aquí la presión ya cayó. Hay líquido goteando.",
+    "A la rueda llega muy poca presión."
+   ],
+   "pruebas": [
+    {
+     "n": "Prueba 1: vacía, a 30 km/h",
+     "carga": 1,
+     "pend": 0
+    },
+    {
+     "n": "Prueba 2: con pasajeros",
+     "carga": 0.76,
+     "pend": 0
+    },
+    {
+     "n": "Prueba 3: en bajada",
+     "carga": 0.92,
+     "pend": 0.8
+    }
+   ],
+   "textos": {
+    "elevar": "Sube la mototaxi: mueve la palanca de la gata arriba y abajo.",
+    "medir": "Lleva el medidor de presión a cada punto del freno.",
+    "tuercas": "Afloja las cuatro tuercas: gira el dedo alrededor de cada una.",
+    "reparar": "Arrastra a la rueda la manguera nueva y la pastilla que elijas.",
+    "par": "Ajusta la conexión girando el dedo. Busca 20, sin pasarte.",
+    "purgar": "Saca el aire: baja y sube la palanca del freno hasta que quede firme.",
+    "montar": "Montando la rueda para la prueba.",
+    "bombea": "Gata",
+    "palanca": "Palanca del freno",
+    "subida": "Segura en alto. Ahora mide.",
+    "acerca": "Acércalo a uno de los tres puntos.",
+    "mang": "Manguera nueva colocada.",
+    "flojo": "Quedó floja: todavía pierde líquido.",
+    "pasado": "Te pasaste: la rosca se dañó y pierde.",
+    "justo": "Conexión firme, sin fuga.",
+    "sinAire": "Ya no hay burbujas: el freno responde.",
+    "cumple": "La mototaxi frena segura",
+    "observado": "Todavía no debe salir a la calle",
+    "leeSin": "Sin cambiar la manguera y la pastilla, la mototaxi no frena. Probar antes de entregar evitó un accidente."
    }
   }
  },

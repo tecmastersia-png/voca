@@ -108,48 +108,186 @@
     "lectura": "Lectura",
     "patio": "Recreo bajo el sol"
    }
+  },
+  "sim": {
+   "nombre": "recreo",
+   "titulo": "Calor en el patio",
+   "resultado": "Observaste, mediste y decidiste a quién atender primero.",
+   "requisitos": {
+    "minutos": 14,
+    "espera": 5
+   },
+   "vasos": 7,
+   "panos": 3,
+   "personas": [
+    {
+     "nom": "Marco",
+     "x": -6.3,
+     "z": -1.0,
+     "ang": 1.1,
+     "temp": 38.6,
+     "hid": 62,
+     "act": 0.1,
+     "vel": 0.5,
+     "ruta": 0.6,
+     "postura": "sentada",
+     "piel": 12157024,
+     "cabello": "corto",
+     "alto": 1.6,
+     "dice": "Está sentado al sol y respira rápido.",
+     "respuesta": "Me duele la cabeza y tengo mucha sed."
+    },
+    {
+     "nom": "Lucía",
+     "x": 1.6,
+     "z": 1.5,
+     "ang": -0.4,
+     "temp": 38.8,
+     "hid": 58,
+     "act": 0.6,
+     "vel": 0.55,
+     "ruta": 1.6,
+     "postura": "",
+     "confusa": true,
+     "piel": 13672568,
+     "cabello": "largo",
+     "alto": 1.58,
+     "dice": "Camina sin rumbo y tarda en responder.",
+     "respuesta": "¿Ya es la salida? No... no recuerdo."
+    },
+    {
+     "nom": "Diego",
+     "x": -1.8,
+     "z": 2.3,
+     "ang": 0.6,
+     "temp": 37.2,
+     "hid": 82,
+     "act": 1,
+     "vel": 2.1,
+     "ruta": 2.8,
+     "postura": "",
+     "piel": 9067070,
+     "cabello": "corto",
+     "alto": 1.64,
+     "dice": "Corre, suda y se ríe.",
+     "respuesta": "Estoy bien, solo cansado."
+    },
+    {
+     "nom": "Ana",
+     "x": 4.2,
+     "z": 2.2,
+     "ang": -1,
+     "temp": 37.1,
+     "hid": 84,
+     "act": 0.8,
+     "vel": 1.6,
+     "ruta": 2,
+     "postura": "",
+     "piel": 12157024,
+     "cabello": "mono",
+     "alto": 1.55,
+     "dice": "Juega y toma descansos.",
+     "respuesta": "Todo bien. Traje mi botella."
+    },
+    {
+     "nom": "Julio",
+     "x": 5.8,
+     "z": -1.7,
+     "ang": -0.9,
+     "temp": 37.3,
+     "hid": 80,
+     "act": 0.1,
+     "vel": 0.5,
+     "ruta": 0.4,
+     "postura": "sentada",
+     "piel": 13672568,
+     "cabello": "rapado",
+     "alto": 1.62,
+     "dice": "Está sentado conversando.",
+     "respuesta": "Descanso un rato, nada más."
+    },
+    {
+     "nom": "Rosa",
+     "x": -3.7,
+     "z": 3.7,
+     "ang": 0.2,
+     "temp": 38.2,
+     "hid": 60,
+     "act": 0.4,
+     "vel": 0.6,
+     "ruta": 1.1,
+     "postura": "",
+     "piel": 9067070,
+     "cabello": "largo",
+     "alto": 1.57,
+     "dice": "Camina lento, con la cabeza baja.",
+     "respuesta": "Siento calor y un poco de mareo."
+    }
+   ],
+   "textos": {
+    "observar": "Mira cómo se mueven. Toca a quien te preocupe y mídelo.",
+    "medir": "Lleva el termómetro a la frente o el reloj a la muñeca.",
+    "quieto": "Midiendo…",
+    "frente": "El termómetro va en la frente.",
+    "muneca": "El reloj va en la muñeca, para contar el pulso.",
+    "atender": "Lleva a cada persona a la sombra. Reparte agua y paños. El tiempo corre.",
+    "sinAgua": "Ya no queda agua.",
+    "sinPano": "Ya no quedan paños.",
+    "lleno": "Acércala más a un lugar libre en la sombra.",
+    "acerca": "Llévalo hasta una persona.",
+    "avisado": "La posta viene y la familia ya sabe.",
+    "turnosSi": "Ahora juegan por turnos y descansan.",
+    "turnosNo": "Vuelven a jugar todos a la vez.",
+    "toldo": "El toldo da sombra a la zona de juego.",
+    "eToldo": "Abrir toldo",
+    "cumple": "Nadie quedó en riesgo",
+    "observado": "El patio mejoró, con cosas por corregir",
+    "leeTurnos": "Además de atender, cambiaste el juego: por turnos, nadie vuelve a calentarse tanto. Se juega menos rato. Los límites son valores del simulador.",
+    "leeToldo": "Atendiste y además diste sombra al patio. Abrir el toldo tomó tiempo mientras alguien esperaba: priorizar es parte del trabajo.",
+    "leeNada": "Atendiste a quienes estaban mal, pero el sol y el juego siguen igual. Mañana puede repetirse."
+   }
   }
  },
  "turno": {
-   "tipo": "juego",
-   "juego": "turno",
-   "titulo": "Ronda de noche en la posta",
-   "instruccion": "Ilumina las camas, sigue los latidos, cuida los detalles y entrega las notas al relevo.",
-   "resultado": "Observaste las camas y entregaste al relevo las notas de cada persona.",
-   "nivel": {
-    "rondas": [
-     [
-      "abrigo"
-     ],
-     [
-      "agua",
-      "abrigo"
-     ],
-     [
-      "despierta",
-      "abrigo",
-      "agua"
-     ]
+  "tipo": "juego",
+  "juego": "turno",
+  "titulo": "Ronda de noche en la posta",
+  "instruccion": "Ilumina las camas, sigue los latidos, cuida los detalles y entrega las notas al relevo.",
+  "resultado": "Observaste las camas y entregaste al relevo las notas de cada persona.",
+  "nivel": {
+   "rondas": [
+    [
+     "abrigo"
     ],
-    "textos": {
-     "busca": "Ilumina una cama",
-     "observa": "Llega el amanecer",
-     "pulso": "Toca cuando brille",
-     "detalle": "Mira qué necesita",
-     "abrigo": "Acerca la frazada",
-     "agua": "Acerca el vaso con agua",
-     "despierta": "Acércate a conversar",
-     "relevo": "Une cada nota con su cama",
-     "linterna": "Mueve la linterna",
-     "bien": "¡Gracias!",
-     "nota": "¡Buen relevo!",
-     "ronda": "¡Lo lograste!",
-     "falloPulso": "Espera a que brille.",
-     "falloLuz": "Desliza la luz hasta una cama.",
-     "falloGesto": "Desliza hasta el círculo.",
-     "falloNota": "Busca la cama con ese símbolo.",
-     "falloLugar": "Acerca la nota a su cama."
-    }
+    [
+     "agua",
+     "abrigo"
+    ],
+    [
+     "despierta",
+     "abrigo",
+     "agua"
+    ]
+   ],
+   "textos": {
+    "busca": "Ilumina una cama",
+    "observa": "Llega el amanecer",
+    "pulso": "Toca cuando brille",
+    "detalle": "Mira qué necesita",
+    "abrigo": "Acerca la frazada",
+    "agua": "Acerca el vaso con agua",
+    "despierta": "Acércate a conversar",
+    "relevo": "Une cada nota con su cama",
+    "linterna": "Mueve la linterna",
+    "bien": "¡Gracias!",
+    "nota": "¡Buen relevo!",
+    "ronda": "¡Lo lograste!",
+    "falloPulso": "Espera a que brille.",
+    "falloLuz": "Desliza la luz hasta una cama.",
+    "falloGesto": "Desliza hasta el círculo.",
+    "falloNota": "Busca la cama con ese símbolo.",
+    "falloLugar": "Acerca la nota a su cama."
    }
   }
+ }
 }

@@ -113,6 +113,124 @@
     "cinta": "Tu programa",
     "paleta": "Bloques"
    }
+  },
+  "sim": {
+   "nombre": "biblioteca",
+   "titulo": "Programa el robot de la biblioteca",
+   "resultado": "Escribiste un programa, encontraste sus fallas y lo probaste.",
+   "ordenes": {
+    "mientras": "Mientras haya pedidos",
+    "si": "Si hay libro",
+    "sino": "Si no hay",
+    "estante": "Ir al estante",
+    "mostrador": "Ir al mostrador",
+    "tomar": "Tomar el libro",
+    "entregar": "Entregar el libro",
+    "avisar": "Avisar que no hay"
+   },
+   "inicio": [
+    [
+     "estante",
+     0
+    ],
+    [
+     "tomar",
+     0
+    ],
+    [
+     "mostrador",
+     0
+    ],
+    [
+     "entregar",
+     0
+    ]
+   ],
+   "solucion": [
+    [
+     "mientras",
+     0
+    ],
+    [
+     "estante",
+     1
+    ],
+    [
+     "si",
+     1
+    ],
+    [
+     "tomar",
+     2
+    ],
+    [
+     "mostrador",
+     2
+    ],
+    [
+     "entregar",
+     2
+    ],
+    [
+     "sino",
+     1
+    ],
+    [
+     "avisar",
+     2
+    ]
+   ],
+   "maximo": 12,
+   "ideal": 9,
+   "metros": 44,
+   "pruebas": [
+    {
+     "n": "un pedido normal",
+     "pedidos": [
+      true
+     ]
+    },
+    {
+     "n": "el libro está prestado",
+     "pedidos": [
+      false
+     ]
+    },
+    {
+     "n": "llegan dos pedidos",
+     "pedidos": [
+      true,
+      true
+     ]
+    },
+    {
+     "n": "no hay pedidos",
+     "pedidos": []
+    }
+   ],
+   "textos": {
+    "mirar": "Este es el programa que falla. Ejecútalo y mira en qué prueba se detiene.",
+    "editar": "Corrige el programa: toca una línea y agrega órdenes debajo.",
+    "lleno": "El programa ya es muy largo. Quita algo primero.",
+    "pasa": "Prueba superada:",
+    "noHay": "No hay libro",
+    "siHay": "Sí hay libro",
+    "eSangria": "Esta línea quedó mal ubicada. Usa las flechas para meterla o sacarla del bloque.",
+    "eBucle": "El robot repite sin avanzar. Dentro del bloque debe entregar o avisar.",
+    "eSin": "No hay ningún pedido. El robot debería revisar antes si queda alguno.",
+    "eLejos": "El robot no está frente al estante. Llévalo primero.",
+    "eSino": "«Si no hay» va justo después de un «Si hay libro», a la misma altura.",
+    "eYa": "El robot ya lleva un libro.",
+    "eNoHay": "El libro está prestado y el robot intentó tomarlo. Pregunta antes si hay.",
+    "eMost": "Para entregar, primero debe ir al mostrador.",
+    "eNada": "El robot no lleva ningún libro.",
+    "eAviso": "Avisó que no hay, pero el libro sí estaba.",
+    "eFaltan": "Atendió un pedido y dejó otro esperando. Falta repetir.",
+    "eIncompleto": "El programa terminó y nadie atendió el pedido.",
+    "cumple": "El programa pasa todas las pruebas",
+    "leeBien": "Un programa corto que además cubre los errores es más fácil de mantener. Las pruebas encontraron lo que a simple vista no se veía.",
+    "leeLargo": "Funciona, pero el robot recorre de más. En programación se busca que resuelva bien y también que no desperdicie tiempo."
+   }
   }
  },
  "bodega": {

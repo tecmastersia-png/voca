@@ -17,7 +17,7 @@ export function simular(isla, caso, D, { calm = false, seg = 420, torpe = 0, s =
   caja.window = caja.self = caja.globalThis = caja; vm.createContext(caja); const corre = f => vm.runInContext(readFileSync(new URL(f, pub), 'utf8'), caja, { filename: f });
   corre('lib/three.min.js'); vm.runInContext('const THREE=window.THREE||self.THREE;let R={toneMappingExposure:1,render(){},getPixelRatio(){return 1}};', caja);
   const b3 = readFileSync(new URL('js/base3d.js', pub), 'utf8').split('\n').filter(l => !/^let ok=/.test(l)).join('\n'); vm.runInContext(b3, caja, { filename: 'base3d.js' });
-  corre('js/sim/nucleo3d.js'); const arch = 'js/sim/' + D.nombre + '3d.js'; if (!existsSync(new URL(arch, pub))) throw Error('falta ' + arch); corre(arch);
+  corre('js/sim/nucleo3d.js'); corre('js/sim/kit3d.js'); const arch = 'js/sim/' + D.nombre + '3d.js'; if (!existsSync(new URL(arch, pub))) throw Error('falta ' + arch); corre(arch);
   let fin = null; caja.__D = D; caja.__api = { fin: r => { fin = r; }, salir() {} };
   const X = vm.runInContext('crearSim(__D,__api)', caja); let inf = null; X.informe = I => { if (!inf) inf = I; };
   let sem = s; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647; let t = 0, n = 0, pasos = 0, quieto = 0, ult = 0;

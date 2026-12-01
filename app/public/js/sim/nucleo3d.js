@@ -74,7 +74,7 @@ function crearSim(D,api){
   E.querySelector('h1').textContent=D.titulo;document.body.append(E);document.body.classList.add('en-sim');
   const es=new THREE.Scene(),cm=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,600),gl=$('#gl'),obs=[],me2={};
   const O={az:.5,el:.28,d:24,tx:0,ty:0,tz:0,an:0,min:8,max:46,elMin:-.05,elMax:1.2},meta=Object.assign({},O);
-  let G=null,t=0,muerto=false,fin=false,ant=null,pid=null,mueve=0,mio=false,dedos=new Map(),pin=0,avT=0,etqs=[],tomas=[],marcas=[],tom=null,agarre=null,pan=null;
+  let G=null,t=0,muerto=false,fin=false,ant=null,pid=null,mueve=0,mio=false,dedos=new Map(),pin=0,avT=0,etqs=[],tomas=[],marcas=[],tom=null,agarre=null,pan=null;const pues=[];
   const X={escena:es,cam:cm,orbita:meta,calm,get t(){return t},
     objetivo(s){E.querySelector('.sim-obj').textContent=s},
     avisar(s,tipo){const a=E.querySelector('.sim-aviso');a.textContent=s;a.dataset.tipo=tipo||'';a.classList.add('on');avT=tipo==='mal'?6:4.2;if(tipo==='mal')sfx('tense')},
@@ -91,7 +91,7 @@ function crearSim(D,api){
     rayo(x,y){const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cm);return r},
     elige(x,y,L){const h=X.rayo(x,y).intersectObjects(L,true)[0];return h||null},
     /* o: {tx,ty,tz,az,el,d,an}; an = ancho en metros que debe caber en pantalla */
-    camara(o,ya){if(o.d){meta.an=0;meta.d0=o.d}Object.assign(meta,o);if(ya)Object.assign(O,meta)},
+    camara(o,ya){if(o.pv&&innerWidth/innerHeight<.8)o=Object.assign({},o,o.pv);if(o.d){meta.an=0;meta.d0=o.d}Object.assign(meta,o);if(ya)Object.assign(O,meta)},
     malla(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.castShadow=o.receiveShadow=true;return o},
     /* barra entre dos puntos */
     barra(m,a,b,r){m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(r,a.distanceTo(b),r);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())},
@@ -160,7 +160,7 @@ function crearSim(D,api){
     const lado=pan&&innerWidth>=900&&!pan.hidden,pie=lado?0:E.querySelector('.sim-pie').offsetHeight,cab=lado?0:E.querySelector('.sim-cab').offsetHeight;cm.setViewOffset(innerWidth,innerHeight,lado?220:0,(pie-cab)*.5,innerWidth,innerHeight);
     if(avT>0&&(avT-=dt)<=0)E.querySelector('.sim-aviso').classList.remove('on');
     marcas.forEach(m=>{if(m.userData.late)m.scale.setScalar(1+(calm?0:Math.sin(t*4)*.05))});if(G&&G.paso)G.paso(dt,t);cm.updateMatrixWorld();
-    etqs.forEach(o=>{const p=X.pantalla(o.v),v=o.ver&&p.z<1&&p.x>-40&&p.x<innerWidth+40;o.b.style.display=v?'':'none';if(v)o.b.style.transform='translate('+Math.round(p.x)+'px,'+Math.round(p.y)+'px) translate(-50%,-50%)'});
+    etqs.forEach(o=>{const p=X.pantalla(o.v),v=o.ver&&p.z<1&&p.x>-40&&p.x<innerWidth+40;o.b.style.display=v?'':'none';if(!v)return;if(!o.an||o.tx!==o.b.textContent){o.tx=o.b.textContent;o.an=o.b.offsetWidth||60;o.al=o.b.offsetHeight||24}const m=o.an/2+4;p.x=Math.max(m,Math.min(innerWidth-m,p.x));for(let k=0;k<5;k++){const c=pues.find(q=>Math.abs(q.x-p.x)<(q.a+o.an)/2+2&&Math.abs(q.y-p.y)<(q.l+o.al)/2+1);if(!c)break;p.y=c.y-(c.l+o.al)/2-2}pues.push({x:p.x,y:p.y,a:o.an,l:o.al});o.b.style.transform='translate('+Math.round(p.x)+'px,'+Math.round(p.y)+'px) translate(-50%,-50%)'});pues.length=0;
     R.render(es,cm);
   };
   X.tam=()=>{cm.aspect=innerWidth/innerHeight;cm.updateProjectionMatrix()};addEventListener('resize',X.tam);

@@ -186,6 +186,35 @@
     "prueba": "¡Vamos, poco a poco!",
     "meta": "Recorrido completado"
    }
+  },
+  "sim": {
+   "nombre": "rampa",
+   "titulo": "Una entrada para todas las personas",
+   "resultado": "Diseñaste una rampa y la probaste con tres personas.",
+   "requisitos": {
+    "costo": 4600
+   },
+   "textos": {
+    "mirar": "Revisa la entrada antes de diseñar. Toca los tres puntos.",
+    "o1": "Seis escalones: hay que subir 1,05 metros.",
+    "o2": "La jardinera corta el paso. Se puede mover, pero cuesta.",
+    "o3": "La vereda mide 5,6 metros. Deben quedar 2,4 libres.",
+    "disena": "Arrastra las esferas: una cambia el largo y la otra el ancho. Elige forma y piso.",
+    "jardin": "La rampa choca con la jardinera. Muévela o acorta la rampa.",
+    "arbol": "La rampa llega hasta el árbol. No se tala: usa un giro.",
+    "sube": "prueba la subida.",
+    "mojado": "Ahora la silla sube con lluvia.",
+    "llega": "Llegó a la puerta por su cuenta.",
+    "fuerza": "Pide demasiada fuerza. La pendiente es muy fuerte.",
+    "cansa": "Se cansa antes de llegar. La subida es muy fuerte.",
+    "angosto": "La silla roza los bordes. Falta ancho.",
+    "resbala": "Con lluvia la rueda resbala. El piso liso no ayuda.",
+    "agarre": "No tiene de dónde sujetarse.",
+    "cumple": "Todas las personas entran por la misma puerta",
+    "observado": "La rampa existe, pero falta corregir",
+    "leeGiro": "El giro guarda una rampa larga en poco espacio. A cambio, ocupa más vereda y hay que maniobrar. Son valores del simulador.",
+    "leeRecta": "La rampa recta se sube sin maniobrar. A cambio, hubo que mover la jardinera. Son valores del simulador."
+   }
   }
  },
  "cancha": {
@@ -311,6 +340,37 @@
     "riego": "Observa por dónde corre.",
     "agotada": "Se acabó el agua. Reintenta.",
     "atascada": "El agua se estancó. Reintenta."
+   }
+  },
+  "sim": {
+   "nombre": "cancha",
+   "titulo": "Un camino para el agua",
+   "resultado": "Cavaste un drenaje y lo probaste con dos lluvias.",
+   "requisitos": {
+    "casa": 2.0,
+    "cancha": 2.0,
+    "tierra": 12,
+    "costo": 700,
+    "lluvias": [
+     20,
+     45
+    ]
+   },
+   "textos": {
+    "mirar": "Mira por dónde se va el agua. Toca los cuatro puntos.",
+    "o1": "El agua se queda en la cancha: el piso casi no tiene caída.",
+    "o2": "La casa está más abajo. Si abres mal, el agua entra aquí.",
+    "o3": "El biohuerto está bajo y necesita agua.",
+    "o4": "Por aquí pasaba un canal. Ahora está lleno de tierra.",
+    "obra": "Pasa el dedo para cavar o levantar bordes. Coloca el jardín o el pozo.",
+    "noAhi": "Ahí no se puede construir.",
+    "lluvia": "Lluvia de {n} milímetros por hora. Mira a dónde va.",
+    "cumple": "La cancha drena y la casa queda a salvo",
+    "observado": "El agua todavía va a un lugar que no debe",
+    "leeCasa": "Parte del agua llegó a la casa. Sacarla de un lugar no basta: también hay que decidir a dónde va.",
+    "leeCancha": "La casa está a salvo, pero la cancha sigue con agua. Falta una salida más baja desde la cancha.",
+    "leeHuerto": "El agua que molestaba ahora riega el biohuerto. Moviste tierra y el canal necesitará limpieza. Son valores del simulador.",
+    "leePozo": "El terreno absorbe parte del agua. Cuesta más que un canal, pero la detiene cerca. Son valores del simulador."
    }
   }
  }

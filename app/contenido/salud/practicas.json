@@ -50,6 +50,48 @@
     "falloVenda": "Pon la vendita sobre el blanco.",
     "falloAlisa": "Desliza por toda la vendita."
    }
+  },
+  "sim": {
+   "nombre": "campana",
+   "titulo": "Una campaña que informa",
+   "resultado": "Organizaste una campaña simulada y atendiste al barrio.",
+   "requisitos": {
+    "at": 22,
+    "inf": 90,
+    "esp": 12
+   },
+   "vecinos": [
+    {
+     "n": "Mamá con dudas",
+     "dice": "«Nadie me explicó para qué sirve. No quiero que me apuren»."
+    },
+    {
+     "n": "Joven",
+     "dice": "«Vine en la mañana y estaba en clases. No pude entrar»."
+    },
+    {
+     "n": "Señora mayor",
+     "dice": "«La cola era larga y no había dónde sentarse»."
+    }
+   ],
+   "textos": {
+    "mirar": "Escucha a tres personas y revisa la caja fría.",
+    "o4": "La caja fría está al sol. Debe mantenerse entre 2 y 8 grados.",
+    "sombra": "Bajo la carpa se mantiene fría.",
+    "sol": "Ahí le da el sol.",
+    "tarde": "En la tarde pueden venir después del colegio.",
+    "manana": "En la mañana muchos están en clases o trabajando.",
+    "arma": "Reparte al personal en las carpas y mueve la caja fría. Luego decide.",
+    "corre": "Empieza la campaña. Mira dónde se forma la cola.",
+    "cumple": "El barrio decidió informado y se atendió bien",
+    "observado": "La campaña funcionó en parte",
+    "leeCaja": "La caja se calentó. Un descuido así obliga a detener la campaña.",
+    "leeInfo": "Se atendió rápido, pero varias personas no pudieron preguntar. Decidir informado toma tiempo.",
+    "leeHora": "El horario dejó fuera a quienes estudian o trabajan. La organización también es cuidado.",
+    "leePocas": "Algunas personas se fueron de la cola. Mira qué carpa necesita más personal.",
+    "leeEspera": "Todo se hizo bien, pero la espera fue larga. Mueve personal a la carpa con más cola.",
+    "leeBien": "Conversar sin apuro tomó más personal, y valió la pena: hubo confianza. Es una simulación con valores de juego."
+   }
   }
  },
  "recreo": {
@@ -287,6 +329,146 @@
     "falloGesto": "Desliza hasta el círculo.",
     "falloNota": "Busca la cama con ese símbolo.",
     "falloLugar": "Acerca la nota a su cama."
+   }
+  },
+  "sim": {
+   "nombre": "turno",
+   "titulo": "La entrega del turno",
+   "resultado": "Revisaste cuatro camas y entregaste lo importante.",
+   "requisitos": {
+    "min": 8
+   },
+   "filas": [
+    "Quién es",
+    "Qué le pasa",
+    "Qué se hizo",
+    "Qué falta"
+   ],
+   "pacientes": [
+    {
+     "n": "Cama 1",
+     "col": 7312538,
+     "piel": 12157024,
+     "cabello": "corto",
+     "pelo": 12369079,
+     "v": {
+      "pulso": 78,
+      "resp": 16,
+      "ox": 97,
+      "tend": 0
+     },
+     "dice": "duerme tranquilo, todo estable."
+    },
+    {
+     "n": "Cama 2",
+     "col": 10123356,
+     "piel": 13672568,
+     "cabello": "largo",
+     "v": {
+      "pulso": 82,
+      "resp": 17,
+      "ox": 96,
+      "tend": 0
+     },
+     "dice": "tiene dolor leve y espera su control."
+    },
+    {
+     "n": "Cama 3",
+     "col": 9130843,
+     "piel": 9067070,
+     "cabello": "mono",
+     "v": {
+      "pulso": 96,
+      "resp": 21,
+      "ox": 93,
+      "tend": 1
+     },
+     "grave": true,
+     "dice": "respira cada vez más rápido y baja el oxígeno."
+    },
+    {
+     "n": "Cama 4",
+     "col": 6979434,
+     "piel": 12157024,
+     "cabello": "rapado",
+     "v": {
+      "pulso": 74,
+      "resp": 15,
+      "ox": 98,
+      "tend": 0
+     },
+     "dice": "pregunta a qué hora llega su hija."
+    }
+   ],
+   "datos": [
+    {
+     "t": "Cama 3: la paciente|cambió esta noche",
+     "f": 0,
+     "cri": true,
+     "cama": 2
+    },
+    {
+     "t": "Cama 3: respira|más rápido",
+     "f": 1,
+     "cri": true,
+     "cama": 2
+    },
+    {
+     "t": "Cama 3: se avisó|al equipo médico",
+     "f": 2,
+     "cri": true,
+     "cama": 2
+    },
+    {
+     "t": "Cama 3: volver a|medir en 10 min",
+     "f": 3,
+     "cri": true,
+     "cama": 2
+    },
+    {
+     "t": "Cama 2: falta|su control",
+     "f": 3,
+     "cri": true,
+     "cama": 1
+    },
+    {
+     "t": "Cama 2: dolor leve",
+     "f": 1,
+     "cri": true,
+     "cama": 1
+    },
+    {
+     "t": "Cama 4: su hija|llega a las 7",
+     "f": 0,
+     "cri": false,
+     "cama": 3
+    },
+    {
+     "t": "Se acabó el café",
+     "f": -1,
+     "cri": false,
+     "cama": -1
+    },
+    {
+     "t": "El turno estuvo|largo y cansado",
+     "f": -1,
+     "cri": false,
+     "cama": -1
+    }
+   ],
+   "textos": {
+    "ronda": "Lleva el carrito a cada cama. Mira sus datos y decide si alguien necesita ayuda.",
+    "ayudaSi": "El equipo médico va a la cama. Bien visto.",
+    "ayudaNo": "Revisan esa cama: está estable. Mira quién cambió.",
+    "entrega": "Arrastra cada dato a su fila. Entrega lo importante y deja lo que distrae.",
+    "bien": "Va en esa fila.",
+    "otra": "Ese dato se entiende mejor en: {f}.",
+    "cumple": "Nadie queda sin atención por un dato perdido",
+    "observado": "La entrega dejó algo sin cubrir",
+    "leeAlerta": "La entrega ordena, pero alguien estaba cambiando y necesitaba ayuda en ese momento.",
+    "leeFalta": "Faltó un dato importante o quedó en otra fila. Quien entra no puede adivinarlo.",
+    "leeRuido": "Está lo importante, pero mezclado con datos que distraen y alargan la entrega.",
+    "leeBien": "Observaste, pediste ayuda a tiempo y entregaste con un orden claro. Es una simulación: los valores son de juego."
    }
   }
  }

@@ -270,6 +270,42 @@
     "destino": "Busca el símbolo de la caja",
     "forma": "Prueba otro espacio o giro"
    }
+  },
+  "sim": {
+   "nombre": "pedidos",
+   "titulo": "Cada pedido a su dueño",
+   "resultado": "Ordenaste el despacho y cargaste la camioneta.",
+   "requisitos": {
+    "err": 1,
+    "min": 180
+   },
+   "ruta": [
+    "Colegio",
+    "Librería",
+    "Mercado",
+    "Academia",
+    "Parque",
+    "Terminal"
+   ],
+   "textos": {
+    "mirar": "Mira cómo sale hoy un pedido. Toca los tres puntos.",
+    "o1": "Las cajas son iguales y ninguna tiene nombre.",
+    "o2": "Los pedidos listos y los que faltan están juntos.",
+    "o3": "La camioneta se carga sin orden: en cada parada hay que mover cajas.",
+    "arma": "Arrastra estaciones y personas a los círculos. El orden importa.",
+    "corre": "Entran 24 pedidos. Mira dónde se forma la cola.",
+    "malos": "Salieron {n} pedidos con error.",
+    "buenos": "Casi todo salió correcto.",
+    "carga": "Carga las seis cajas. El número es el orden de entrega; la puerta está a la izquierda.",
+    "ruta": "La camioneta sale a repartir.",
+    "cumple": "Cada pedido llega a quien lo espera",
+    "observado": "El despacho mejoró, con cosas por corregir",
+    "leeError": "Todavía salen pedidos equivocados. Revisar ayuda más cuando la caja ya tiene etiqueta.",
+    "leeLento": "Salen bien, pero tarde. Mira la estación con más cola: ahí hace falta otra persona.",
+    "leeCarga": "El taller funciona, pero la carga obliga a mover cajas. Lo primero que se entrega va junto a la puerta.",
+    "leeRevisa": "Revisar toma tiempo, pero evita devoluciones. Pusiste gente donde hacía falta. Son valores del simulador.",
+    "leeSin": "Sin revisar vas más rápido y dependes de que la etiqueta esté bien. Son valores del simulador."
+   }
   }
  },
  "socios": {
@@ -340,6 +376,36 @@
     "vaso": "¡Jugo listo!",
     "listo": "¡Buen equipo!",
     "regresa": "Mueve una moneda a otro frasco."
+   }
+  },
+  "sim": {
+   "nombre": "socios",
+   "titulo": "Seis semanas en la juguería",
+   "resultado": "Dirigiste una juguería durante seis semanas.",
+   "requisitos": {
+    "caja": 800,
+    "merma": 12,
+    "conf": 65
+   },
+   "textos": {
+    "mirar": "Escucha a las socias y mira el cuaderno.",
+    "o1": "Alma: «Trabajo 40 horas y mis ideas nunca se prueban».",
+    "o2": "Berta: «Vengo 15 horas y hago las cuentas de noche. Me asusta gastar».",
+    "o3": "Ayudante: «Cada una me pide algo distinto».",
+    "o4": "Hay S/ 300 en caja. La fruta que sobra se pierde.",
+    "decide": "Mueve las correderas y acuerden las reglas. Luego abre la semana.",
+    "semana": "Mira quién compra y quién se va.",
+    "faltaGente": "Hubo cola: faltaron horas para atender.",
+    "faltaFruta": "Se acabó la fruta antes.",
+    "sobra": "Sobró fruta y se perdió.",
+    "justo": "Alcanzó casi justo.",
+    "cumple": "El negocio y la amistad siguen",
+    "observado": "El negocio sigue, con un pendiente",
+    "leeConf": "Los números importan, pero las horas disparejas y decidir a solas gastan la confianza.",
+    "leeCaja": "Se llevan mejor, pero la caja no alcanza. Prueba otro precio o compra según lo que se vende.",
+    "leeMerma": "Hay ventas, pero se pierde mucha fruta. Comprar menos también es ganar.",
+    "leeNuevo": "Probar un sabor con un límite dejó contentas a las dos: hay ideas y hay control. Son valores del simulador.",
+    "leeCuida": "Sin sabor nuevo gastaste menos y creció la caja, pero Alma tiene menos espacio para crear. Son valores del simulador."
    }
   }
  }

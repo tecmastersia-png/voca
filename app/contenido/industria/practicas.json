@@ -184,6 +184,33 @@
     "guia": "GUÍA",
     "senal": "SEÑAL"
    }
+  },
+  "sim": {
+   "nombre": "bus",
+   "titulo": "¿Por qué gasta tanto el bus?",
+   "resultado": "Mediste el bus y probaste un cambio por vez.",
+   "requisitos": {
+    "baja": 25,
+    "costo": 450
+   },
+   "textos": {
+    "mirar": "Mide los cuatro puntos antes de tocar nada.",
+    "o1": "Las llantas tienen 62 de presión. La marca pide 90.",
+    "o2": "El filtro está lleno de polvo: entra menos aire.",
+    "o3": "Los inyectores están un poco sucios. No parece lo principal.",
+    "o4": "Desde marzo la ruta pasa por tres cuestas.",
+    "decide": "Lleva un solo cambio al bus y pruébalo en los rodillos. Compara.",
+    "dos": "Juntaste dos cambios: no sabrás cuál ayudó.",
+    "corre": "Los rodillos simulan el camino. Midiendo…",
+    "una": "Con ese cambio baja {n} litros.",
+    "mezcla": "Bajó, pero cambiaste varias cosas: no se sabe por cuál.",
+    "cumple": "Gasta menos y se sabe por qué",
+    "observado": "Hay avance, pero falta una parte",
+    "leeMezcla": "Cambiaste varias cosas a la vez. Puede funcionar, pero no demuestra la causa. Prueba de a una.",
+    "leeTaller": "Con dos arreglos baratos alcanzó y se conservó la ruta nueva. Cada prueba aisló una causa. Son valores del simulador.",
+    "leeRuta": "Cambiar la ruta ahorra, pero algunos alumnos caminan más. Con los datos, el colegio puede decidir. Son valores del simulador.",
+    "leePoco": "El consumo bajó poco. Revisa qué medida estaba más lejos de lo normal."
+   }
   }
  },
  "carga": {
@@ -244,6 +271,60 @@
     "unidad": "Carga",
     "fuente": "Estación de energía",
     "medidor": "Arrastra el medidor"
+   }
+  },
+  "sim": {
+   "nombre": "carga",
+   "titulo": "Una noche sin cortes",
+   "resultado": "Organizaste turnos y líneas y probaste una noche.",
+   "requisitos": {
+    "temp": 55
+   },
+   "casa": 2.0,
+   "letrero": 2.2,
+   "autos": [
+    {
+     "n": "Reparto",
+     "kw": 7,
+     "horas": 4,
+     "tiene": 4,
+     "pide": 31,
+     "antes": 8,
+     "color": 10247983
+    },
+    {
+     "n": "Familia",
+     "kw": 7,
+     "horas": 5,
+     "tiene": 6,
+     "pide": 39,
+     "color": 3104380
+    },
+    {
+     "n": "Taxi",
+     "kw": 6,
+     "horas": 5,
+     "tiene": 4,
+     "pide": 33,
+     "color": 12761292
+    }
+   ],
+   "textos": {
+    "mirar": "Es de noche y se corta la luz. Toca los cuatro puntos.",
+    "o1": "Todo está en la línea A. La línea B no se usa.",
+    "o2": "El letrero se prende a las 19:00, cuando empiezan los cortes.",
+    "o3": "Debe salir a repartir a las 2:00 con la batería llena.",
+    "o4": "Su refrigeradora está en la línea A y se apaga con cada corte.",
+    "turnos": "Arrastra cada bloque a su hora. Cambia de línea y decide el letrero.",
+    "noche": "La estación trabaja sola hasta las 6:00. Mira las líneas.",
+    "corta": "Se cortó la línea {l}: pidió demasiada corriente.",
+    "cumple": "Todos cargan y nadie se queda sin luz",
+    "observado": "La noche tuvo problemas",
+    "leeCorte": "Dos equipos a la vez en una línea pasan el límite. Sepáralos por hora o por línea.",
+    "leeCalor": "No se cortó, pero el cable se calentó mucho. Reparte mejor la carga.",
+    "leeFalta": "No hubo cortes, pero un auto no completó su carga. Revisa si su turno alcanza.",
+    "leeLineas": "Usaste las dos líneas y el letrero siguió prendido. Esto es una simulación: en la realidad lo hace personal autorizado.",
+    "leeLetrero": "Apagar el letrero liberó corriente; la estación se vio menos. Esto es una simulación: en la realidad lo hace personal autorizado."
    }
   }
  }

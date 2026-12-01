@@ -44,6 +44,150 @@
     "observa": "Mira pasar a las visitas",
     "arrastra": "Arrastra hacia un espacio"
    }
+  },
+  "sim": {
+   "nombre": "feria",
+   "titulo": "El plano de la feria",
+   "resultado": "Ordenaste la feria y la probaste en tres momentos del día.",
+   "requisitos": {
+    "ventas": 1150,
+    "equidad": 0.62,
+    "atasco": 0.2
+   },
+   "maxVisitas": 44,
+   "primera": 30,
+   "puestos": [
+    {
+     "n": "Frutas",
+     "tipo": "frutas",
+     "precio": 8,
+     "color": "#9c4a36",
+     "x": 1,
+     "z": 9,
+     "r": 0
+    },
+    {
+     "n": "Pan",
+     "tipo": "pan",
+     "precio": 7,
+     "color": "#b98a3a",
+     "x": 3,
+     "z": 9,
+     "r": 0
+    },
+    {
+     "n": "Ropa",
+     "tipo": "ropa",
+     "precio": 14,
+     "color": "#3f5f7a",
+     "x": 5,
+     "z": 9,
+     "r": 0
+    },
+    {
+     "n": "Jugos",
+     "tipo": "jugos",
+     "precio": 8,
+     "color": "#4f7a56",
+     "x": 7,
+     "z": 9,
+     "r": 0
+    },
+    {
+     "n": "Artesanía",
+     "tipo": "artesania",
+     "precio": 12,
+     "color": "#7a4a6b",
+     "x": 4,
+     "z": 5,
+     "r": 0
+    },
+    {
+     "n": "Abarrotes",
+     "tipo": "frutas",
+     "precio": 9,
+     "color": "#5c5a52",
+     "x": 0,
+     "z": 1,
+     "r": 0
+    }
+   ],
+   "solucion": [
+    [
+     0,
+     10,
+     1
+    ],
+    [
+     9,
+     10,
+     3
+    ],
+    [
+     0,
+     6,
+     1
+    ],
+    [
+     9,
+     6,
+     3
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     2,
+     3
+    ]
+   ],
+   "charco": [
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "franjas": [
+    {
+     "nom": "Mañana: llegan familias",
+     "seg": 15,
+     "n": 24
+    },
+    {
+     "nom": "Salida del colegio: llegan muchos a la vez",
+     "seg": 16,
+     "n": 42
+    },
+    {
+     "nom": "Llueve: el piso se moja",
+     "seg": 15,
+     "n": 28,
+     "lluvia": true
+    }
+   ],
+   "textos": {
+    "mirar": "Los puestos ocupan el centro. Mira qué pasa en un día normal.",
+    "visto": "En rojo, donde la gente se atasca.",
+    "diseno": "Arrastra los puestos y gíralos. Deja libre el paso de 2 metros.",
+    "ocupado": "Ahí no cabe: está ocupado o fuera del pasaje.",
+    "noPasa": "El coche o la silla no encuentra por dónde pasar.",
+    "cumple": "La feria vende y todos pueden pasar",
+    "observado": "La feria funciona, con cosas por mejorar",
+    "leeJusta": "Las ventas quedaron repartidas: nadie se siente al fondo. Quizá se vendería más con todo en la entrada, pero otros perderían.",
+    "leeVende": "La feria vende bien, pero los puestos del fondo reciben menos gente. Administrar también es decidir a quién le toca mejor lugar.",
+    "leeFalta": "Hay espacio para caminar, pero faltan ventas. Prueba acercar los puestos al camino de la gente. Son valores del simulador."
+   }
   }
  },
  "pedidos": {

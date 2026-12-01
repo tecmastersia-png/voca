@@ -55,3 +55,6 @@
 ## 2026-12-01 · Más simple
 - Se quita el turno de la familia (adivinar, comparar, firmar): confundía. Queda un plan de lectura para conversar en casa.
 - Cada caso pasa de tres decisiones a entender, practicar y acordar. Las preguntas `revisar` y las opciones de `salidas.json` quedan en los textos, pero ya no se muestran.
+
+## 2026-12-01 · Prácticas en 3D
+- Las prácticas pasan a simuladores 3D con medir, decidir, ensayar e informe. No dan nota ni estrellas. Los juegos 2D quedan de respaldo.

@@ -56,3 +56,12 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - La familia ya no llena nada: recibe un plan que se lee, se copia, se comparte o se imprime.
 - La bienvenida y cada pantalla explican el juego a quien nunca oyó de VOCA. «Caminos» ahora se dice «carreras».
 - Prácticas en `app/contenido/<isla>/practicas.json` (título, instrucción y resultado se pueden pulir).
+
+## 1-dic (mañana): simuladores 3D
+- TecMasters pidió prácticas en 3D y serias, para 5.º de secundaria. Motor: `app/public/js/sim/nucleo3d.js`; datos: clave `sim` de cada caso en `app/contenido/<isla>/practicas.json`.
+- **Listos (10 de 24 casos, las 8 carreras):** calor en el patio, robot de biblioteca, puente, señales, audiencias (celular, losa, agua), freno de mototaxi, feria y cocina.
+- **Los otros 14** usan por ahora el juego 2D (`app/public/js/juegos/`), que también sirve cuando el equipo no puede con 3D.
+- Para ver uno directo, en local: `http://localhost:8792/?sim=isla/caso`. Prueba sin navegador: `node app/pruebas/sim-robot.mjs isla caso`. Fotos: `node docs/encargos-codex/fotos.cjs isla caso`.
+- Los montos, temperaturas y límites son **valores del simulador**: falta que los revise alguien de cada profesión.
+- Acuerdos y problemas de los 24 casos reescritos para que se entiendan solos. Loribel: por favor léelos, sobre todo Derecho y Mecatrónica.
+- Falta probar en celular real.

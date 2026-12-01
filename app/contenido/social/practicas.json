@@ -79,6 +79,126 @@
     "choque": "Coinciden",
     "ver": "Ver horario"
    }
+  },
+  "sim": {
+   "nombre": "cel",
+   "titulo": "Audiencia: el ruido de la losa",
+   "resultado": "Escuchaste a todos y mostraste qué ruido está probado.",
+   "requisitos": {
+    "turnos": 12,
+    "certeza": 0.6,
+    "minimo": 4
+   },
+   "partes": [
+    {
+     "n": "Vecina",
+     "dice": [
+      "Trabajo de madrugada. El parlante retumba en mi cuarto.",
+      "No quiero que cierren la losa: quiero dormir."
+     ]
+    },
+    {
+     "n": "Grupo de baile",
+     "dice": [
+      "Ensayamos cuarenta minutos, tres noches por semana.",
+      "No tenemos otro lugar. Podemos bajar el volumen."
+     ]
+    },
+    {
+     "n": "Junta vecinal",
+     "dice": [
+      "Recibimos quejas, pero nadie midió el ruido.",
+      "Los domingos también hay partidos hasta tarde."
+     ]
+    }
+   ],
+   "momentos": [
+    {
+     "n": "Ensayo"
+    },
+    {
+     "n": "Parlante"
+    },
+    {
+     "n": "Otros ruidos"
+    },
+    {
+     "n": "Descanso"
+    },
+    {
+     "n": "Reglas"
+    }
+   ],
+   "pruebas": [
+    {
+     "n": "Video con hora",
+     "ico": "foto",
+     "va": 0,
+     "peso": 0.7,
+     "dice": "El video muestra que el ensayo dura 40 minutos.",
+     "no": "El video muestra cuánto dura el ensayo."
+    },
+    {
+     "n": "Medición de ruido",
+     "ico": "otro",
+     "va": 1,
+     "peso": 0.76,
+     "dice": "El ruido sube solo cuando se usa el parlante grande.",
+     "no": "La medición compara el ruido con y sin parlante."
+    },
+    {
+     "n": "Un comentario",
+     "ico": "msj",
+     "va": 2,
+     "peso": 0.2,
+     "dice": "Alguien dijo que también pasan motos. Es un indicio débil.",
+     "no": "Ese comentario habla de otros ruidos de la calle."
+    },
+    {
+     "n": "Horario de trabajo",
+     "ico": "papel",
+     "va": 3,
+     "peso": 0.68,
+     "dice": "La vecina entra a trabajar a las 4 de la mañana.",
+     "no": "El horario muestra cuándo necesita descansar la vecina."
+    },
+    {
+     "n": "Acta de la junta",
+     "ico": "papel",
+     "va": 4,
+     "peso": 0.66,
+     "dice": "El acta muestra que la losa no tenía reglas de horario ni volumen.",
+     "no": "El acta habla de las reglas de la losa."
+    },
+    {
+     "n": "Foto de la losa",
+     "ico": "foto",
+     "va": -1,
+     "peso": 0,
+     "dice": "",
+     "no": "La foto muestra el lugar, pero no prueba el ruido ni el horario."
+    }
+   ],
+   "textos": {
+    "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
+    "sinTurnos": "La jueza indica que ya no quedan turnos.",
+    "yaDijo": "Ya dijo todo lo que sabe.",
+    "armar": "Lleva cada prueba al momento que demuestra.",
+    "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
+    "sinDecir": "toca",
+    "probado": "probado",
+    "noProbado": "falta prueba",
+    "alegato": "Presentas el caso. Escucha las objeciones.",
+    "inicio": "La escucho. ¿Qué puede sostener con pruebas?",
+    "objeta": "Objeción: sobre «{m}» no hay prueba suficiente.",
+    "omite": "Sobre «{m}» sí había prueba y no la usaste.",
+    "honesto": "Reconoce que sobre «{m}» falta prueba. Eso da confianza.",
+    "cumple": "Un caso sostenido con pruebas",
+    "observado": "El caso tiene puntos débiles",
+    "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
+    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
+    "leeBien": "Quedó probado que el problema es el parlante y la falta de reglas, no el baile. Así se puede acordar sin cerrar la losa ni quitarle el descanso a nadie."
+   }
   }
  },
  "cel": {
@@ -373,6 +493,126 @@
     "jueza": "Escucho su pedido.",
     "clara": "Clara",
     "turbia": "Turbia"
+   }
+  },
+  "sim": {
+   "nombre": "cel",
+   "titulo": "Audiencia: el agua turbia",
+   "resultado": "Separaste lo probado de lo que solo se supone.",
+   "requisitos": {
+    "turnos": 12,
+    "certeza": 0.6,
+    "minimo": 4
+   },
+   "partes": [
+    {
+     "n": "Familias",
+     "dice": [
+      "Hace dos semanas el agua baja turbia.",
+      "De noche se pone peor."
+     ]
+    },
+    {
+     "n": "Taller",
+     "dice": [
+      "Nos culpan, pero nadie revisó nada.",
+      "Hay un tubo viejo detrás. No sabemos si gotea."
+     ]
+    },
+    {
+     "n": "Colegio",
+     "dice": [
+      "Anotamos el color del agua cada día.",
+      "Después de la lluvia cambia más arriba del taller."
+     ]
+    }
+   ],
+   "momentos": [
+    {
+     "n": "Río arriba"
+    },
+    {
+     "n": "Tubo viejo"
+    },
+    {
+     "n": "Quién lo hizo"
+    },
+    {
+     "n": "Río abajo"
+    },
+    {
+     "n": "Fechas"
+    }
+   ],
+   "pruebas": [
+    {
+     "n": "Muestra de arriba",
+     "ico": "otro",
+     "va": 0,
+     "peso": 0.66,
+     "dice": "Antes del taller el agua ya baja un poco turbia cuando llueve.",
+     "no": "Esa muestra se tomó río arriba."
+    },
+    {
+     "n": "Foto del tubo",
+     "ico": "foto",
+     "va": 1,
+     "peso": 0.7,
+     "dice": "La foto muestra el tubo oxidado y goteando.",
+     "no": "La foto muestra el tubo detrás del taller."
+    },
+    {
+     "n": "Un rumor",
+     "ico": "msj",
+     "va": 2,
+     "peso": 0.15,
+     "dice": "Dicen que alguien botó algo de noche. Nadie lo vio: no es prueba.",
+     "no": "El rumor habla de quién pudo hacerlo."
+    },
+    {
+     "n": "Muestra de abajo",
+     "ico": "otro",
+     "va": 3,
+     "peso": 0.74,
+     "dice": "Después del tubo, la turbidez sube mucho.",
+     "no": "Esa muestra se tomó río abajo."
+    },
+    {
+     "n": "Cuaderno del colegio",
+     "ico": "papel",
+     "va": 4,
+     "peso": 0.72,
+     "dice": "El cuaderno muestra desde qué día cambió el agua.",
+     "no": "El cuaderno registra fechas y colores."
+    },
+    {
+     "n": "Boleta de reparación",
+     "ico": "papel",
+     "va": -1,
+     "peso": 0,
+     "dice": "",
+     "no": "Esa boleta es de otro año: no explica lo que pasa hoy."
+    }
+   ],
+   "textos": {
+    "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
+    "sinTurnos": "La jueza indica que ya no quedan turnos.",
+    "yaDijo": "Ya dijo todo lo que sabe.",
+    "armar": "Lleva cada prueba al momento que demuestra.",
+    "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
+    "sinDecir": "toca",
+    "probado": "probado",
+    "noProbado": "falta prueba",
+    "alegato": "Presentas el caso. Escucha las objeciones.",
+    "inicio": "La escucho. ¿Qué puede sostener con pruebas?",
+    "objeta": "Objeción: sobre «{m}» no hay prueba suficiente.",
+    "omite": "Sobre «{m}» sí había prueba y no la usaste.",
+    "honesto": "Reconoce que sobre «{m}» falta prueba. Eso da confianza.",
+    "cumple": "Un caso sostenido con pruebas",
+    "observado": "El caso tiene puntos débiles",
+    "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
+    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
+    "leeBien": "Quedó probado que el tubo gotea y que el agua empeora después. No quedó probado quién lo hizo. Con eso se puede exigir la reparación sin acusar a ciegas."
    }
   }
  }

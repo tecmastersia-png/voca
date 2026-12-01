@@ -44,9 +44,57 @@
     "pega": "Se pegó: remueve para soltarlo",
     "calor": "Baja el fuego para cuidarlo."
    }
+  },
+  "sim": {
+   "nombre": "cocina",
+   "titulo": "Servicio de almuerzo",
+   "resultado": "Ordenaste la cocina y sacaste tres platos seguros.",
+   "requisitos": {
+    "temp": 74,
+    "tope": 88,
+    "fin": 175
+   },
+   "pedidos": [
+    {
+     "n": "Mesa 2",
+     "limite": 75
+    },
+    {
+     "n": "Mesa 4",
+     "limite": 95
+    },
+    {
+     "n": "Mesa 7",
+     "limite": 125
+    }
+   ],
+   "textos": {
+    "orden": "Antes de abrir, corrige tres riesgos: arrastra cada cosa a su lugar.",
+    "aCrudo": "Pollo crudo junto a lo servido",
+    "aAgua": "Trapo para el piso mojado",
+    "aCom": "Pedido repetido",
+    "okCrudo": "Lo crudo va separado de lo listo.",
+    "okAgua": "Piso seco: nadie resbala.",
+    "okCom": "Ese pedido estaba dos veces.",
+    "llevalo": "Llévalo a su lugar: bandeja, piso o tacho.",
+    "servicio": "Gira las perillas, cocina, corta y arma los platos. Súbelos al pase.",
+    "crudo": "Por dentro todavía no llega a 74 grados. No se sirve.",
+    "quema": "Se está quemando ese lado. Voltéalo o baja el fuego.",
+    "papaQ": "Esas papas se quemaron.",
+    "papaOk": "Papas listas.",
+    "papaC": "Todavía están crudas.",
+    "papBaja": "Baja la canasta",
+    "corta": "Corta deslizando",
+    "sale": "Sale",
+    "cumple": "Servicio completo y seguro",
+    "observado": "Salieron los platos, con cosas por mejorar",
+    "leeTarde": "Un plato salió tarde. Adelantar ensalada y papas mientras el pollo se cocina es la clave para coordinar.",
+    "leeSeco": "Todo salió a tiempo. Con fuego muy fuerte el pollo se dora por fuera antes de cocinarse por dentro: bajar un poco mejora el plato.",
+    "leeBien": "Coordinaste tiempos, temperatura y orden a la vez. Eso es una cocina profesional. Son valores del simulador."
+   }
   }
  },
-  "carta": {
+ "carta": {
   "tipo": "juego",
   "juego": "carta",
   "titulo": "El guiso de la familia",
@@ -189,12 +237,17 @@
     },
     "manchado": {
      "nombre": "Fruta muy dañada",
-     "destinos": [2],
+     "destinos": [
+      2
+     ],
      "error": "Esa fruta va al compost."
     },
     "germinado": {
      "nombre": "Brote germinado",
-     "destinos": [0, 1],
+     "destinos": [
+      0,
+      1
+     ],
      "error": "El brote va hoy o frío."
     },
     "cascara": {

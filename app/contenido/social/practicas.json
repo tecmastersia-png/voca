@@ -1,86 +1,86 @@
 {
  "losa": {
- "tipo": "juego",
- "juego": "losa",
- "titulo": "Un acuerdo para la losa",
- "instruccion": "Mantén para escuchar, lanza la prueba y arrastra los turnos a la cancha.",
- "resultado": "Escuchaste a ambas partes, contrastaste pruebas y probaste tres horarios.",
- "nivel": {
-  "rondas": [
-   {
-    "hablan": [
-     "Ensayamos 40 minutos.",
-     "Necesito descansar temprano."
-    ],
-    "frase": "Bailan toda la noche.",
-    "pruebas": [
-     "40 minutos",
-     "Foto del grupo"
-    ],
-    "buena": 0,
-    "turnos": [
-     "Baile",
-     "Descanso"
-    ],
-    "dice": "Un primer acuerdo"
-   },
-   {
-    "hablan": [
-     "El sábado llega otro grupo.",
-     "El parlante retumba."
-    ],
-    "frase": "Solo viene un grupo.",
-    "pruebas": [
-     "Dos grupos",
-     "Ventana"
-    ],
-    "buena": 0,
-    "turnos": [
-     "Baile",
-     "Otro grupo"
-    ],
-    "dice": "Compartir el sábado"
-   },
-   {
-    "hablan": [
-     "Podemos bajar el volumen.",
-     "De noche necesito silencio."
-    ],
-    "frase": "El ruido dura toda la noche.",
-    "pruebas": [
-     "Una pelota",
-     "40 minutos"
-    ],
-    "buena": 1,
-    "turnos": [
-     "Ensayo",
-     "Silencio"
-    ],
-    "dice": "Cuidar la noche"
+  "tipo": "juego",
+  "juego": "losa",
+  "titulo": "Un acuerdo para la losa",
+  "instruccion": "Mantén para escuchar, lanza la prueba y arrastra los turnos a la cancha.",
+  "resultado": "Escuchaste a ambas partes, contrastaste pruebas y probaste tres horarios.",
+  "nivel": {
+   "rondas": [
+    {
+     "hablan": [
+      "Ensayamos 40 minutos.",
+      "Necesito descansar temprano."
+     ],
+     "frase": "Bailan toda la noche.",
+     "pruebas": [
+      "40 minutos",
+      "Foto del grupo"
+     ],
+     "buena": 0,
+     "turnos": [
+      "Baile",
+      "Descanso"
+     ],
+     "dice": "Un primer acuerdo"
+    },
+    {
+     "hablan": [
+      "El sábado llega otro grupo.",
+      "El parlante retumba."
+     ],
+     "frase": "Solo viene un grupo.",
+     "pruebas": [
+      "Dos grupos",
+      "Ventana"
+     ],
+     "buena": 0,
+     "turnos": [
+      "Baile",
+      "Otro grupo"
+     ],
+     "dice": "Compartir el sábado"
+    },
+    {
+     "hablan": [
+      "Podemos bajar el volumen.",
+      "De noche necesito silencio."
+     ],
+     "frase": "El ruido dura toda la noche.",
+     "pruebas": [
+      "Una pelota",
+      "40 minutos"
+     ],
+     "buena": 1,
+     "turnos": [
+      "Ensayo",
+      "Silencio"
+     ],
+     "dice": "Cuidar la noche"
+    }
+   ],
+   "textos": {
+    "escucha": "Mantén para escuchar",
+    "prueba": "Lanza la prueba a la frase",
+    "horario": "Arrastra los turnos",
+    "simula": "Así transcurre el horario",
+    "listo": "¡Acuerdo probado!",
+    "oido": "Te escuchamos",
+    "pruebaBien": "La prueba aclara la frase",
+    "errorPrueba": "Esa prueba no aclara la frase. Mira qué muestra cada una.",
+    "errorSuelta": "Acerca la pieza a su lugar y suéltala.",
+    "errorChoque": "Los grupos coinciden. Prueba otro turno.",
+    "errorNoche": "De noche necesitan silencio. Mueve el ensayo más temprano.",
+    "espera": "El otro grupo también espera su turno.",
+    "tarde": "Tarde",
+    "noche": "Noche",
+    "ruido": "Ruido",
+    "silencio": "Descanso",
+    "choque": "Coinciden",
+    "ver": "Ver horario"
    }
-  ],
-  "textos": {
-   "escucha": "Mantén para escuchar",
-   "prueba": "Lanza la prueba a la frase",
-   "horario": "Arrastra los turnos",
-   "simula": "Así transcurre el horario",
-   "listo": "¡Acuerdo probado!",
-   "oido": "Te escuchamos",
-   "pruebaBien": "La prueba aclara la frase",
-   "errorPrueba": "Esa prueba no aclara la frase. Mira qué muestra cada una.",
-   "errorSuelta": "Acerca la pieza a su lugar y suéltala.",
-   "errorChoque": "Los grupos coinciden. Prueba otro turno.",
-   "errorNoche": "De noche necesitan silencio. Mueve el ensayo más temprano.",
-   "espera": "El otro grupo también espera su turno.",
-   "tarde": "Tarde",
-   "noche": "Noche",
-   "ruido": "Ruido",
-   "silencio": "Descanso",
-   "choque": "Coinciden",
-   "ver": "Ver horario"
   }
- }
-},
+ },
  "cel": {
   "tipo": "juego",
   "juego": "cel",
@@ -176,6 +176,126 @@
     "laguna": "¿?",
     "etiqueta": "PRUEBAS",
     "ahora": "AHORA"
+   }
+  },
+  "sim": {
+   "nombre": "cel",
+   "titulo": "Audiencia: ¿qué está probado?",
+   "resultado": "Escuchaste a todos y presentaste solo lo que se puede probar.",
+   "requisitos": {
+    "turnos": 12,
+    "certeza": 0.6,
+    "minimo": 4
+   },
+   "partes": [
+    {
+     "n": "Compradora",
+     "dice": [
+      "Pagué por un celular nuevo. Abrí la caja y la pantalla estaba rota.",
+      "Le escribí a la tienda el mismo día, con una foto."
+     ]
+    },
+    {
+     "n": "Tienda",
+     "dice": [
+      "De mi tienda salió bien. Tengo una foto de cuando lo empaqué.",
+      "En la foto no me fijé en la esquina de la caja."
+     ]
+    },
+    {
+     "n": "Repartidor",
+     "dice": [
+      "Yo recogí la caja cerrada y firmé. No la abrí.",
+      "Ese día llovió, pero no se me cayó nada."
+     ]
+    }
+   ],
+   "momentos": [
+    {
+     "n": "Empaque"
+    },
+    {
+     "n": "Recojo"
+    },
+    {
+     "n": "Traslado"
+    },
+    {
+     "n": "Portería"
+    },
+    {
+     "n": "Apertura"
+    }
+   ],
+   "pruebas": [
+    {
+     "n": "Foto del empaque",
+     "ico": "foto",
+     "va": 0,
+     "peso": 0.72,
+     "dice": "La foto muestra la esquina de la caja ya golpeada al empacar.",
+     "no": "La foto se tomó al empacar, no en ese momento."
+    },
+    {
+     "n": "Firma de recojo",
+     "ico": "papel",
+     "va": 1,
+     "peso": 0.64,
+     "dice": "El repartidor firmó que recibió la caja cerrada.",
+     "no": "Esa firma es del recojo en la tienda."
+    },
+    {
+     "n": "Boleta de compra",
+     "ico": "papel",
+     "va": -1,
+     "peso": 0,
+     "dice": "",
+     "no": "La boleta prueba la compra, no en qué estado estaba el celular."
+    },
+    {
+     "n": "Aviso de lluvia",
+     "ico": "otro",
+     "va": 2,
+     "peso": 0.25,
+     "dice": "Llovió durante el traslado. Es un indicio débil: no prueba una caída.",
+     "no": "La lluvia fue durante el traslado."
+    },
+    {
+     "n": "Registro de portería",
+     "ico": "papel",
+     "va": 3,
+     "peso": 0.7,
+     "dice": "Portería anotó: caja cerrada, esquina hundida.",
+     "no": "El registro es de cuando llegó a portería."
+    },
+    {
+     "n": "Mensaje con foto",
+     "ico": "msj",
+     "va": 4,
+     "peso": 0.74,
+     "dice": "Avisó el mismo día, con foto de la pantalla rota.",
+     "no": "El mensaje se envió al abrir la caja."
+    }
+   ],
+   "textos": {
+    "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
+    "sinTurnos": "La jueza indica que ya no quedan turnos.",
+    "yaDijo": "Ya dijo todo lo que sabe.",
+    "armar": "Lleva cada prueba al momento que demuestra.",
+    "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
+    "sinDecir": "toca",
+    "probado": "probado",
+    "noProbado": "falta prueba",
+    "alegato": "Presentas el caso. Escucha las objeciones.",
+    "inicio": "La escucho. ¿Qué puede sostener con pruebas?",
+    "objeta": "Objeción: sobre «{m}» no hay prueba suficiente.",
+    "omite": "Sobre «{m}» sí había prueba y no la usaste.",
+    "honesto": "Reconoce que sobre «{m}» falta prueba. Eso da confianza.",
+    "cumple": "Un caso sostenido con pruebas",
+    "observado": "El caso tiene puntos débiles",
+    "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
+    "leeBien": "Quedó claro que la caja ya tenía un golpe al empacar, pero no cuándo se rompió la pantalla. Con eso pueden acordar una solución sin culpar a nadie a ciegas.",
+    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no."
    }
   }
  },

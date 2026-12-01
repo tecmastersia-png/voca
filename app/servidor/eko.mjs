@@ -141,7 +141,7 @@ export function crearEko({ clave, modelo, carreras, textos = '', buscar = fetch 
         }
         continue;
       }
-      const t = limpio(String(m.content ?? '').replace(/\*+|[#_`]+/g, ''), 700);
+      const t = limpio(String(m.content ?? '').replace(/\*+|[#_`]+/g, '').replace(/\s+[-•]\s+/g, ' ').replace(/\s{2,}/g, ' '), 700);
       const datos = /\b(?:dura(?:n|cion)?|anos?|meses?|requisitos?|requiere|exige|ingresar|admision|admitir|salidas?|trabajar (?:en|como)|trabaja (?:en|como)|pension|mensualidad|cuesta|costos?|precio|soles)\b|s\//i.test(llano(t)) || [...consultadas.values()].some(c => [...c.r, ...c.s].some(x => x.length > 3 && llano(t).includes(llano(x))));
       const nombradas = mencionadas(t), relevantes = nombradas.length ? nombradas : [...consultadas.values()];
       const respaldadas = relevantes.filter(c => consultadas.has(c.id));

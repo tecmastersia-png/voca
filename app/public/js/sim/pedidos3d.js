@@ -22,7 +22,7 @@ registrarSim('pedidos',(X,D)=>{
   function acomoda(){const n=SI.filter(s=>s.pieza).length;W.forEach(w=>{if(w.sit&&!w.sit.pieza){w.sit=null;K.saca(w.t)}});X.medida('e','Estaciones',n+' de 3','');X.medida('p','Personas ubicadas',W.filter(w=>w.sit).length+' de 3','')}
   /* cajas */
   const cg=new THREE.BoxGeometry(.5,.38,.5),cm=[0xb98f5c,0xc59a66,0xae8450].map(c=>K.std(c,.85)),P=Array.from({length:N},(_,i)=>{const m=X.malla(cg,cm[i%3],-8,1.1,-.4),s=X.caja(.2,.14,.01,0xf3efdf,0,.02,.256,.002);s.visible=false;m.add(s);m.visible=false;es.add(m);return {m,s,i}});
-  function armar(){fase='arma';corre=null;P.forEach(p=>{p.m.visible=false});X.sinMedidas();ES.forEach(e=>{e.e.ver=true});X.objetivo(TX.arma);X.camara({tx:-.6,ty:.9,tz:1.4,az:0,el:.62,d:11,an:11.5,pv:{az:.45,el:.75,an:8.6},min:6,max:22,elMin:.15});acomoda();X.controles([{n:'Abrir el despacho',main:true,f:abre}])}
+  function armar(){fase='arma';corre=null;P.forEach(p=>{p.m.visible=false});X.sinMedidas();ES.forEach(e=>{e.e.ver=true});X.objetivo(TX.arma);X.camara({tx:-.6,ty:.9,tz:1.4,az:0,el:.62,d:11,an:11.5,pv:{az:.2,el:.8,an:12.2},min:6,max:22,elMin:.15});acomoda();X.controles([{n:'Abrir el despacho',main:true,f:abre}])}
   function abre(){fase='corre';X.controles([]);ES.forEach(e=>{e.e.ver=!!e.q.casa});X.objetivo(TX.corre);X.camara({tx:.4,ty:.9,tz:0,az:.05,el:.42,d:12,an:13,pv:{az:.55,el:.6,an:9.4}});let s=77;const r=()=>(s=(s*16807)%2147483647)/2147483647,seq=SI.map(q=>({s:q,e:deSitio(q),n:cuantos(q),cola:[],act:null,t:0})).filter(q=>q.e);
     corre={seq,t:0,ped:P.map(p=>({p,k:-1,err:r()<.22,r1:r(),r2:r(),et:false,fin:null,vuelta:0,x:-6.4,lleg:p.i*4.6})),fin:0,r};P.forEach(p=>{p.m.visible=false;p.s.visible=false})}
   const BASE={etiqueta:5.2,lista:3.4,revisa:6};

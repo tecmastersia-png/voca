@@ -332,6 +332,73 @@
     "mira": "La compra está en camino",
     "lista": "¡Venta lista!"
    }
+  },
+  "sim": {
+   "nombre": "bodega",
+   "titulo": "¿Dónde se cobra dos veces?",
+   "resultado": "Armaste una venta segura y la probaste 40 veces.",
+   "requisitos": {
+    "seg": 2.4
+   },
+   "modulos": [
+    {
+     "id": "espera",
+     "n": "Espera corta",
+     "ico": "II",
+     "col": 4163253,
+     "s": 0.4,
+     "dice": "Ignora un segundo aviso que llega enseguida."
+    },
+    {
+     "id": "unico",
+     "n": "Número único",
+     "ico": "#",
+     "col": 3112290,
+     "s": 0.1,
+     "dice": "Cada compra lleva un número. Si ya se vio, no se repite."
+    },
+    {
+     "id": "reintento",
+     "n": "Reintento",
+     "ico": "↻",
+     "col": 11890746,
+     "s": 0.2,
+     "dice": "Si no hay respuesta, vuelve a enviar."
+    },
+    {
+     "id": "confirma",
+     "n": "Confirmación",
+     "ico": "✓",
+     "col": 8018034,
+     "s": 0.6,
+     "dice": "Espera un sí antes de seguir."
+    },
+    {
+     "id": "cola",
+     "n": "Cola",
+     "ico": "≡",
+     "col": 6715482,
+     "s": 0.9,
+     "dice": "Ordena las ventas, pero suma espera."
+    }
+   ],
+   "textos": {
+    "mirar": "Sigue el camino de una compra. Toca los cuatro puntos.",
+    "o1": "El lector a veces avisa dos veces con una sola pasada.",
+    "o2": "La red a veces pierde la respuesta.",
+    "o3": "El servidor cobra todo lo que le llega, sin comparar.",
+    "o4": "Vecino: «Me cobraron dos veces la leche».",
+    "arma": "Lleva hasta tres módulos al camino. El lugar importa.",
+    "prueba": "Pasan 40 ventas. Rojo: cobrada dos veces. Amarillo: perdida.",
+    "cumple": "Cada venta se cobra una sola vez",
+    "observado": "El arreglo funciona a medias",
+    "leeDob": "Todavía hay cobros dobles. Fíjate dónde nace la copia y dónde se podría reconocer.",
+    "leeLugar": "El número único ayuda, pero está antes de donde aparecen las copias. Prueba más cerca del servidor.",
+    "leeRe": "Reintentar recupera ventas, pero también las repite. Necesita algo que reconozca lo ya cobrado.",
+    "leePer": "No hay dobles, pero se pierden ventas. ¿Qué pasa cuando la red no responde?",
+    "leeLento": "Cobra bien, pero la cola espera mucho. Quita lo que suma tiempo sin hacer falta.",
+    "leeBien": "Combinaste dos ideas: volver a intentar y reconocer lo ya cobrado. Así se diseñan sistemas confiables. Son valores del simulador."
+   }
   }
  },
  "colores": {
@@ -374,6 +441,70 @@
     "resultado": "¡A jugar!",
     "revisa": "Mira las señales",
     "sol": "SOL"
+   }
+  },
+  "sim": {
+   "nombre": "colores",
+   "titulo": "Un juego para todas las miradas",
+   "resultado": "Diseñaste botones y los probaste con cuatro personas.",
+   "requisitos": {
+    "err": 5
+   },
+   "inicio": [
+    14241597,
+    5216842,
+    11897386,
+    9071162
+   ],
+   "paleta": [
+    14241597,
+    5216842,
+    15319611,
+    3108789,
+    15921902,
+    8015776,
+    2078128,
+    2239027
+   ],
+   "lentes": [
+    "Vista común",
+    "Rojo y verde",
+    "Azul y amarillo",
+    "Sol fuerte"
+   ],
+   "usuarios": [
+    {
+     "n": "Alumno",
+     "l": 1
+    },
+    {
+     "n": "Compañera",
+     "l": 0
+    },
+    {
+     "n": "En el patio",
+     "l": 3
+    },
+    {
+     "n": "Abuela",
+     "l": 2,
+     "mano": true
+    }
+   ],
+   "textos": {
+    "mirar": "Escucha y mira el juego como lo ven otras personas.",
+    "o1": "Cuatro botones iguales: solo cambia el color.",
+    "o2": "Alumno: «Para mí se ven casi iguales». Mira la pantalla con su lente.",
+    "o3": "Abuela: «Son muy chicos, toco el de al lado».",
+    "o4": "Profesora: «Que nadie se quede mirando».",
+    "disena": "Arrastra formas y colores al celular. Mueve el tamaño y mira con cada lente.",
+    "prueba": "Cuatro personas juegan. Mira quién se equivoca.",
+    "cumple": "Todas las personas pueden jugar",
+    "observado": "Todavía alguien se queda fuera",
+    "leeColor": "Con algún lente dos botones se confunden. El color no puede ser la única pista.",
+    "leeTam": "Se distinguen, pero cuesta acertar. Un botón más grande ayuda a más gente.",
+    "leeForma": "La forma funciona con cualquier lente y al sol. El juego conserva sus colores. Son valores del simulador.",
+    "leePaleta": "Elegiste colores que se separan bien o agregaste texto. Funciona, aunque depende más de la pantalla. Son valores del simulador."
    }
   }
  }

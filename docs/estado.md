@@ -73,3 +73,9 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - Eko recibe el caso completo y contesta directo, también sin IA. No da por descubierta una pista que aún no se vio.
 - Mapa, Mis carreras, Mi patrón y Saltar un simulador preguntan antes de salir.
 - Se quitaron «Caminando hacia», «Volviendo a» y frases repetidas.
+
+## Los 24 casos en 3D (1-dic, noche)
+- Cada caso tiene su simulador: 21 hechos a medida y 3 de Derecho que comparten la sala de audiencia.
+- `app/public/js/sim/kit3d.js` reúne piezas comunes: calle, cuarto, arrastre a un lugar, correderas y puntos por revisar.
+- Los juegos 2D quedan solo como respaldo si el equipo no puede mostrar 3D.
+- Falta: probar en celular real y que profesionales revisen valores y textos.

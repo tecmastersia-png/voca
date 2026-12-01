@@ -39,6 +39,50 @@
     "fondo": "Fondo",
     "letras": "Letras"
    }
+  },
+  "sim": {
+   "nombre": "panaderia",
+   "titulo": "Un letrero con voz propia",
+   "resultado": "Diseñaste un letrero y lo probaste de día y de noche.",
+   "requisitos": {
+    "lee": 50,
+    "par": 35,
+    "costo": 480,
+    "rec": 75
+   },
+   "colores": [
+    15918788,
+    14721071,
+    5913124,
+    2055770,
+    11024940,
+    2764856
+   ],
+   "vecino": {
+    "fondo": 1,
+    "tinta": 2,
+    "sim": 2,
+    "letra": 0,
+    "forma": 0,
+    "tam": 0.4
+   },
+   "textos": {
+    "mirar": "Mira los dos letreros y escucha.",
+    "o1": "Su letrero es crema, con un pan y letra clásica.",
+    "o2": "El de enfrente también usa un pan y la misma letra. De lejos se confunden.",
+    "o3": "Panadera: «Mi abuela marcaba cada pan con una estrella».",
+    "o4": "Clienta: «Yo busco por el color. Me equivoqué dos veces».",
+    "disena": "Arrastra colores y un símbolo al letrero. Mueve el tamaño y míralo de lejos.",
+    "dia": "De día. Mira cuántas personas la reconocen.",
+    "noche": "Ahora de noche.",
+    "cumple": "Se reconoce y no se confunde con nadie",
+    "observado": "El letrero avanza, pero falta ajustar",
+    "leePar": "Se ve bien, pero todavía se parece a la de enfrente. Cambiar color y símbolo ayuda a las dos.",
+    "leeLee": "Es distinto, pero cuesta leerlo de lejos. Revisa el contraste y el tamaño.",
+    "leeCosto": "Funciona, pero pasa el presupuesto. ¿Qué podría quedar para después?",
+    "leeLuz": "La luz ayuda de noche y cuesta más. El símbolo propio hace el resto. Son valores del simulador.",
+    "leeSimple": "Sin luz cuesta menos, pero de noche se pierde. Es una decisión válida si vende de día. Son valores del simulador."
+   }
   }
  },
  "cartel": {
@@ -262,6 +306,85 @@
     "bien": "¡Tomó vida!",
     "listo": "¡Color listo!",
     "paleta": "Mezcla aquí"
+   }
+  },
+  "sim": {
+   "nombre": "mural",
+   "titulo": "Un mural de todo el barrio",
+   "resultado": "Preparaste la pared y compusiste un mural con tres voces.",
+   "requisitos": {
+    "parte": 25,
+    "des": 45,
+    "costo": 560,
+    "sellos": 10
+   },
+   "humedad": [
+    [
+     0.1,
+     0.15,
+     0.1,
+     0.3
+    ],
+    [
+     0.45,
+     0.75,
+     0.65,
+     0.2
+    ]
+   ],
+   "grupos": [
+    {
+     "n": "Vecinas",
+     "dice": "«Aquí bailábamos hasta la noche. Que se vea la fiesta»."
+    },
+    {
+     "n": "Jóvenes",
+     "dice": "«Nadie dibuja lo que nos gusta: música y skate»."
+    },
+    {
+     "n": "Dueño",
+     "dice": "«Es mi pared. Que se vea el barrio y que no se descascare»."
+    }
+   ],
+   "motivos": [
+    {
+     "id": "baile",
+     "g": 0
+    },
+    {
+     "id": "tela",
+     "g": 0
+    },
+    {
+     "id": "musica",
+     "g": 1
+    },
+    {
+     "id": "skate",
+     "g": 1
+    },
+    {
+     "id": "cerro",
+     "g": 2
+    },
+    {
+     "id": "casa",
+     "g": 2
+    }
+   ],
+   "textos": {
+    "mirar": "Escucha a tres grupos y revisa la pared.",
+    "o4": "Abajo hay manchas: la pared está húmeda.",
+    "prepara": "Lleva el medidor a la pared. Pasa el sellador donde haga falta.",
+    "disena": "Arrastra bocetos al muro. Los paños del centro se miran más.",
+    "tiempo": "Pasan tres años de sol y lluvia.",
+    "cumple": "El mural cuenta algo de todos y dura",
+    "observado": "El mural está, pero algo falta",
+    "leeGrupo": "Alguien casi no aparece en el mural. No es solo cuánto espacio: el centro pesa más.",
+    "leeHum": "La composición es justa, pero la pared húmeda botó la pintura. Primero se prepara.",
+    "leeCosto": "Quedó bien, pero pasa el presupuesto del barrio. Revisa pintura y sellador.",
+    "leeBuena": "Sellaste lo húmedo y usaste buena pintura. Las tres voces se ven. Son valores del simulador.",
+    "leeSimple": "Con pintura común y buena preparación alcanzó. Habrá que repasarla antes. Son valores del simulador."
    }
   }
  }

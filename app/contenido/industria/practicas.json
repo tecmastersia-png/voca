@@ -1,133 +1,165 @@
 {
  "mototaxi": {
-  "tipo": "revisar",
-  "dibujo": "mototaxi",
-  "titulo": "Revisa la mototaxi",
-  "instruccion": "Toca sus partes hasta encontrar por qué frena tarde. Luego mantén presionado el freno para comprobarlo.",
-  "resultado": "Encontraste la falla y comprobaste el freno.",
-  "inicio": "Toca una parte para revisarla.",
-  "partes": [
-   {
-    "n": "Faro",
-    "x": 52,
-    "y": 70,
-    "dice": "enciende bien."
-   },
-   {
-    "n": "Rueda",
-    "x": 58,
-    "y": 158,
-    "dice": "tiene aire y gira pareja."
-   },
-   {
-    "n": "Freno",
-    "x": 112,
-    "y": 136,
-    "dice": "responde, pero le llega poca fuerza."
-   },
-   {
-    "n": "Manguera",
-    "x": 166,
-    "y": 112,
-    "dice": "tiene una gota: está perdiendo líquido.",
-    "falla": true
-   },
-   {
-    "n": "Cadena",
-    "x": 206,
-    "y": 156,
-    "dice": "está tensa y limpia."
+  "tipo": "juego",
+  "juego": "mototaxi",
+  "titulo": "Repara el freno de la mototaxi",
+  "instruccion": "Bombea, gira, arrastra y prueba el freno en la pista del taller.",
+  "resultado": "Revisaste la fuga, cambiaste la manguera y probaste el freno.",
+  "nivel": {
+   "rondas": [
+    {
+     "dice": "Levanta y revisa la rueda."
+    },
+    {
+     "dice": "Cambia la manguera y saca el aire."
+    },
+    {
+     "dice": "Prueba el freno en el patio."
+    }
+   ],
+   "bombeos": 4,
+   "purgas": 4,
+   "velocidad": 36,
+   "fuerza": 30,
+   "linea": 258,
+   "punto": 180,
+   "textos": {
+    "gata": "Bombea la gata arriba y abajo",
+    "pernos": "Gira cada perno con el dedo",
+    "rueda": "Desliza la rueda hacia afuera",
+    "espuma": "Pasa espuma por la manguera",
+    "manguera": "Conecta los dos extremos",
+    "purga": "Abre el grifo y bombea",
+    "armar": "Devuelve la rueda a su sitio",
+   "aprieta": "Gira los pernos para ajustarlos",
+    "pista": "Suelta antes de la meta",
+    "fin": "¡Prueba terminada!",
+    "subio": "¡Bien hecho!",
+    "suelto": "¡Genial!",
+   "ajustado": "¡Perfecto!",
+    "fuera": "¡Eso es!",
+    "encontro": "¡Encontraste la fuga!",
+    "conecto": "¡Buen trabajo!",
+    "sinAire": "¡Muy bien!",
+    "armado": "¡Quedó lista!",
+    "paro": "¡Gran frenada!",
+    "tarde": "¡Uy! Prueba frenar antes.",
+    "giraMas": "Gira un poco más.",
+    "desliza": "Lleva la rueda hacia afuera.",
+    "busca": "Busca las burbujas con espuma.",
+    "encaja": "Acerca el extremo a su conexión.",
+    "abrePrimero": "Abre el grifo primero.",
+    "coloca": "Acerca la rueda al eje.",
+    "abierto": "Bombea para sacar el aire.",
+    "cerrado": "Abre el grifo.",
+   "cierraAhora": "Cierra el grifo.",
+   "aunAire": "Aún queda aire. Sigue bombeando.",
+    "frenando": "¡Vamos frenando!",
+    "linea": "META",
+    "aire": "Aire"
    }
-  ],
-  "final": {
-   "boton": "Mantén presionado el freno",
-   "avisa": "El equipo cambió la manguera. Prueba el freno."
   }
  },
  "bus": {
-  "tipo": "revisar",
-  "dibujo": "tablero",
-  "titulo": "Lee el tablero del bus",
-  "instruccion": "Conectaste el escáner. Toca cada reloj y encuentra la lectura que explica por qué el bus gasta más.",
-  "resultado": "Encontraste la lectura que explica el gasto.",
-  "inicio": "Toca un reloj para leerlo.",
-  "partes": [
-   {
-    "n": "Aceite",
-    "x": 52,
-    "y": 66,
-    "dice": "está en su rango."
-   },
-   {
-    "n": "Temperatura",
-    "x": 130,
-    "y": 66,
-    "dice": "está en su rango."
-   },
-   {
-    "n": "Paso de aire",
-    "x": 208,
-    "y": 66,
-    "dice": "fuera de rango: el filtro está tapado.",
-    "falla": true
-   },
-   {
-    "n": "Batería",
-    "x": 276,
-    "y": 66,
-    "dice": "está en su rango."
-   },
-   {
-    "n": "Motor",
-    "x": 160,
-    "y": 148,
-    "dice": "trabaja más de lo normal, pero no es la causa."
+  "tipo": "juego",
+  "juego": "bus",
+  "titulo": "Diagnostica el bus",
+  "instruccion": "Explora el motor, compara las ondas y repara la señal distinta.",
+  "resultado": "Comparaste señales y ajustaste tres partes del motor del bus.",
+  "nivel": {
+   "rondas": [
+    {
+     "nombre": "Filtro con polvo",
+     "malo": 0,
+     "desfase": 0.9
+    },
+    {
+     "nombre": "Sensor flojo",
+     "malo": 1,
+     "desfase": 1.3
+    },
+    {
+     "nombre": "Cilindros desfasados",
+     "malo": 2,
+     "desfase": 1.8
+    }
+   ],
+   "textos": {
+    "abre": "Toca el motor del bus",
+    "mide": "Mide los tres sensores",
+    "elige": "Encuentra la señal distinta",
+    "saca": "Desliza el filtro hacia afuera",
+    "limpia": "Frota el filtro para limpiarlo",
+    "ajusta": "Desliza el conector hasta encajar",
+    "gira": "Gira hasta unir las ondas",
+    "bien": "¡Motor en marcha!",
+    "error": "Coincide con la guía. Prueba otra.",
+    "fuera": "Acerca la pieza a su destino.",
+    "calibra": "Aún no coinciden. Sigue girando.",
+    "guia": "GUÍA",
+    "senal": "SEÑAL"
    }
-  ]
+  }
  },
  "carga": {
-  "tipo": "revisar",
-  "dibujo": "circuito",
-  "titulo": "Mide el circuito",
-  "instruccion": "Toca cada punto con el medidor hasta hallar dónde se corta la energía. Luego separa la línea.",
-  "resultado": "Ubicaste el corte y el cargador volvió a encender.",
-  "inicio": "Toca un punto para medirlo.",
-  "partes": [
-   {
-    "n": "Entrada",
-    "x": 40,
-    "y": 104,
-    "dice": "llega energía."
-   },
-   {
-    "n": "Cable",
-    "x": 100,
-    "y": 104,
-    "dice": "pasa energía."
-   },
-   {
-    "n": "Caja",
-    "x": 160,
-    "y": 104,
-    "dice": "pasa energía."
-   },
-   {
-    "n": "Unión",
-    "x": 220,
-    "y": 104,
-    "dice": "aquí cae: otra línea está conectada.",
-    "falla": true
-   },
-   {
-    "n": "Cargador",
-    "x": 280,
-    "y": 104,
-    "dice": "no recibe energía, el corte está antes."
+  "tipo": "juego",
+  "juego": "carga",
+  "titulo": "Enciende la estación",
+  "instruccion": "Mide las líneas, traza cables sin cruzarlos y organiza los turnos para que llegue la energía.",
+  "resultado": "Mediste las líneas, conectaste los equipos y organizaste sus turnos.",
+  "nivel": {
+   "rondas": [
+    {
+     "equipos": 2,
+     "consumos": [
+      3,
+      2
+     ],
+     "limite": 5,
+     "dice": "Mide y conecta los equipos."
+    },
+    {
+     "equipos": 3,
+     "consumos": [
+      3,
+      2,
+      3
+     ],
+     "limite": 5,
+     "dice": "Conecta sin cruzar los cables."
+    },
+    {
+     "equipos": 3,
+     "consumos": [
+      3,
+      3,
+      3
+     ],
+     "limite": 5,
+     "dice": "Reparte la energía por horas."
+    }
+   ],
+   "textos": {
+    "mide": "Mide ambas llaves",
+    "cables": "Conecta sin cruzar cables",
+    "horario": "Reparte los equipos por horas",
+    "repara": "Cambia una conexión",
+    "listo": "Prueba la energía",
+    "probando": "Observa la carga",
+    "exito": "¡Estación en marcha!",
+    "enciende": "Encender",
+    "bien": "¡Llegó energía!",
+    "cruce": "Los cables se cruzan. Rodea el otro cable.",
+    "carga": "¡Saltó la llave! Cambia la conexión o la hora.",
+    "destino": "Llega a un equipo libre siguiendo la rejilla.",
+    "medido": "¡Medición lista!",
+    "retira": "Cable retirado. Traza otro camino.",
+    "turno1": "8:00",
+    "turno2": "9:00",
+    "unidad": "Carga",
+    "fuente": "Estación de energía",
+    "medidor": "Arrastra el medidor"
    }
-  ],
-  "final": {
-   "boton": "Mantén para separar la línea",
-   "avisa": "Con una persona autorizada, separa la otra línea."
   }
  }
 }

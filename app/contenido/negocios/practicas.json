@@ -1,139 +1,202 @@
 {
  "feria": {
-  "tipo": "mover",
-  "dibujo": "feria",
-  "titulo": "Ordena la feria",
-  "instruccion": "Toca un puesto y luego su lugar. Cuando estén bien ubicados, la gente podrá caminar.",
-  "resultado": "La feria se recorre sin choques y todos tienen lugar.",
-  "fichas": [
-   {
-    "n": "Puesto de jugos",
-    "ico": "puestoc",
-    "va": 0,
-    "pista": "Vende más donde la gente recién llega.",
-    "bien": "En la entrada atrae a todos."
-   },
-   {
-    "n": "Flores de siempre",
-    "ico": "flor",
-    "va": 1,
-    "pista": "Sus clientes la buscan en el centro.",
-    "bien": "Conserva su lugar conocido."
-   },
-   {
-    "n": "Ropa con probador",
-    "ico": "caja",
-    "va": 2,
-    "pista": "Necesita espacio y calma.",
-    "bien": "Aquí nadie se apura."
-   },
-   {
-    "n": "Música en vivo",
-    "ico": "musica",
-    "va": 3,
-    "pista": "Junta gente: lejos del pasillo.",
-    "bien": "La gente se queda sin tapar el paso."
+  "tipo": "juego",
+  "juego": "feria",
+  "titulo": "Una feria para pasear",
+  "instruccion": "Ubica los puestos, deja espacio para pasar y consigue dos ventas en cada uno.",
+  "resultado": "Organizaste los puestos y observaste las ventas durante tres mañanas de feria.",
+  "nivel": {
+   "rondas": [
+    {
+     "titulo": "Primera mañana",
+     "mensaje": "Ubica tres puestos y deja libre el pasaje.",
+     "puestos": 3,
+     "gente": 5,
+     "velocidad": 44,
+     "duracion": 7
+    },
+    {
+     "titulo": "Llega una silla de ruedas",
+     "mensaje": "Llega otro puesto y una visitante en silla de ruedas.",
+     "puestos": 4,
+     "gente": 6,
+     "velocidad": 44,
+     "duracion": 7
+    },
+    {
+     "titulo": "Lluvia y salida escolar",
+     "mensaje": "Llueve y salen estudiantes: mira cómo circulan.",
+     "puestos": 4,
+     "gente": 8,
+     "velocidad": 46,
+     "duracion": 7,
+     "lluvia": true
+    }
+   ],
+   "textos": {
+    "logro": "¡La feria se mueve!",
+    "colocado": "¡Listo!",
+    "pasillo": "El puesto bloquea el paso. Acércalo a un lado.",
+    "ocupado": "Ya hay un puesto allí. Busca otro espacio.",
+    "cerrado": "El puesto mira hacia fuera; las visitas no ven sus productos.",
+    "abierto": "Ahora el puesto mira al pasaje.",
+    "mira": "Mira cómo pasean y compran.",
+    "observa": "Mira pasar a las visitas",
+    "arrastra": "Arrastra hacia un espacio"
    }
-  ],
-  "sitios": [
-   {
-    "n": "Entrada",
-    "d": "Pasa mucha gente"
-   },
-   {
-    "n": "Centro",
-    "d": "Lugar conocido"
-   },
-   {
-    "n": "Esquina",
-    "d": "Amplia y tranquila"
-   },
-   {
-    "n": "Plazuela",
-    "d": "Fuera del pasillo"
-   }
-  ]
+  }
  },
  "pedidos": {
-  "tipo": "mover",
-  "dibujo": "faja",
-  "titulo": "Despacha los pedidos",
-  "instruccion": "Lee cada caja, tócala y luego toca el destino correcto. Cuidado con las parecidas.",
-  "resultado": "Cada caja salió hacia quien la espera.",
-  "fichas": [
-   {
-    "n": "12 mochilas azules",
-    "ico": "mochila",
-    "va": 0,
-    "pista": "Son muchas y del mismo color: ¿quién las usa juntas?",
-    "bien": "Al colegio."
-   },
-   {
-    "n": "1 mochila con nombre",
-    "ico": "mochila",
-    "va": 2,
-    "pista": "Es un regalo para una sola persona.",
-    "bien": "A la casa."
-   },
-   {
-    "n": "5 mochilas surtidas",
-    "ico": "caja",
-    "va": 1,
-    "pista": "Varias distintas para exhibir.",
-    "bien": "A la tienda."
+  "tipo": "juego",
+  "juego": "pedidos",
+  "titulo": "Pedidos en camino",
+  "instruccion": "Desliza cada caja al camión de su etiqueta. Tócala para girarla y encájala en la tolva.",
+  "resultado": "Separaste y acomodaste pedidos para tres recorridos.",
+  "nivel": {
+   "rondas": [
+    {
+     "titulo": "Primera salida",
+     "mensaje": "Sigue la etiqueta hasta su camión.",
+     "destinos": 2,
+     "cajas": [
+      {
+       "destino": 0,
+       "giro": 0
+      },
+      {
+       "destino": 1,
+       "giro": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Más destinos",
+     "mensaje": "Mira bien los símbolos: hay tres destinos.",
+     "destinos": 3,
+     "cajas": [
+      {
+       "destino": 2,
+       "giro": 1
+      },
+      {
+       "destino": 0,
+       "giro": 0
+      },
+      {
+       "destino": 1,
+       "giro": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Hora punta",
+     "mensaje": "El paquete frágil va despacio y el frío, fresco.",
+     "destinos": 3,
+     "cajas": [
+      {
+       "destino": 1,
+       "giro": 1,
+       "fragil": true
+      },
+      {
+       "destino": 2,
+       "giro": 0,
+       "frio": true
+      },
+      {
+       "destino": 0,
+       "giro": 1,
+       "fragil": true,
+       "frio": true
+      }
+     ]
+    }
+   ],
+   "textos": {
+    "listo": "¡Buen trabajo!",
+    "ruta": "Busca el camión de la etiqueta",
+    "encaja": "Acomoda la primera pieza",
+    "siguiente": "Busca el siguiente espacio",
+    "ultima": "¡Falta la última pieza!",
+    "salida": "Camión listo para salir",
+    "gira": "Toca para girar",
+    "fragil": "Frágil: llévala más despacio",
+    "calor": "¡Se calentó! Inténtalo otra vez",
+    "acerca": "Acerca la caja al camión",
+    "destino": "Busca el símbolo de la caja",
+    "forma": "Prueba otro espacio o giro"
    }
-  ],
-  "sitios": [
-   {
-    "n": "Colegio",
-    "d": "12 iguales"
-   },
-   {
-    "n": "Tienda",
-    "d": "Variedad"
-   },
-   {
-    "n": "Casa",
-    "d": "Un regalo"
-   }
-  ]
+  }
  },
  "socios": {
-  "tipo": "graduar",
-  "dibujo": "balance",
-  "titulo": "Reparte el presupuesto",
-  "instruccion": "Hay 10 monedas para el mes. Mueve las palancas hasta que las tres personas queden conformes.",
-  "resultado": "Repartiste las 10 monedas y las tres quedaron conformes.",
-  "boton": "Proponer reparto",
-  "total": 10,
-  "palancas": [
-   {
-    "n": "Ideas nuevas",
-    "empieza": 1,
-    "max": 10,
-    "de": 3,
-    "a": 5,
-    "poco": "La socia que crea se queda sin nada para probar.",
-    "mucho": "Es mucho para ideas: falta para lo demás."
-   },
-   {
-    "n": "Ahorro",
-    "empieza": 8,
-    "max": 10,
-    "de": 3,
-    "a": 5,
-    "poco": "La socia de los números teme quedarse sin reserva.",
-    "mucho": "Guardar tanto frena al negocio."
-   },
-   {
-    "n": "Ayudante",
-    "empieza": 0,
-    "max": 10,
-    "de": 1,
-    "a": 3,
-    "poco": "La ayudante también necesita su parte.",
-    "mucho": "Alcanza con un poco menos aquí."
+  "tipo": "juego",
+  "juego": "socios",
+  "titulo": "La juguería de las socias",
+  "instruccion": "Reparte las monedas, apunta con la fruta y ajusta el plan según lo que pase.",
+  "resultado": "Repartiste monedas y serviste jugos durante tres semanas.",
+  "nivel": {
+   "rondas": [
+    {
+     "titulo": "Semana 1: Sabores",
+     "senal": "Llegan clientes: prueben un sabor.",
+     "minimos": [
+      1,
+      1,
+      0
+     ],
+     "jugos": 2
+    },
+    {
+     "titulo": "Semana 2: Reparación",
+     "senal": "La licuadora hace un ruido raro.",
+     "minimos": [
+      1,
+      3,
+      1
+     ],
+     "jugos": 2
+    },
+    {
+     "titulo": "Semana 3: Pedido grande",
+     "senal": "Llegan pedidos; una socia está cansada.",
+     "minimos": [
+      1,
+      2,
+      3
+     ],
+     "jugos": 3
+    }
+   ],
+   "textos": {
+    "frascos": [
+     "Probar",
+     "Reserva",
+     "Ayuda"
+    ],
+    "monedas": "Monedas",
+    "reparte": "Reparte las 10 monedas",
+    "ensayar": "Abrir",
+    "sirve": "Apunta la fruta al círculo",
+    "ajusta": "Ajusta y vuelve a abrir",
+    "sigue": "Siguiente",
+    "fin": "¡Semana atendida!",
+    "lugar": "Suelta la moneda en un frasco.",
+    "fruta": "Apunta al círculo nuevamente.",
+    "faltan": [
+     "Faltó probar sabores. Ajusta el reparto.",
+     "Faltó reserva. Ajusta el reparto.",
+     "Faltó ayuda. Ajusta el reparto."
+    ],
+    "resultados": [
+     "Un sabor nuevo animó la semana.",
+     "La reserva pagó el arreglo.",
+     "¡Pedido listo y equipo descansado!"
+    ],
+    "guardada": "¡Guardada!",
+    "vaso": "¡Jugo listo!",
+    "listo": "¡Buen equipo!",
+    "regresa": "Mueve una moneda a otro frasco."
    }
-  ]
+  }
  }
 }

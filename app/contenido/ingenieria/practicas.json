@@ -1,123 +1,317 @@
 {
  "puente": {
-  "tipo": "componer",
-  "dibujo": "puente",
-  "titulo": "Refuerza el puente",
-  "instruccion": "Elige vigas, apoyos y baranda. Toca «Probar» y mira si el carrito de prueba cruza.",
-  "resultado": "El puente de prueba resistió y es seguro para cruzar.",
-  "boton": "Probar con peso",
-  "grupos": [
-   {
-    "n": "Vigas",
-    "op": [
-     "Delgadas",
-     "Medianas",
-     "Gruesas"
-    ]
+  "tipo": "juego",
+  "juego": "puente",
+  "titulo": "Construye el puente",
+  "instruccion": "Arrastra de un punto a otro para poner vigas. Toca una viga para quitarla. Luego prueba.",
+  "resultado": "Construiste un puente y lo probaste con tres vehículos.",
+  "nivel": {
+   "rondas": [
+    {
+     "vehiculo": "carrito",
+     "peso": 2.6,
+     "paneles": 3,
+     "vigas": 10,
+     "dice": "Primero cruza un carrito de fruta."
+    },
+    {
+     "vehiculo": "mototaxi",
+     "peso": 3.6,
+     "paneles": 4,
+     "vigas": 13,
+     "dice": "Ahora cruza una mototaxi. El puente necesita más apoyo."
+    },
+    {
+     "vehiculo": "camion",
+     "peso": 6.4,
+     "paneles": 4,
+     "vigas": 14,
+     "roca": true,
+     "noche": true,
+     "dice": "Llega el camión de agua. La roca también puede sostener."
+    }
+   ],
+   "nombres": {
+    "carrito": "Carrito de fruta",
+    "mototaxi": "Mototaxi",
+    "camion": "Camión de agua"
    },
-   {
-    "n": "Apoyos",
-    "op": [
-     "Ninguno",
-     "Uno",
-     "Dos"
-    ]
-   },
-   {
-    "n": "Baranda",
-    "op": [
-     "Sin baranda",
-     "Con baranda",
-     "Solo cinta"
-    ]
+   "textos": {
+    "quedan": "Vigas:",
+    "probar": "Probar",
+    "paso": "¡Cruzó!",
+    "viga": "Esa viga cargó demasiado. Prueba formando triángulos alrededor.",
+    "tablero": "El piso quedó sin apoyo. Ponle vigas por debajo.",
+    "quitar": "Viga retirada.",
+    "nodo": "Une dos puntos cercanos.",
+    "larga": "Esa viga es muy larga. Usa un punto más cercano.",
+    "sin": "No quedan vigas. Toca una para moverla."
    }
-  ],
-  "reglas": [
-   {
-    "si": [
-     [
-      0,
-      [
-       1,
-       2
-      ]
-     ]
-    ],
-    "dice": "Se dobla: las vigas son muy delgadas."
+  },
+  "sim": {
+   "nombre": "puente",
+   "titulo": "Refuerzo de un puente peatonal",
+   "resultado": "Inspeccionaste, calculaste y ensayaste el refuerzo del puente.",
+   "requisitos": {
+    "personas": 120,
+    "factor": 1.5,
+    "flecha": 30,
+    "presupuesto": 24000
    },
-   {
-    "si": [
-     [
-      1,
-      [
-       2
-      ]
-     ]
-    ],
-    "dice": "Se hunde en el medio. Le faltan apoyos."
-   },
-   {
-    "si": [
-     [
-      2,
-      [
-       1
-      ]
-     ]
-    ],
-    "dice": "Resiste, pero alguien podría caerse. Mira los bordes."
+   "perfiles": [
+    {
+     "n": "Perfil ligero",
+     "precio": 90,
+     "cap": 40,
+     "EA": 95000
+    },
+    {
+     "n": "Perfil medio",
+     "precio": 150,
+     "cap": 80,
+     "EA": 190000
+    },
+    {
+     "n": "Perfil pesado",
+     "precio": 240,
+     "cap": 130,
+     "EA": 310000
+    }
+   ],
+   "cimientos": [
+    {
+     "n": "sin obra",
+     "precio": 0,
+     "crecida": "no resiste",
+     "dice": "La base sigue sin tierra debajo.",
+     "lectura": ""
+    },
+    {
+     "n": "enrocado",
+     "precio": 6000,
+     "crecida": "resiste una normal",
+     "dice": "Enrocado: piedras que frenan al río. Barato, pero se revisa cada año.",
+     "lectura": "El enrocado ahorra dinero ahora y pide revisión cada año. En ingeniería casi nunca hay una sola respuesta: se decide qué riesgo se acepta y quién lo vigila."
+    },
+    {
+     "n": "pilotes",
+     "precio": 14000,
+     "crecida": "resiste una grande",
+     "dice": "Pilotes: columnas enterradas hasta suelo firme. Cuestan más y duran.",
+     "lectura": "Los pilotes llegan a suelo firme y consumen buena parte del presupuesto. Queda menos para las barras, así que cada perfil tuvo que justificarse."
+    }
+   ],
+   "inspeccion": [
+    {
+     "n": "Base derecha",
+     "dato": "El río se llevó 60 cm de tierra bajo esta base."
+    },
+    {
+     "n": "Tablón",
+     "dato": "Un tablón está rajado: el piso se flexiona demasiado al caminar."
+    },
+    {
+     "n": "Marca del río",
+     "dato": "En la última crecida, el agua llegó hasta aquí."
+    }
+   ],
+   "textos": {
+    "inspeccion": "Revisa los tres puntos. Arrastra para mirar alrededor.",
+    "diseno": "Une los puntos con barras de acero para 120 personas. Toca una barra para cambiarla.",
+    "ensayo": "Ensayo: la gente entra y el río sube. Azul estira, naranja aprieta.",
+    "inestable": "Así la estructura se mueve sola. Los triángulos la vuelven rígida.",
+    "fallaTab": "El piso se flexionó demasiado. Le falta apoyo por debajo.",
+    "fallaBarra": "Una barra llegó a su límite. Usa un perfil mayor o reparte la fuerza.",
+    "fallaBase": "La estructura aguantó, pero el río movió la base sin protección.",
+    "lleno": "Puente lleno: 120 personas.",
+    "crecida": "Ahora sube el río. Mira la base.",
+    "fijos": "Esos dos puntos ya son firmes.",
+    "larga": "Barra demasiado larga: se doblaría. Une puntos cercanos.",
+    "cumple": "El refuerzo cumple lo pedido",
+    "observado": "El puente aguanta, con observaciones"
    }
-  ]
+  }
  },
  "rampa": {
-  "tipo": "graduar",
-  "dibujo": "rampa",
-  "titulo": "Ajusta la rampa",
-  "instruccion": "Mueve las palancas hasta que la silla de ruedas suba cómoda y la rampa quepa en el espacio.",
-  "resultado": "La rampa es suave, cabe y tiene baranda.",
-  "boton": "Probar la subida",
-  "palancas": [
-   {
-    "n": "Largo de la rampa",
-    "empieza": 1,
-    "max": 10,
-    "de": 7,
-    "a": 9,
-    "poco": "Está muy empinada. Hazla más larga.",
-    "mucho": "Se sale hacia la pista. Acórtala un poco."
-   },
-   {
-    "n": "Baranda",
-    "empieza": 0,
-    "max": 5,
-    "de": 3,
-    "a": 5,
-    "poco": "Falta una baranda de dónde agarrarse.",
-    "mucho": ""
+  "tipo": "juego",
+  "juego": "rampa",
+  "titulo": "Construye una entrada para todos",
+  "instruccion": "Mueve los puntos y coloca las piezas. Luego prueba la subida.",
+  "resultado": "Diseñaste y probaste tres recorridos hacia la biblioteca.",
+  "nivel": {
+   "rondas": [
+    {
+     "dice": "Diseña una entrada accesible.",
+     "descanso": false,
+     "antideslizante": false,
+     "objetivo": [
+      265,
+      250,
+      235
+     ]
+    },
+    {
+     "dice": "Añade una pausa plana.",
+     "descanso": true,
+     "antideslizante": false,
+     "objetivo": [
+      265,
+      250,
+      250
+     ]
+    },
+    {
+     "dice": "¡Llueve! Prepara el agarre.",
+     "descanso": true,
+     "antideslizante": true,
+     "objetivo": [
+      265,
+      250,
+      250
+     ]
+    }
+   ],
+   "textos": {
+    "probar": "Probar",
+    "puntos": "Suaviza los tramos",
+    "baranda": "Baranda",
+    "descanso": "Descanso",
+    "agarre": "Agarre",
+    "subio": "¡Llegó!",
+    "pendiente": "¡Muy inclinado! Suaviza el tramo.",
+    "pausa": "Prepara una pausa plana.",
+    "barandaFalta": "Coloca primero la baranda.",
+    "resbala": "¡Resbala! Añade el agarre.",
+    "sitio": "Acerca la pieza al círculo.",
+    "prueba": "¡Vamos, poco a poco!",
+    "meta": "Recorrido completado"
    }
-  ]
+  }
  },
  "cancha": {
-  "tipo": "girar",
-  "titulo": "Lleva el agua al jardín",
-  "instruccion": "Toca cada canaleta para girarla hasta que el agua de la cancha llegue al jardín y no a la casa.",
-  "resultado": "El agua llega al jardín y la cancha queda seca.",
-  "mapa": "....rc.c.crc",
-  "giros": [
-   0,
-   0,
-   0,
-   0,
-   1,
-   3,
-   0,
-   2,
-   0,
-   0,
-   1,
-   1
-  ],
-  "entra": 4,
-  "sale": 7
+  "tipo": "juego",
+  "juego": "cancha",
+  "titulo": "Abre camino al agua",
+  "instruccion": "Traza canales, mueve los sacos y abre la compuerta para regar el biohuerto sin mojar la casa.",
+  "resultado": "Llevaste el agua de la cancha al biohuerto en tres lluvias.",
+  "nivel": {
+   "rondas": [
+    {
+     "litros": 45,
+     "rocas": [],
+     "saco": false,
+     "dice": "Cava hasta el biohuerto.",
+     "camino": [
+      [
+       55,
+       228
+      ],
+      [
+       85,
+       237
+      ],
+      [
+       145,
+       261
+      ],
+      [
+       205,
+       286
+      ],
+      [
+       250,
+       320
+      ]
+     ]
+    },
+    {
+     "litros": 55,
+     "rocas": [
+      [
+       120,
+       261
+      ]
+     ],
+     "saco": true,
+     "dice": "Protege la casa y cava.",
+     "camino": [
+      [
+       55,
+       228
+      ],
+      [
+       85,
+       230
+      ],
+      [
+       145,
+       247
+      ],
+      [
+       200,
+       279
+      ],
+      [
+       250,
+       320
+      ]
+     ]
+    },
+    {
+     "litros": 65,
+     "rocas": [
+      [
+       120,
+       261
+      ],
+      [
+       190,
+       291
+      ]
+     ],
+     "saco": true,
+     "dice": "Esquiva las dos piedras.",
+     "camino": [
+      [
+       55,
+       228
+      ],
+      [
+       85,
+       230
+      ],
+      [
+       145,
+       244
+      ],
+      [
+       195,
+       258
+      ],
+      [
+       223,
+       278
+      ],
+      [
+       250,
+       320
+      ]
+     ]
+    }
+   ],
+   "textos": {
+    "litros": "Biohuerto",
+    "meta": "L",
+    "piedra": "Rodea la piedra.",
+    "camino": "Cava hacia las plantas.",
+    "casa": "¡La casa se mojó! Reintenta.",
+    "saco": "Arrastra el saco hacia la casa.",
+    "listo": "¡El biohuerto bebió!",
+    "abre": "Abre la compuerta.",
+    "riego": "Observa por dónde corre.",
+    "agotada": "Se acabó el agua. Reintenta.",
+    "atascada": "El agua se estancó. Reintenta."
+   }
+  }
  }
 }

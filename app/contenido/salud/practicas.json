@@ -1,83 +1,155 @@
 {
  "campana": {
-  "tipo": "sostener",
-  "dibujo": "vacuna",
-  "titulo": "Aplica una vacuna con cuidado",
-  "instruccion": "Es una simulación. Mantén presionado el botón en cada paso, sin apurarte, hasta que se complete.",
-  "resultado": "Completaste los tres pasos con cuidado.",
-  "rondas": [
-   {
-    "pide": "Primero: limpia la zona.",
-    "boton": "Mantén para limpiar",
-    "hasta": true,
-    "bien": "Zona limpia."
-   },
-   {
-    "pide": "Ahora: presiona despacio y sin soltar.",
-    "boton": "Mantén para aplicar",
-    "hasta": true,
-    "vel": 0.012,
-    "bien": "Muy bien, con pulso firme."
-   },
-   {
-    "pide": "Por último: cubre con la vendita.",
-    "boton": "Mantén para poner la vendita",
-    "hasta": true,
-    "vel": 0.03,
-    "bien": "Listo. ¡Gracias por cuidar!"
+  "tipo": "juego",
+  "juego": "campana",
+  "titulo": "Una campaña con confianza",
+  "instruccion": "Pregunta, escucha y practica el cuidado con objetos de juguete.",
+  "resultado": "Acompañaste a tres personas en una campaña simulada.",
+  "nivel": {
+   "rondas": [
+    {
+     "piel": 1,
+     "pelo": 1,
+     "peinado": 1,
+     "ropa": "#ee886c",
+     "dice": "¿Puedo continuar?"
+    },
+    {
+     "piel": 2,
+     "pelo": 0,
+     "peinado": 2,
+     "ropa": "#a58ce0",
+     "dice": "Tengo una duda."
+    },
+    {
+     "piel": 1,
+     "pelo": 0,
+     "peinado": 3,
+     "ropa": "#f3b653",
+     "dice": "¿Jugamos primero?"
+    }
+   ],
+   "textos": {
+    "simulacion": "Simulación",
+    "pregunta": "Acerca la pregunta",
+    "cartilla": "Acerca la cartilla",
+    "juego": "Acerca el globo",
+    "limpia": "Frota en espiral",
+    "aplica": "Alinea y mantén",
+    "venda": "Coloca la vendita",
+    "alisa": "Desliza para alisar",
+    "acepta": "¡Gracias!",
+    "calma": "¡Qué tranquilidad!",
+    "juega": "¡Vamos a jugar!",
+    "limpio": "¡Zona lista!",
+    "listo": "¡Muy bien!",
+    "falloObjeto": "Acércalo a la persona para ayudarla.",
+    "falloLimpia": "Frota toda la zona para limpiarla.",
+    "falloAlinea": "Acerca el juguete al blanco que respira.",
+    "falloPresion": "Suelta un momento: demasiada presión.",
+    "falloVenda": "Pon la vendita sobre el blanco.",
+    "falloAlisa": "Desliza por toda la vendita."
    }
-  ]
+  }
  },
  "recreo": {
-  "tipo": "sostener",
-  "dibujo": "termometro",
-  "titulo": "Mide la temperatura",
-  "instruccion": "Mantén presionado el termómetro con cada estudiante hasta que termine de medir.",
-  "resultado": "Mediste a tres estudiantes y cuidaste a quien lo necesitaba.",
-  "rondas": [
-   {
-    "pide": "Primera persona.",
-    "boton": "Mantén para medir",
-    "hasta": true,
-    "bien": "Todo bien: puede volver a jugar con sombra cerca."
-   },
-   {
-    "pide": "Segunda persona: dice que tiene mucho calor.",
-    "boton": "Mantén para medir",
-    "hasta": true,
-    "bien": "Está con calor: va a la sombra, toma agua y avisas al equipo."
-   },
-   {
-    "pide": "Tercera persona.",
-    "boton": "Mantén para medir",
-    "hasta": true,
-    "bien": "Todo bien: también toma agua."
+  "tipo": "juego",
+  "juego": "recreo",
+  "titulo": "Cuidemos el recreo",
+  "instruccion": "Busca a quien tiene calor, mide y acerca lo que necesita.",
+  "resultado": "Observaste señales de calor y acompañaste a estudiantes durante el recreo.",
+  "nivel": {
+   "rondas": [
+    {
+     "afectados": [
+      1
+     ],
+     "cuidados": [
+      "agua"
+     ],
+     "lectura": 37.5
+    },
+    {
+     "afectados": [
+      4
+     ],
+     "cuidados": [
+      "sombra",
+      "agua"
+     ],
+     "lectura": 38
+    },
+    {
+     "afectados": [
+      2,
+      6
+     ],
+     "cuidados": [
+      "sombra",
+      "agua",
+      "pano"
+     ],
+     "lectura": 38.5
+    }
+   ],
+   "textos": {
+    "busca": "Observa y acerca a la enfermera",
+    "mide": "Sigue el círculo sin soltar",
+    "cuida": "Elige y acerca un cuidado",
+    "espera": "¡El recreo se recupera!",
+    "errorPersona": "Prueba observar quién se abanica",
+    "errorMedida": "Prueba seguir el círculo sin soltar",
+    "errorObjeto": "Prueba otro cuidado para esta ronda",
+    "errorLugar": "Prueba acercarlo a la persona",
+    "bien": "¡Gracias por ayudar!",
+    "sombra": "Sombra",
+    "agua": "Agua",
+    "pano": "Paño fresco",
+    "lectura": "Lectura",
+    "patio": "Recreo bajo el sol"
    }
-  ]
+  }
  },
  "turno": {
-  "tipo": "ordenar",
-  "dibujo": "turno",
-  "titulo": "Entrega el turno",
-  "instruccion": "Toca las tarjetas en el orden en que contarías el caso a quien entra, para que no se pierda nada.",
-  "resultado": "Entregaste el turno sin perder información.",
-  "pasos": [
-   "Quién es la persona",
-   "Qué le pasó hoy",
-   "Qué falta hacer",
-   "Confirmar que se entendió"
-  ],
-  "mezcla": [
-   2,
-   0,
-   3,
-   1
-  ],
-  "pistas": [
-   "Empieza por saber de quién hablas.",
-   "Después de saber quién es, cuenta qué pasó.",
-   "Antes de cerrar, di qué queda pendiente.",
-   "Al final, comprueba que se entendió."
-  ]
- }
+   "tipo": "juego",
+   "juego": "turno",
+   "titulo": "Ronda de noche en la posta",
+   "instruccion": "Ilumina las camas, sigue los latidos, cuida los detalles y entrega las notas al relevo.",
+   "resultado": "Observaste las camas y entregaste al relevo las notas de cada persona.",
+   "nivel": {
+    "rondas": [
+     [
+      "abrigo"
+     ],
+     [
+      "agua",
+      "abrigo"
+     ],
+     [
+      "despierta",
+      "abrigo",
+      "agua"
+     ]
+    ],
+    "textos": {
+     "busca": "Ilumina una cama",
+     "observa": "Llega el amanecer",
+     "pulso": "Toca cuando brille",
+     "detalle": "Mira qué necesita",
+     "abrigo": "Acerca la frazada",
+     "agua": "Acerca el vaso con agua",
+     "despierta": "Acércate a conversar",
+     "relevo": "Une cada nota con su cama",
+     "linterna": "Mueve la linterna",
+     "bien": "¡Gracias!",
+     "nota": "¡Buen relevo!",
+     "ronda": "¡Lo lograste!",
+     "falloPulso": "Espera a que brille.",
+     "falloLuz": "Desliza la luz hasta una cama.",
+     "falloGesto": "Desliza hasta el círculo.",
+     "falloNota": "Busca la cama con ese símbolo.",
+     "falloLugar": "Acerca la nota a su cama."
+    }
+   }
+  }
 }

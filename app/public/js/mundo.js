@@ -147,7 +147,7 @@ function calidad(d){nf++;if(nivel===1)R.shadowMap.needsUpdate=nf%3===0;
 let camH=3.7;
 function bestView(pts,tx,tz,want,d,hs,skip){let b=-9,a=want;hs.forEach((h,i)=>{const q=bestAngle(pts,tx,tz,want,d,h,skip),s=bestAngle.s-i*.04;if(s>b){b=s;a=q;camH=h}});return a}
 function frame(){
-  requestAnimationFrame(frame);const dd=clock.getDelta(),dt=Math.min(.05,dd),t=clock.elapsedTime,far=cam.aspect<.8?1.5:1,A=avatar.position;let mvg=false;
+  requestAnimationFrame(frame);const dd=clock.getDelta(),dt=Math.min(.05,dd);if(simActual){calidad(dd);return simActual.cuadro(dt)}const t=clock.elapsedTime,far=cam.aspect<.8?1.5:1,A=avatar.position;let mvg=false;
   if(S.scene==='isle'||S.scene==='site'||S.scene==='stage'){let kx=0,kz=0;if(S.scene==='isle'||(S.st&&S.st.free)){kx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);kz=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0)}
     if(kx||kz){walk=null;mv(kx*Math.cos(orbit)+kz*Math.sin(orbit),-kx*Math.sin(orbit)+kz*Math.cos(orbit),dt);mvg=true}
     else if(walk){const dx=walk.x-A.x,dz=walk.z-A.z,d=Math.hypot(dx,dz);if(d<.15){const cb=walk.cb;walk=null;if(cb)cb()}else{mv(dx/d,dz/d,Math.min(dt,d/3.6));mvg=true}}

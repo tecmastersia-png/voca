@@ -42,6 +42,7 @@ export class Elemento {
     if (this.tagName === 'SUMMARY' && this.parentNode?.tagName === 'DETAILS') this.parentNode.open = !this.parentNode.open;
   }
   focus() { this.ownerDocument.activeElement = this; }
+  getContext() { return new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: String(t).length * 7 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: (o, k, v) => { o[k] = v; return true; } }); }
   select() {} showModal() { this.open = true; } close() { this.open = false; }
   getBoundingClientRect() { return {top:100,left:100,bottom:200,right:200,width:100,height:100}; }
   matches(s) { return s.split(',').some(part => coincide(this, part.trim())); }

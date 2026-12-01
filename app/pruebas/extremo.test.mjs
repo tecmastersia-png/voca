@@ -18,7 +18,7 @@ function iniciar() {
   let id=0; const timers=new Map();
   const ctx = { document, console, AbortController, innerWidth: 1024, innerHeight: 768,
     navigator: {}, location: { reload() {} }, matchMedia: () => ({ matches: true }),
-    requestAnimationFrame: () => 0, addEventListener() {},
+    requestAnimationFrame: () => 0,cancelAnimationFrame(){}, addEventListener() {}, removeEventListener() {},
     setTimeout: (f, ms) => { const n=++id; timers.set(n,{f,ms}); return n; },
     clearTimeout: n => timers.delete(n), setInterval: () => 0, clearInterval() {}, Event: class {}, addEventListenerDoc() {},
     fetch: async () => ({ ok:true, json:async () => ({ texto:'Una respuesta de prueba.', modo:'ia' }) }) };

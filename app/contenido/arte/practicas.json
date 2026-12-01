@@ -1,216 +1,148 @@
 {
  "panaderia": {
-  "tipo": "componer",
-  "dibujo": "letrero",
-  "titulo": "Diseña el letrero",
-  "instruccion": "Tu panadería se confunde con la de la izquierda. Cambia símbolo, color y letras, y mírala de lejos.",
-  "resultado": "El letrero se distingue y se lee de lejos.",
-  "boton": "Ver de lejos",
-  "grupos": [
-   {
-    "n": "Símbolo",
-    "op": [
-     "Pan",
-     "Estrella",
-     "Cesta"
-    ]
-   },
-   {
-    "n": "Color",
-    "op": [
-     "Ocre",
-     "Morado",
-     "Verde"
-    ]
-   },
-   {
-    "n": "Letras",
-    "op": [
-     "Finas",
-     "Medianas",
-     "Grandes"
-    ]
+  "tipo": "juego",
+  "juego": "panaderia",
+  "titulo": "Un letrero para la panadería",
+  "instruccion": "Diseña el letrero. Toca el símbolo para cambiarlo y arrastra pintura. Prueba si se ve desde la calle.",
+  "resultado": "Diseñaste y probaste tres letreros para la panadería.",
+  "nivel": {
+   "rondas": [
+    {
+     "dice": "Diseña para la clienta cercana.",
+     "distancia": 1,
+     "noche": false
+    },
+    {
+     "dice": "Ahora se verá desde el bus.",
+     "distancia": 2,
+     "noche": false
+    },
+    {
+     "dice": "¡Llegó la noche al barrio!",
+     "distancia": 2,
+     "noche": true
+    }
+   ],
+   "textos": {
+    "nombre": "PAN DE CASA",
+    "vecino": "PAN DEL SOL",
+    "probar": "Probar",
+    "bien": "¡Ya lo vieron!",
+    "contraste": "Las letras se pierden. Cambia pintura.",
+    "pequeno": "De lejos no se distingue. Agranda.",
+    "parecido": "Parece del vecino. Cambia el símbolo.",
+    "orden": "Se tapan. Separa las piezas.",
+    "inclinado": "Cuesta leerlo. Enderézalo.",
+    "fuera": "Pon la pieza en el tablero.",
+    "pintar": "Vierte pintura en fondo o letras.",
+    "mirar": "¡A ver quién lo descubre!",
+    "fondo": "Fondo",
+    "letras": "Letras"
    }
-  ],
-  "reglas": [
-   {
-    "si": [
-     [
-      0,
-      [
-       1,
-       2
-      ]
-     ]
-    ],
-    "dice": "El símbolo es igual al de la vecina. Prueba otro."
-   },
-   {
-    "si": [
-     [
-      1,
-      [
-       1,
-       2
-      ]
-     ]
-    ],
-    "dice": "El color todavía se confunde con el de al lado."
-   },
-   {
-    "si": [
-     [
-      2,
-      [
-       2
-      ]
-     ]
-    ],
-    "dice": "De lejos las letras casi no se ven."
-   }
-  ]
+  }
  },
  "cartel": {
-  "tipo": "componer",
-  "dibujo": "senal",
-  "titulo": "Diseña la señal de salida",
-  "instruccion": "La puerta está a la derecha. Elige flecha, colores y lugar, y prueba si la persona encuentra la salida.",
-  "resultado": "La persona encontró la salida a la primera.",
-  "boton": "Probar la señal",
-  "grupos": [
+ "tipo": "juego",
+ "juego": "cartel",
+ "titulo": "Señales para encontrar la salida",
+ "instruccion": "Arrastra señales a los cruces, tócalas para girar y prueba la ruta.",
+ "resultado": "Colocaste señales y guiaste a los grupos hasta la salida.",
+ "nivel": {
+  "rondas": [
    {
-    "n": "Flecha",
-    "op": [
-     "Derecha",
-     "Arriba",
-     "Izquierda"
-    ],
-    "empieza": 1
+    "cruces": 1,
+    "personas": 6,
+    "presupuesto": 1,
+    "luz": false,
+    "puerta": false,
+    "dice": "Ubica y gira la señal."
    },
    {
-    "n": "Colores",
-    "op": [
-     "Blanco y verde",
-     "Claro y claro",
-     "Dos amarillos"
-    ],
-    "empieza": 1
+    "cruces": 2,
+    "personas": 7,
+    "presupuesto": 2,
+    "luz": false,
+    "puerta": true,
+    "dice": "Encuentra el nuevo recorrido."
    },
    {
-    "n": "Lugar",
-    "op": [
-     "Altura de los ojos",
-     "Cerca del piso",
-     "En el techo"
-    ],
-    "empieza": 1
+    "cruces": 3,
+    "personas": 8,
+    "presupuesto": 3,
+    "luz": true,
+    "puerta": true,
+    "dice": "Guía al grupo de noche."
    }
   ],
-  "reglas": [
-   {
-    "si": [
-     [
-      0,
-      [
-       0
-      ]
-     ]
-    ],
-    "dice": "La persona duda: la flecha no lleva a la puerta."
-   },
-   {
-    "si": [
-     [
-      1,
-      [
-       0
-      ]
-     ]
-    ],
-    "dice": "La flecha casi no se ve. Busca más contraste."
-   },
-   {
-    "si": [
-     [
-      2,
-      [
-       0
-      ]
-     ]
-    ],
-    "dice": "La señal no está donde la gente mira."
-   }
-  ]
- },
+  "textos": {
+   "salida": "SALIDA",
+   "faltan": "Señales:",
+   "gira": "Toca para girar",
+   "bien": "¡Lo lograron!",
+   "espera": "¿Por dónde?",
+   "mal": "Esa ruta se desvía. Gira.",
+   "sombra": "No se ve. Usa una clara.",
+   "puerta": "Pasillo cerrado. Gira la señal.",
+   "sitio": "Pon la señal en un cruce.",
+   "lleno": "Ya usaste tus señales. Arrastra una para cambiarla.",
+   "clara": "Clara",
+   "oscura": "Oscura",
+   "probar": "Probar",
+   "marcha": "¡En camino!",
+   "falta": "Falta una señal.",
+   "ocupado": "Ese cruce ya tiene señal."
+  }
+ }
+},
  "mural": {
-  "tipo": "componer",
-  "dibujo": "mural",
-  "titulo": "Pinta el mural",
-  "instruccion": "Tres vecinos tienen una idea. Elige un dibujo para cada zona y mira si todos se ven en el mural.",
-  "resultado": "El mural cuenta algo de cada vecino.",
-  "boton": "Mostrar el mural",
-  "grupos": [
-   {
-    "n": "Vecina: «mi fiesta de siempre»",
-    "op": [
-     "Fiesta",
-     "Montañas",
-     "Vacío"
-    ],
-    "empieza": 2
-   },
-   {
-    "n": "Jóvenes: «que salga nuestra cara»",
-    "op": [
-     "Vacío",
-     "Retrato",
-     "Ondas"
-    ]
-   },
-   {
-    "n": "Dueño: «cuiden la pared»",
-    "op": [
-     "Grietas",
-     "Plantas",
-     "Vacío"
-    ],
-    "empieza": 2
-   }
-  ],
-  "reglas": [
-   {
-    "si": [
-     [
+  "tipo": "juego",
+  "juego": "mural",
+  "titulo": "Pinta los deseos del barrio",
+  "instruccion": "Iguala el color y pinta con el rodillo. Toca la paleta para vaciarla.",
+  "resultado": "Mezclaste colores y pintaste los deseos de tres vecinos.",
+  "nivel": {
+   "rondas": [
+    {
+     "mezcla": [
       0,
-      [
-       0
-      ]
-     ]
-    ],
-    "dice": "La vecina todavía no se ve en el mural."
-   },
-   {
-    "si": [
-     [
+      1
+     ],
+     "figura": "ave",
+     "dice": "Recuerdo la fiesta y sus aves.",
+     "nombre": "Ave de fiesta"
+    },
+    {
+     "mezcla": [
       1,
-      [
-       1
-      ]
-     ]
-    ],
-    "dice": "A los jóvenes les falta su parte."
-   },
-   {
-    "si": [
-     [
       2,
-      [
-       1
-      ]
-     ]
-    ],
-    "dice": "El dueño pidió cuidar la pared."
+      3
+     ],
+     "figura": "rio",
+     "dice": "Un río para nuestro barrio de hoy.",
+     "nombre": "Río del barrio"
+    },
+    {
+     "mezcla": [
+      0,
+      1,
+      2
+     ],
+     "figura": "manos",
+     "dice": "Unas manos para cuidar la pared.",
+     "nombre": "Manos que cuidan"
+    }
+   ],
+   "textos": {
+    "mezcla": "Mezcla las gotas en la paleta",
+    "pinta": "Pinta dentro del contorno",
+    "gota": "El color cambió. Vacía la paleta.",
+    "fuera": "Te saliste. Vuelve al contorno.",
+    "acerca": "Acerca la gota a la paleta.",
+    "rodillo": "Lleva el rodillo al dibujo.",
+    "bien": "¡Tomó vida!",
+    "listo": "¡Color listo!",
+    "paleta": "Mezcla aquí"
    }
-  ]
+  }
  }
 }

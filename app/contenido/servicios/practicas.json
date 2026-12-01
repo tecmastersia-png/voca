@@ -1,141 +1,230 @@
 {
  "cocina": {
-  "tipo": "tiempos",
-  "dibujo": "cocina",
-  "titulo": "Coordina la cocina",
-  "instruccion": "Enciende la cocina y saca cada olla cuando su línea llegue a la zona verde. Cada una va a su ritmo.",
-  "resultado": "Las tres preparaciones salieron en su punto.",
-  "ollas": [
-   {
-    "n": "sopa",
-    "vel": 0.011
-   },
-   {
-    "n": "guiso",
-    "vel": 0.008
-   },
-   {
-    "n": "verduras",
-    "vel": 0.015
+  "tipo": "juego",
+  "juego": "cocina",
+  "titulo": "Almuerzo en equipo",
+  "instruccion": "Corta, lleva a la olla, remueve, baja el fuego y sirve cada pedido.",
+  "resultado": "Preparaste pedidos de almuerzo cuidando las ollas.",
+  "nivel": {
+   "rondas": [
+    {
+     "pedidos": [
+      "Lomo y verduras"
+     ],
+     "dice": "Un lomo con verduras."
+    },
+    {
+     "pedidos": [
+      "Sopa",
+      "Arroz"
+     ],
+     "dice": "Sopa y arroz a la vez."
+    },
+    {
+     "pedidos": [
+      "Lomo",
+      "Sopa",
+      "Arroz"
+     ],
+     "dice": "Llegaron tres pedidos."
+    }
+   ],
+   "textos": {
+    "corta": "Desliza por las marcas",
+    "lleva": "Lleva a la olla",
+    "remueve": "Remueve en círculo",
+    "fuego": "Gira para bajar el fuego",
+    "sirve": "Lleva al plato",
+    "listo": "¡En su punto!",
+    "corteError": "Sigue cada marca de arriba abajo.",
+    "ollaError": "Busca la olla que espera.",
+    "giroError": "Completa una vuelta en la olla.",
+    "fuegoError": "Gira más la perilla.",
+    "platoError": "Lleva la comida hasta el plato.",
+    "pega": "Se pegó: remueve para soltarlo",
+    "calor": "Baja el fuego para cuidarlo."
    }
-  ]
+  }
  },
- "carta": {
-  "tipo": "componer",
-  "dibujo": "plato",
-  "titulo": "Monta el plato",
-  "instruccion": "La abuela quiere su guiso; el hijo, algo nuevo. Arma un plato que cuente las dos ideas y sírvelo.",
-  "resultado": "El plato cuenta la historia de la familia.",
-  "boton": "Servir",
-  "grupos": [
-   {
-    "n": "Base",
-    "op": [
-     "Arroz",
-     "Pastel de papa",
-     "Puré"
-    ]
-   },
-   {
-    "n": "Salsa",
-    "op": [
-     "Guiso familiar",
-     "Ají amarillo",
-     "Caramelo"
-    ],
-    "empieza": 2
-   },
-   {
-    "n": "Toque final",
-    "op": [
-     "Hierbas y flor",
-     "Crocante",
-     "Nada"
-    ],
-    "empieza": 2
+  "carta": {
+  "tipo": "juego",
+  "juego": "carta",
+  "titulo": "El guiso de la familia",
+  "instruccion": "Inclina los frascos sobre la olla, prueba el sabor y apila la comida en el plato.",
+  "resultado": "Preparaste tres platos con la receta familiar y nuevos sabores.",
+  "nivel": {
+   "rondas": [
+    {
+     "nombre": "La abuela",
+     "frase": "¡Me provoca algo suave!",
+     "gustos": [
+      0.5,
+      0.45,
+      0,
+      0
+     ],
+     "cantidad": 2
+    },
+    {
+     "nombre": "El hijo",
+     "frase": "¡Tengo antojo de limón!",
+     "gustos": [
+      0.42,
+      0.5,
+      0.55,
+      0
+     ],
+     "cantidad": 3
+    },
+    {
+     "nombre": "El cliente",
+     "frase": "¡Me emociona el ají!",
+     "gustos": [
+      0.48,
+      0.45,
+      0.42,
+      0.55
+     ],
+     "cantidad": 4
+    }
+   ],
+   "sabores": [
+    "Dulce",
+    "Salado",
+    "Ácido",
+    "Picante"
+   ],
+   "ingredientes": [
+    "Miel",
+    "Sal",
+    "Limón",
+    "Ají"
+   ],
+   "piezas": [
+    "Arroz",
+    "Guiso",
+    "Hierbas"
+   ],
+   "textos": {
+    "sazon": "Inclina y mira las marcas",
+    "probar": "Prueba el guiso",
+    "emplata": "Equilibra sobre el plato",
+    "listo": "¡Qué rico!",
+    "puesto": "¡Buen apoyo!",
+    "exceso": "¡Intenso! Lo suavizamos.",
+    "falta": "Le falta un toque.",
+    "fuera": "Acércalo al plato.",
+    "inestable": "¡Uy! Busca el centro.",
+    "pista": "Sigue las marcas y prueba.",
+    "servir": "¡Una receta con historia!"
    }
-  ],
-  "reglas": [
-   {
-    "si": [
-     [
-      1,
-      [
-       0
-      ]
-     ]
-    ],
-    "dice": "La abuela no reconoce su sabor en el plato."
-   },
-   {
-    "si": [
-     [
-      2,
-      [
-       0,
-       1
-      ]
-     ]
-    ],
-    "dice": "Al hijo le falta algo nuevo arriba."
-   }
-  ]
+  }
  },
  "sobras": {
-  "tipo": "mover",
-  "titulo": "Aprovecha los ingredientes",
-  "instruccion": "Toca cada ingrediente y llévalo a su lugar: usar hoy, guardar o compost para el huerto.",
-  "resultado": "Casi nada se botó y el huerto ganó compost.",
-  "fichas": [
-   {
-    "n": "Tomate maduro",
-    "ico": "tomate",
-    "va": 0,
-    "pista": "Está en su mejor momento.",
-    "bien": "Hoy va en la salsa."
+  "tipo": "juego",
+  "juego": "sobras",
+  "titulo": "Del refrigerador al huerto",
+  "instruccion": "Desliza cada ingrediente a su destino. Lleva los de hoy a la sartén y muévela para saltear.",
+  "resultado": "Separaste ingredientes, preparaste platos y alimentaste el huerto.",
+  "nivel": {
+   "rondas": [
+    {
+     "piezas": [
+      "hoja",
+      "tomate",
+      "cascara"
+     ],
+     "dice": "Mira cada ingrediente y su señal."
+    },
+    {
+     "piezas": [
+      "pan",
+      "hoja",
+      "tomate",
+      "cascara"
+     ],
+     "dice": "El pan firme aún puede aprovecharse."
+    },
+    {
+     "piezas": [
+      "manchado",
+      "pan",
+      "germinado",
+      "cascara",
+      "tomate"
+     ],
+     "dice": "Mira las dos señales."
+    }
+   ],
+   "ingredientes": {
+    "hoja": {
+     "nombre": "Hoja firme",
+     "destinos": [
+      0,
+      1
+     ],
+     "error": "La hoja va hoy o fría."
+    },
+    "tomate": {
+     "nombre": "Tomate maduro",
+     "destinos": [
+      0
+     ],
+     "error": "El tomate maduro se aprovecha hoy."
+    },
+    "pan": {
+     "nombre": "Pan duro y limpio",
+     "destinos": [
+      0,
+      1
+     ],
+     "error": "El pan va hoy o guardado."
+    },
+    "fruta": {
+     "nombre": "Fruta madura",
+     "destinos": [
+      0
+     ],
+     "error": "La fruta madura se aprovecha hoy."
+    },
+    "manchado": {
+     "nombre": "Fruta muy dañada",
+     "destinos": [2],
+     "error": "Esa fruta va al compost."
+    },
+    "germinado": {
+     "nombre": "Brote germinado",
+     "destinos": [0, 1],
+     "error": "El brote va hoy o frío."
+    },
+    "cascara": {
+     "nombre": "Cáscara",
+     "destinos": [
+      2
+     ],
+     "error": "La cáscara va al compost."
+    }
    },
-   {
-    "n": "Plátano con manchas",
-    "ico": "platano",
-    "va": 0,
-    "pista": "Muy dulce: ideal para un postre de hoy.",
-    "bien": "Hoy se vuelve postre."
-   },
-   {
-    "n": "Arroz sin cocinar",
-    "ico": "arroz",
-    "va": 1,
-    "pista": "Está seco y cerrado.",
-    "bien": "Se guarda en su envase."
-   },
-   {
-    "n": "Zanahoria fresca",
-    "ico": "zanahoria",
-    "va": 1,
-    "pista": "Aún puede esperar.",
-    "bien": "Se guarda para mañana."
-   },
-   {
-    "n": "Cáscaras",
-    "ico": "cascara",
-    "va": 2,
-    "pista": "No se comen, pero sirven a la tierra.",
-    "bien": "Al compost del huerto."
+   "textos": {
+    "hoy": "Hoy",
+    "guardar": "Guardar",
+    "compost": "Compost",
+    "clasifica": "Desliza hacia su destino",
+    "cocina": "Elige dos para la sartén",
+    "saltea": "Mueve la sartén arriba y abajo",
+    "fuera": "Acércalo a un recipiente.",
+    "sarten": "Llévalo a la sartén.",
+    "mueve": "Sube y baja la sartén.",
+    "logro": "¡Al huerto!",
+    "listo": "¡Plato listo!",
+    "platos": [
+     "Salteado de huerta",
+     "Pan dorado con hojas",
+     "Tomate y pan salteados",
+     "Fruta dorada",
+     "Mezcla de la casa"
+    ]
    }
-  ],
-  "sitios": [
-   {
-    "n": "Usar hoy",
-    "d": ""
-   },
-   {
-    "n": "Guardar",
-    "d": ""
-   },
-   {
-    "n": "Compost",
-    "d": ""
-   }
-  ]
+  }
  }
 }

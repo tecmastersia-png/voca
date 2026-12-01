@@ -1,200 +1,259 @@
 {
  "losa": {
-  "tipo": "juicio",
-  "titulo": "Participa en un mini juicio",
-  "instruccion": "Defiendes que se escuche a ambas partes. Ante cada frase, elige qué mostrar. La balanza debe quedar al centro.",
-  "resultado": "Mostraste pruebas y las dos partes fueron escuchadas.",
-  "parte": -0.8,
-  "turnos": [
+ "tipo": "juego",
+ "juego": "losa",
+ "titulo": "Un acuerdo para la losa",
+ "instruccion": "Mantén para escuchar, lanza la prueba y arrastra los turnos a la cancha.",
+ "resultado": "Escuchaste a ambas partes, contrastaste pruebas y probaste tres horarios.",
+ "nivel": {
+  "rondas": [
    {
-    "quien": "Vecina",
-    "habla": 1,
-    "dice": "Todas las noches hacen ruido y no duermo.",
-    "op": [
-     [
-      "Horario de ensayos",
-      "Dice qué días bailan",
-      true,
-      "Bien: el horario muestra que son tres noches, no todas."
-     ],
-     [
-      "Foto del grupo",
-      "Salen sonriendo",
-      false,
-      "La foto no dice nada sobre la hora. Busca algo que sí."
-     ]
-    ]
+    "hablan": [
+     "Ensayamos 40 minutos.",
+     "Necesito descansar temprano."
+    ],
+    "frase": "Bailan toda la noche.",
+    "pruebas": [
+     "40 minutos",
+     "Foto del grupo"
+    ],
+    "buena": 0,
+    "turnos": [
+     "Baile",
+     "Descanso"
+    ],
+    "dice": "Un primer acuerdo"
    },
    {
-    "quien": "Grupo de baile",
-    "habla": 2,
-    "dice": "No tenemos otro lugar donde ensayar.",
-    "op": [
-     [
-      "Interrumpir",
-      "Decir que no es cierto",
-      false,
-      "Interrumpir desordena la sala. Es mejor preguntar o probar."
-     ],
-     [
-      "Lista de espacios del barrio",
-      "Muestra qué hay libre",
-      true,
-      "Bien: ahora todos ven qué lugares hay de verdad."
-     ]
-    ]
+    "hablan": [
+     "El sábado llega otro grupo.",
+     "El parlante retumba."
+    ],
+    "frase": "Solo viene un grupo.",
+    "pruebas": [
+     "Dos grupos",
+     "Ventana"
+    ],
+    "buena": 0,
+    "turnos": [
+     "Baile",
+     "Otro grupo"
+    ],
+    "dice": "Compartir el sábado"
    },
    {
-    "quien": "Jueza",
-    "habla": 0,
-    "dice": "¿Qué le pide a esta sala?",
-    "op": [
-     [
-      "Que pierdan ellos",
-      "Castigar a una parte",
-      false,
-      "Un juicio busca una salida justa, no una revancha."
-     ],
-     [
-      "Escuchar a ambas partes",
-      "Y buscar un horario posible",
-      true,
-      "Bien: pediste algo claro y justo."
-     ]
-    ]
+    "hablan": [
+     "Podemos bajar el volumen.",
+     "De noche necesito silencio."
+    ],
+    "frase": "El ruido dura toda la noche.",
+    "pruebas": [
+     "Una pelota",
+     "40 minutos"
+    ],
+    "buena": 1,
+    "turnos": [
+     "Ensayo",
+     "Silencio"
+    ],
+    "dice": "Cuidar la noche"
    }
-  ]
- },
+  ],
+  "textos": {
+   "escucha": "Mantén para escuchar",
+   "prueba": "Lanza la prueba a la frase",
+   "horario": "Arrastra los turnos",
+   "simula": "Así transcurre el horario",
+   "listo": "¡Acuerdo probado!",
+   "oido": "Te escuchamos",
+   "pruebaBien": "La prueba aclara la frase",
+   "errorPrueba": "Esa prueba no aclara la frase. Mira qué muestra cada una.",
+   "errorSuelta": "Acerca la pieza a su lugar y suéltala.",
+   "errorChoque": "Los grupos coinciden. Prueba otro turno.",
+   "errorNoche": "De noche necesitan silencio. Mueve el ensayo más temprano.",
+   "espera": "El otro grupo también espera su turno.",
+   "tarde": "Tarde",
+   "noche": "Noche",
+   "ruido": "Ruido",
+   "silencio": "Descanso",
+   "choque": "Coinciden",
+   "ver": "Ver horario"
+  }
+ }
+},
  "cel": {
-  "tipo": "juicio",
-  "titulo": "Encuentra la contradicción",
-  "instruccion": "Es un mini juicio por un celular roto. Escucha a cada parte y presenta la prueba que aclara los hechos.",
-  "resultado": "Aclaraste cuándo se rompió el celular con pruebas.",
-  "parte": 0.8,
-  "turnos": [
-   {
-    "quien": "Tienda",
-    "habla": 2,
-    "dice": "Salió de aquí en perfecto estado.",
-    "op": [
-     [
-      "Foto al empacar",
-      "Se ve la caja golpeada",
-      true,
-      "Bien: la foto contradice lo que dijo la tienda."
+  "tipo": "juego",
+  "juego": "cel",
+  "titulo": "El celular y las pruebas",
+  "instruccion": "Recorre la cinta, coloca cada prueba en su hora y subraya lo que la foto contradice.",
+  "resultado": "Ordenaste pruebas y señalaste una contradicción, sin atribuir culpas.",
+  "nivel": {
+   "rondas": [
+    {
+     "piezas": [
+      0,
+      2
      ],
-     [
-      "Boleta de compra",
-      "Dice el precio",
-      false,
-      "La boleta prueba la compra, no el estado."
-     ]
-    ]
-   },
-   {
-    "quien": "Repartidor",
-    "habla": 1,
-    "dice": "Yo lo entregué a las cuatro.",
-    "op": [
-     [
-      "Un rumor",
-      "Dicen que llegó tarde",
-      false,
-      "Un rumor no es una prueba."
+     "orden": [
+      2,
+      0
      ],
-     [
-      "Mensaje de entrega",
-      "Con hora y foto",
-      true,
-      "Bien: el mensaje confirma la hora y la caja golpeada."
-     ]
-    ]
-   },
-   {
-    "quien": "Jueza",
-    "habla": 0,
-    "dice": "Resuma su caso en una frase.",
-    "op": [
-     [
-      "El golpe fue antes del reparto",
-      "Lo muestran foto y mensaje",
-      true,
-      "Bien: uniste los hechos con las pruebas."
+     "dice": "Primero mira la cinta."
+    },
+    {
+     "piezas": [
+      0,
+      1,
+      2
      ],
-     [
-      "Todos tienen la culpa",
-      "Sin explicar por qué",
-      false,
-      "Falta unir los hechos con las pruebas."
-     ]
-    ]
+     "orden": [
+      1,
+      2,
+      0
+     ],
+     "dice": "Ahora aparece un mensaje."
+    },
+    {
+     "piezas": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "orden": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "dice": "Una foto más: ¿qué falta saber?"
+    }
+   ],
+   "pruebas": [
+    {
+     "nombre": "Foto",
+     "hora": "14:00",
+     "detalle": "Caja con golpe",
+     "icono": 0
+    },
+    {
+     "nombre": "Mensaje",
+     "hora": "15:00",
+     "detalle": "Sale en camino",
+     "icono": 1
+    },
+    {
+     "nombre": "Entrega",
+     "hora": "16:00",
+     "detalle": "Caja recibida",
+     "icono": 2
+    },
+    {
+     "nombre": "Aviso",
+     "hora": "17:00",
+     "detalle": "Pantalla rota",
+     "icono": 1
+    }
+   ],
+   "textos": {
+    "cinta": "Desliza la cinta",
+    "coloca": "Lleva cada prueba a su hora",
+    "subraya": "Subraya la contradicción",
+    "frase": "La caja salió intacta.",
+    "hueco": "Sin prueba: ¿cuándo se rompió?",
+    "errorHora": "Esa hora no coincide. Mira la hora de la prueba.",
+    "errorFrase": "La foto muestra un golpe en la caja. Busca esa frase.",
+    "errorCinta": "Recorre la cinta para ver otro momento.",
+    "hallazgo": "La caja ya tenía un golpe.",
+    "correcto": "¡Hora encontrada!",
+    "final": "Faltan pruebas para culpar a alguien.",
+    "escenas": [
+     "Al empacar",
+     "En camino",
+     "La entrega",
+     "El aviso"
+    ],
+    "laguna": "¿?",
+    "etiqueta": "PRUEBAS",
+    "ahora": "AHORA"
    }
-  ]
+  }
  },
  "agua": {
-  "tipo": "juicio",
-  "titulo": "Presenta tu alegato",
-  "instruccion": "Hablas ante la jueza por el agua de la quebrada. Elige cómo seguir en cada momento y mantén la balanza al centro.",
-  "resultado": "Presentaste un alegato claro y con respeto.",
-  "parte": -0.7,
-  "turnos": [
-   {
-    "quien": "Jueza",
-    "habla": 0,
-    "dice": "Empiece. ¿Qué pasó?",
-    "op": [
-     [
-      "Desde mayo el agua baja turbia",
-      "Un hecho con fecha",
-      true,
-      "Bien: empezaste con un hecho claro."
-     ],
-     [
-      "El taller es malo",
-      "Una opinión",
-      false,
-      "Eso es una opinión. Empieza por lo que pasó."
-     ]
-    ]
-   },
-   {
-    "quien": "Taller",
-    "habla": 2,
-    "dice": "¡Nosotros no fuimos!",
-    "op": [
-     [
-      "Gritar más fuerte",
-      "Para que se escuche",
-      false,
-      "Así nadie entiende. Muestra algo que se pueda ver."
-     ],
-     [
-      "Muestras de tres puntos",
-      "Antes y después del taller",
-      true,
-      "Bien: las muestras ayudan a ver de dónde viene."
-     ]
-    ]
-   },
-   {
-    "quien": "Familias",
-    "habla": 1,
-    "dice": "¿Y quién la va a limpiar?",
-    "op": [
-     [
-      "Pedir un plan entre todos",
-      "Con fechas y responsables",
-      true,
-      "Bien: pediste algo que se puede cumplir."
-     ],
-     [
-      "No responder",
-      "Esperar a que termine",
-      false,
-      "Esa pregunta importa. Propón un siguiente paso."
-     ]
-    ]
+  "tipo": "juego",
+  "juego": "agua",
+  "titulo": "Alegato por el agua",
+  "instruccion": "Separa testimonios, recoge muestras y lleva tu alegato a la jueza.",
+  "resultado": "Separaste testimonios, comparaste muestras y presentaste un alegato.",
+  "nivel": {
+   "rondas": [
+    {
+     "titulo": "Escucha la quebrada",
+     "velocidad": 0.8
+    },
+    {
+     "titulo": "Compara las muestras",
+     "puntos": 4,
+     "cambio": 1
+    },
+    {
+     "titulo": "Presenta tu alegato",
+     "turnos": 3
+    }
+   ],
+   "testimonios": [
+    {
+     "texto": "Vi el agua turbia",
+     "lado": 0
+    },
+    {
+     "texto": "Quizá fue el taller",
+     "lado": 1
+    },
+    {
+     "texto": "Anoté el cambio",
+     "lado": 0
+    },
+    {
+     "texto": "Seguro fue de noche",
+     "lado": 1
+    }
+   ],
+   "alegato": [
+    {
+     "texto": "Agua turbia",
+     "tipo": "Hecho"
+    },
+    {
+     "texto": "Muestras 2 y 3",
+     "tipo": "Prueba"
+    },
+    {
+     "texto": "Medir y limpiar",
+     "tipo": "Pedido"
+    }
+   ],
+   "textos": {
+    "vi": "Lo vi",
+    "supongo": "Lo supongo",
+    "clasifica": "Lleva cada frase a su orilla",
+    "recoge": "Pasa el frasco por los 4 puntos",
+    "compara": "¿Entre qué puntos cambia?",
+    "mesa": "Lleva la pieza a la mesa",
+    "escucha": "Escucha a ambas partes",
+    "cambio": "Cambia entre 2 y 3",
+    "muestra": "Muestra tomada",
+    "bien": "¡Bien!",
+    "errorTest": "¿Lo viste o lo supones?",
+    "errorMapa": "Compara los colores de los frascos.",
+    "errorMesa": "¿Qué pieza va primero?",
+    "errorSoltar": "Acerca la pieza a su destino.",
+    "familia": "El agua baja turbia.",
+    "taller": "Revisemos sin culpar.",
+    "jueza": "Escucho su pedido.",
+    "clara": "Clara",
+    "turbia": "Turbia"
    }
-  ]
+  }
  }
 }

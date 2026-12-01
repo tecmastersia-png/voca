@@ -1,138 +1,262 @@
 {
  "biblioteca": {
-  "tipo": "ordenar",
-  "dibujo": "codigo",
-  "titulo": "Ordena el código de la app",
-  "instruccion": "Toca los bloques en el orden correcto para que la reserva del libro se guarde.",
-  "resultado": "El programa guardó la reserva sin caerse.",
-  "pasos": [
-   "Recibir el libro elegido",
-   "Ver si está libre",
-   "Guardar la reserva",
-   "Avisar a la persona"
-  ],
-  "mezcla": [
-   3,
-   1,
-   0,
-   2
-  ],
-  "pistas": [
-   "Primero el programa necesita saber qué libro quieren.",
-   "Antes de guardar, comprueba algo del libro.",
-   "Todavía no está guardada la reserva.",
-   "Avisa cuando ya esté todo guardado."
-  ]
- },
- "bodega": {
-  "tipo": "revisar",
-  "dibujo": "compra",
-  "titulo": "Encuentra el error del programa",
-  "instruccion": "El programa cobra dos veces. Toca cada paso para ver qué hace y encuentra el que sobra.",
-  "resultado": "Encontraste el paso que cobraba dos veces.",
-  "inicio": "Toca un paso para ejecutarlo.",
-  "partes": [
-   {
-    "n": "Leer",
-    "x": 60,
-    "y": 56,
-    "dice": "lee el producto. Correcto."
-   },
-   {
-    "n": "Sumar",
-    "x": 160,
-    "y": 56,
-    "dice": "suma el total. Correcto."
-   },
-   {
-    "n": "Cobrar",
-    "x": 260,
-    "y": 56,
-    "dice": "cobra una vez. Correcto."
-   },
-   {
-    "n": "Reintentar",
-    "x": 110,
-    "y": 148,
-    "dice": "vuelve a cobrar aunque ya se pagó.",
-    "falla": true
-   },
-   {
-    "n": "Boleta",
-    "x": 210,
-    "y": 148,
-    "dice": "imprime la boleta. Correcto."
-   }
-  ]
- },
- "colores": {
-  "tipo": "componer",
-  "dibujo": "botones",
-  "titulo": "Haz botones que todos distingan",
-  "instruccion": "Cambia color, forma y marca. Toca «Probar» para verlos como alguien que confunde colores.",
-  "resultado": "Los botones se distinguen sin depender solo del color.",
-  "boton": "Probar con otra vista",
-  "grupos": [
-   {
-    "n": "Colores",
-    "op": [
-     "Rojo y verde",
-     "Azul y naranja",
-     "Rojo y naranja"
-    ]
-   },
-   {
-    "n": "Forma",
-    "op": [
-     "Iguales",
-     "Cuadrado y triángulo",
-     "Círculo y triángulo"
-    ]
-   },
-   {
-    "n": "Marca",
-    "op": [
-     "Sin marca",
-     "Visto y equis",
-     "La misma línea"
-    ]
-   }
-  ],
-  "reglas": [
-   {
-    "si": [
-     [
+  "tipo": "juego",
+  "juego": "biblioteca",
+  "titulo": "Robot de biblioteca",
+  "instruccion": "Arrastra bloques a la cinta y toca ▶. Ordena la ruta para llevar los libros al estante.",
+  "resultado": "Programaste rutas y llevaste libros al estante.",
+  "nivel": {
+   "rondas": [
+    {
+     "dice": "Lleva el libro al estante",
+     "inicio": [
       0,
-      [
-       1
-      ]
-     ]
-    ],
-    "dice": "Con esta vista los dos colores se parecen. Busca un par más distinto."
-   },
-   {
-    "si": [
-     [
+      2
+     ],
+     "libro": [
       1,
+      2
+     ],
+     "destino": [
+      2,
+      1
+     ],
+     "cantidad": 1,
+     "mesa": [],
+     "guia": [
+      0,
+      3,
+      0,
+      1,
+      0,
+      3
+     ]
+    },
+    {
+     "dice": "Rodea la mesa",
+     "inicio": [
+      0,
+      2
+     ],
+     "libro": [
+      0,
+      1
+     ],
+     "destino": [
+      2,
+      1
+     ],
+     "cantidad": 1,
+     "mesa": [
       [
        1,
        2
       ]
-     ]
-    ],
-    "dice": "El color ayuda, pero si falla, ¿cómo se distinguen? Cambia la forma."
-   },
-   {
-    "si": [
-     [
+     ],
+     "guia": [
+      1,
+      0,
+      3,
       2,
+      0,
+      0,
+      3
+     ]
+    },
+    {
+     "dice": "Lleva dos libros con ↻",
+     "inicio": [
+      0,
+      2
+     ],
+     "libro": [
+      0,
+      2
+     ],
+     "destino": [
+      2,
+      2
+     ],
+     "cantidad": 2,
+     "mesa": [
       [
+       1,
        1
       ]
+     ],
+     "guia": [
+      3,
+      4,
+      0,
+      4,
+      3,
+      4
      ]
+    }
+   ],
+   "textos": {
+    "bloques": [
+     "Avanza",
+     "Izquierda",
+     "Derecha",
+     "Tomar o dejar",
+     "Repetir dos veces"
     ],
-    "dice": "Casi. Agrega una marca que diga cuál es sí y cuál es no."
+    "listo": "¡Libro entregado!",
+    "choque": "¡Uy! Hay un borde o una mesa. Cambia ese paso.",
+    "vacio": "Aquí no hay libro para tomar ni dejar.",
+    "repite": "Pon otro bloque antes de repetir.",
+    "falta": "Aún faltan libros. Añade o cambia pasos.",
+    "lleno": "La cinta está llena. Saca un bloque para poner otro.",
+    "ayuda": "Arrastra los bloques a la cinta.",
+    "probar": "Probar",
+    "cinta": "Tu programa",
+    "paleta": "Bloques"
    }
-  ]
+  }
+ },
+ "bodega": {
+  "tipo": "juego",
+  "juego": "bodega",
+  "titulo": "La caja de la bodega",
+  "instruccion": "Arrastra la compra a la máquina. Revisa la boleta y cambia una pieza. Prueba con dos clientes.",
+  "resultado": "Revisaste tres cajas y probaste ventas con dos clientes.",
+  "nivel": {
+   "rondas": [
+    {
+     "fallo": "doble",
+     "estaciones": [
+      "leer",
+      "sumar",
+      "cobrar",
+      "doble"
+     ],
+     "precios": [
+      4,
+      7
+     ],
+     "paga": [
+      10,
+      10
+     ],
+     "dice": "Prueba la compra"
+    },
+    {
+     "fallo": "resta",
+     "estaciones": [
+      "leer",
+      "restar",
+      "cobrar",
+      "vuelto",
+      "boleta"
+     ],
+     "precios": [
+      3,
+      6
+     ],
+     "paga": [
+      10,
+      10
+     ],
+     "dice": "Prueba la compra"
+    },
+    {
+     "fallo": "bucle",
+     "estaciones": [
+      "leer",
+      "sumar",
+      "bucle",
+      "cobrar",
+      "vuelto",
+      "boleta"
+     ],
+     "precios": [
+      5,
+      8
+     ],
+     "paga": [
+      10,
+      10
+     ],
+     "dice": "Prueba la compra"
+    }
+   ],
+   "textos": {
+    "titulo": "BODEGA",
+    "leer": "Lee",
+    "sumar": "Suma",
+    "restar": "Resta",
+    "cobrar": "Cobra",
+    "doble": "Cobra ×2",
+    "vuelto": "Vuelto",
+    "boleta": "Boleta",
+    "bucle": "Repite ↻",
+    "pasar": "Sigue →",
+    "arreglo": "Pieza nueva",
+    "entrada": "Entrada",
+    "compra": "Compra",
+    "cuenta": "Cuenta",
+    "pagado": "Pagó",
+    "cambio": "Vuelto",
+    "prueba": "Prueba la compra",
+    "repara": "¿Qué pieza cambiarías?",
+    "otra": "Prueba con otra persona",
+    "bien": "¡Buen trabajo!",
+    "fallos": {
+     "doble": "Dos cobros. ¿Qué pieza cambias?",
+     "resta": "Cuenta negativa. ¿Qué pieza cambias?",
+     "bucle": "Se repite. ¿Qué pieza cambias?"
+    },
+    "mal": "Prueba otra pieza o estación",
+    "destino": "Lleva la compra a entrada",
+    "reparada": "Pieza cambiada, prueba otra vez",
+    "observa": "Mira la boleta y el recorrido",
+    "mira": "La compra está en camino",
+    "lista": "¡Venta lista!"
+   }
+  }
+ },
+ "colores": {
+  "tipo": "juego",
+  "juego": "colores",
+  "titulo": "Botones para jugar",
+  "instruccion": "Arrastra señales a los botones, mira con la lupa y toca ▶ para probar con tres personas.",
+  "resultado": "Diseñaste botones y los probaste con tres personas.",
+  "nivel": {
+   "rondas": [
+    {
+     "cantidad": 2,
+     "vista": 0,
+     "dice": "Dos botones, dos señales."
+    },
+    {
+     "cantidad": 3,
+     "vista": 1,
+     "dice": "Ahora prueba también en gris."
+    },
+    {
+     "cantidad": 4,
+     "vista": 2,
+     "dice": "Cuatro botones bajo el sol."
+    }
+   ],
+   "textos": {
+    "paleta": "Arrastra una señal",
+    "probar": "Probar",
+    "bien": "¡Se distinguen!",
+    "fallo": "Dos botones se parecen: cambia una señal y vuelve a probar.",
+    "fuera": "Suelta la señal sobre un botón.",
+    "lupa": "Mueve la lupa",
+    "vistas": [
+     "Rojo y verde",
+     "En gris",
+     "Con sol"
+    ],
+    "pedido": "Busca esta señal",
+    "resultado": "¡A jugar!",
+    "revisa": "Mira las señales",
+    "sol": "SOL"
+   }
+  }
  }
 }

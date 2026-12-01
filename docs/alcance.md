@@ -13,7 +13,7 @@ Aprobado por el equipo el 29-nov-2026. Reemplaza la propuesta inicial.
 | Familia | Compartir, adivinar, comparar, acordar y hoja imprimible |
 
 ## Fuera del prototipo
-Otras islas con misiones, cuentas, seguimiento por años, primaria y datos que la base no trae (becas, sueldos, vacantes, universidades).
+Validación profesional de los textos, cuentas, seguimiento por años, primaria y datos que la base no trae (becas, sueldos, vacantes, universidades).
 
 ## Línea de corte
 Lun 30, 10 p. m.: si el recorrido completo no funciona en un celular real, no se agrega la segunda isla.

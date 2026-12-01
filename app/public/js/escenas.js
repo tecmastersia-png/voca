@@ -103,7 +103,7 @@ function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];
   if(!ok)return show();
   cut(()=>{put('com',[[-1,-1.9],[1.05,-1.9],[2.25,-.25]],[-2.2,.35]);const L=new THREE.Vector3(ROOM.com[0],0,ROOM.com[1]-.2);N.forEach(n=>n.userData.look=L);stage({room:1,look:L,dist:8,h:4.3,ang:-.1,ty:1.05,mf:1.75});show()})}
 /* final del problema: el barrio cambia a la vista */
-function triumph(){const p=S.p,D=SC[p.id];S.solved[p.id]=1;
+function triumph(){const p=S.p,D=SC[p.id];S.solved[p.id]=1;delete S.pendientes[p.id];
   if(ok){const N=cast(),at=islaActiva==='social'?{losa:[-8,3.2],cel:[6.4,3.6],agua:[-6.2,-6]}[p.id]:p.at;worldState();const antes=islaActiva==='social'?fx.b4:taller.antes,despues=islaActiva==='social'?fx.af:taller.despues;antes[p.id].visible=true;despues[p.id].visible=false;stage({look:new THREE.Vector3(at[0],0,at[1]),dist:11,h:6.4,ang:bestAngle([{x:at[0],z:at[1]}],at[0],at[1],p.cam,11,6.4,N),skip:N,ty:1});N.forEach(n=>n.userData.look=avatar.position);
     later(()=>{worldState();confetti(at[0],2.5,at[1]);sfx('win');N.forEach((n,i)=>{n.userData.talk=tnow+3;later(()=>emote(n,'♥'),i*250)})},900)}
   const fin=p.fin[S.path.id];el({tag:D.w,t:fin,eko:1,body:'<ul class="lst">'+S.case.map(c=>'<li><b>'+c[0]+':</b> '+esc(c[1])+'. '+esc(c[2])+'</li>').join('')+'</ul><div class="row act"><button class="main" id="n">Seguir</button></div>',read:S.case.map(c=>c[0]+': '+c[1]).join('. ')});on('#n',()=>{clearB();feel()})}

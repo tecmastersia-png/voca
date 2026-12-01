@@ -135,3 +135,13 @@ body:has(#ejemplo) #q{bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 .tray button,#sug button,.pin,details summary{min-height:44px}
 #gl:focus-visible{outline:3px solid #7448ff;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){#cut,.mt i{transition:none}}
+
+.bienvenida{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.bienvenida li{display:flex;align-items:center;gap:10px}.bienvenida svg{width:28px;height:28px;flex:none}:focus-visible{outline:3px solid #f08c24;outline-offset:3px}
+
+.bienvenida li{background:var(--tint);border-radius:18px;padding:10px 14px;gap:14px}.bienvenida li span{display:block;font-size:15px;line-height:1.25;color:var(--soft)}.bienvenida li b{display:block;font-size:17px;color:var(--ink)}.bienvenida svg{width:34px;height:34px;color:var(--violet)}#q #empezar{width:100%}
+.isle em{font-style:normal;font-size:12px;font-weight:700;line-height:1.15;color:#fff;background:var(--c);border-radius:99px;padding:3px 9px;width:max-content;max-width:100%}.isle em.u{background:#fff;color:var(--c)}
+@media(max-width:400px){#q>.act:has(.main)>*{padding-inline:12px;font-size:14px}#q>.act:has(.main){gap:6px}}
+@media(max-width:819px){#q>.act:has(.main):has(>:nth-child(3)){flex-wrap:wrap;overflow:visible}#q>.act:has(.main):has(>:nth-child(4)){position:static;margin:0;padding:6px 0 0;background:none}}
+@media(max-width:819px) and (max-height:720px){#q{max-height:60%}body.tall #q{max-height:80%}body.res #q{max-height:62%}#q h1{font-size:19px}#q h1.big{font-size:23px}}
+@media(max-width:819px){.isle em{font-size:11px;padding:2px 7px;white-space:nowrap}#sk{padding:0 11px;font-size:13px;min-height:38px}}
+@media(max-width:819px){.doc>div>b{flex-basis:100%;width:100%}}

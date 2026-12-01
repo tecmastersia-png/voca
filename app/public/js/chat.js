@@ -8,7 +8,7 @@ function closeChat(){document.body.classList.remove('talk');$('#chat').hidden=tr
 function sug(){const a=[['¿Qué pensaría el otro lado?','otro'],['¿Qué me falta saber?','falta'],[S.sugs||(ISLAS[islaActiva].sug||'¿Así se trabaja en '+ISLAS[islaActiva].carrera+'?'),'oficio']];$('#sug').replaceChildren(...a.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>send(q[0],q[1]);return b}))}
 function prep(k,t){
   if(!k){if(/otr[oa]|lado|vecin|persona/i.test(t))k='otro';else if(/falta|saber|prueba|cierto|dato/i.test(t))k='falta';else if(/abogad|trabaj|carrera|derecho|profesi|taller|mecatr|mecánic/i.test(t))k='oficio';else k='duda'}
-  if(k==='oficio'&&islaActiva!=='social')return 'En este caso escuchas, comparas opciones y trabajas con un equipo. ¿Qué te gustaría probar?';
+  if(islaActiva!=='social')return {otro:'Piensa en lo que necesita la otra persona.',falta:'Busca la información que falta para entender el problema.',oficio:'Explora las opciones de este caso. ¿Qué te gustaría probar?',duda:'¿Qué te gustaría entender mejor?'}[k];
   return PREP[k];
 }
 /* una red colgada no deja a Eko esperando para siempre */

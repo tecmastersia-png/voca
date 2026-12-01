@@ -40,3 +40,6 @@
 @media(max-width:819px){.outs div{padding:11px 5px;font-size:13px;overflow-wrap:normal;hyphens:auto}#q>.act:has(#wi)>*{padding-inline:11px;font-size:13.5px}#q>.act:has(#wi){gap:6px}}
 #chat dl{display:block}#chat dl dt{font-weight:700;font-size:13px;margin-top:8px}#chat dl dd{margin:1px 0 0;font-size:14px;line-height:1.35}
 .chat-ficha summary{font-weight:700;cursor:pointer;padding:3px 0}
+
+.hoja-imprimir{display:none}
+@media print{body *{visibility:hidden!important}body,html,#q{background:white!important;overflow:visible!important;height:auto!important;position:static!important;max-height:none!important}#q .hoja-imprimir{display:block!important;visibility:visible!important;position:absolute;inset:0;white-space:pre-wrap;color:#000;background:#fff;font:12pt/1.45 sans-serif}canvas,button{display:none!important}}

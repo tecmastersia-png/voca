@@ -9,7 +9,7 @@ https://voca.crm-ia.org (con contraseña). Guardar en GitHub no actualiza la web
 - Ocho islas jugables, 24 casos, cinco tipos de escena.
 - Preguntas con íconos, tres caminos visuales, ¿y si…?, recorrido familiar y hoja.
 - Eko con IA (Groq): consulta fichas, compara caminos, prepara preguntas, muestra qué consultó y una mini ficha exacta; verificador y pausa de cuidado. Voz: solo la del navegador.
-- 67 pruebas con la data del reto. Candado contra claves.
+- 77 pruebas con la data del reto. Candado contra claves.
 - Borrador de láminas, guion y pitch en `entrega/`.
 
 ## Mundos
@@ -43,3 +43,9 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 2. `salud/casos/campana.json`, revisar: «Vino más gente, pero la fila es un caos» da por hecho un resultado. Idea: «Algunas personas se acercan y aparece una fila. ¿Qué haces?».
 3. `social/eko.json`: «Imagina que eliges una y sale mal…» suena a fracaso. Idea: «Al pensar en elegir un camino, ¿qué te gustaría entender mejor?».
 4. Los `reunion.json` de cada isla (botón hasta 36 letras, respuesta hasta 44).
+
+## 30-nov (mañana): recorrido cerrado de inicio a fin
+- Bienvenida, islas sugeridas según lo que contó el joven, caso a medias que se puede retomar, cierre de cada isla, turno de la familia separado y hoja que se copia, comparte o imprime.
+- `app/pruebas/extremo.test.mjs` juega los 24 casos de las ocho islas tres veces, con decisiones distintas, más caminos, familia, Eko y perfiles (sin 3D).
+- La cámara evita objetos delante. Los finales ya no atribuyen al joven acciones que no eligió (pedido 1 de la lista anterior, resuelto como borrador; Loribel puede mejorarlos).
+- Falta: celular real, lector de pantalla real y validación con jóvenes.

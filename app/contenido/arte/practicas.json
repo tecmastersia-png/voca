@@ -42,58 +42,178 @@
   }
  },
  "cartel": {
- "tipo": "juego",
- "juego": "cartel",
- "titulo": "Señales para encontrar la salida",
- "instruccion": "Arrastra señales a los cruces, tócalas para girar y prueba la ruta.",
- "resultado": "Colocaste señales y guiaste a los grupos hasta la salida.",
- "nivel": {
-  "rondas": [
-   {
-    "cruces": 1,
-    "personas": 6,
-    "presupuesto": 1,
-    "luz": false,
-    "puerta": false,
-    "dice": "Ubica y gira la señal."
-   },
-   {
-    "cruces": 2,
-    "personas": 7,
-    "presupuesto": 2,
-    "luz": false,
-    "puerta": true,
-    "dice": "Encuentra el nuevo recorrido."
-   },
-   {
-    "cruces": 3,
-    "personas": 8,
-    "presupuesto": 3,
-    "luz": true,
-    "puerta": true,
-    "dice": "Guía al grupo de noche."
+  "tipo": "juego",
+  "juego": "cartel",
+  "titulo": "Señales para encontrar la salida",
+  "instruccion": "Arrastra señales a los cruces, tócalas para girar y prueba la ruta.",
+  "resultado": "Colocaste señales y guiaste a los grupos hasta la salida.",
+  "nivel": {
+   "rondas": [
+    {
+     "cruces": 1,
+     "personas": 6,
+     "presupuesto": 1,
+     "luz": false,
+     "puerta": false,
+     "dice": "Ubica y gira la señal."
+    },
+    {
+     "cruces": 2,
+     "personas": 7,
+     "presupuesto": 2,
+     "luz": false,
+     "puerta": true,
+     "dice": "Encuentra el nuevo recorrido."
+    },
+    {
+     "cruces": 3,
+     "personas": 8,
+     "presupuesto": 3,
+     "luz": true,
+     "puerta": true,
+     "dice": "Guía al grupo de noche."
+    }
+   ],
+   "textos": {
+    "salida": "SALIDA",
+    "faltan": "Señales:",
+    "gira": "Toca para girar",
+    "bien": "¡Lo lograron!",
+    "espera": "¿Por dónde?",
+    "mal": "Esa ruta se desvía. Gira.",
+    "sombra": "No se ve. Usa una clara.",
+    "puerta": "Pasillo cerrado. Gira la señal.",
+    "sitio": "Pon la señal en un cruce.",
+    "lleno": "Ya usaste tus señales. Arrastra una para cambiarla.",
+    "clara": "Clara",
+    "oscura": "Oscura",
+    "probar": "Probar",
+    "marcha": "¡En camino!",
+    "falta": "Falta una señal.",
+    "ocupado": "Ese cruce ya tiene señal."
    }
-  ],
-  "textos": {
-   "salida": "SALIDA",
-   "faltan": "Señales:",
-   "gira": "Toca para girar",
-   "bien": "¡Lo lograron!",
-   "espera": "¿Por dónde?",
-   "mal": "Esa ruta se desvía. Gira.",
-   "sombra": "No se ve. Usa una clara.",
-   "puerta": "Pasillo cerrado. Gira la señal.",
-   "sitio": "Pon la señal en un cruce.",
-   "lleno": "Ya usaste tus señales. Arrastra una para cambiarla.",
-   "clara": "Clara",
-   "oscura": "Oscura",
-   "probar": "Probar",
-   "marcha": "¡En camino!",
-   "falta": "Falta una señal.",
-   "ocupado": "Ese cruce ya tiene señal."
+  },
+  "sim": {
+   "nombre": "cartel",
+   "titulo": "Señales para salir a tiempo",
+   "resultado": "Diseñaste y ubicaste señales, y las probaste con gente.",
+   "requisitos": {
+    "tiempo": 55,
+    "perdidas": 3,
+    "costo": 300,
+    "dudas": 25
+   },
+   "personas": 40,
+   "maximo": 7,
+   "mejor": 2,
+   "mapa": [
+    "#########",
+    "#AA...BB#",
+    "#AA.#.BB#",
+    "#p..#..p#",
+    "#.#...#.#",
+    "#.#.#.#.#",
+    "#...#...#",
+    "#.#...#.#",
+    "#.#CCC#.#",
+    "#p.CCC.p#",
+    "###.#.###",
+    "###X#S###"
+   ],
+   "inicio": [
+    [
+     3,
+     4,
+     3
+    ],
+    [
+     5,
+     6,
+     1
+    ],
+    [
+     3,
+     9,
+     0
+    ]
+   ],
+   "claves": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "colores": [
+    {
+     "n": "blanco sobre amarillo",
+     "fondo": "#f2c94c",
+     "figura": "#ffffff"
+    },
+    {
+     "n": "gris sobre crema",
+     "fondo": "#ece3cf",
+     "figura": "#9a9487"
+    },
+    {
+     "n": "blanco sobre verde",
+     "fondo": "#146b3f",
+     "figura": "#ffffff"
+    },
+    {
+     "n": "negro sobre amarillo",
+     "fondo": "#f2c94c",
+     "figura": "#1a1a1a"
+    }
+   ],
+   "letras": [
+    {
+     "n": "12 centímetros",
+     "cm": 12,
+     "precio": 30
+    },
+    {
+     "n": "24 centímetros",
+     "cm": 24,
+     "precio": 46
+    }
+   ],
+   "textos": {
+    "mirar": "Estas señales confunden. Mira un simulacro de evacuación.",
+    "viendo": "Mira dónde la gente duda o se equivoca.",
+    "visto": "{n} personas no encontraron la salida a tiempo.",
+    "visto2": "Salieron, pero muchos dieron vueltas.",
+    "diseno": "Arrastra señales a los cruces y gira su flecha. Cambia colores y letra.",
+    "pared": "Ahí hay una pared o ya hay otra señal.",
+    "luz": "Simulacro con luz normal.",
+    "oscuro": "Ahora con poca luz: solo se lee lo que contrasta.",
+    "cumple": "Todos encuentran la salida",
+    "observado": "La gente sale, con cosas por corregir",
+    "leeGrande": "La letra grande se lee de lejos y permite usar menos señales, aunque cada una cuesta más. El contraste hizo la diferencia con poca luz.",
+    "leeChica": "Con letra pequeña gastaste menos, pero hay que acercarse para leer. Funciona porque pusiste las señales justo en los cruces.",
+    "leeFalta": "Fíjate en el piso rojo: ahí la gente duda. Una señal sirve si se ve antes del cruce, no después."
+   }
   }
- }
-},
+ },
  "mural": {
   "tipo": "juego",
   "juego": "mural",

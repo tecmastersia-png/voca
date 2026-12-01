@@ -20,7 +20,7 @@ function iniciar() {
     navigator: {}, location: { reload() {} }, matchMedia: () => ({ matches: true }),
     requestAnimationFrame: () => 0, addEventListener() {},
     setTimeout: (f, ms) => { const n=++id; timers.set(n,{f,ms}); return n; },
-    clearTimeout: n => timers.delete(n),
+    clearTimeout: n => timers.delete(n), setInterval: () => 0, clearInterval() {}, Event: class {}, addEventListenerDoc() {},
     fetch: async () => ({ ok:true, json:async () => ({ texto:'Una respuesta de prueba.', modo:'ia' }) }) };
   ctx.window=ctx; vm.createContext(ctx);
   for (const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
@@ -64,13 +64,13 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
       click('#q .opt', caso); click('#q #s'); click('#q #n'); click('#q #n');
       click('#q .opt', (caso+vuelta)%3); click('#q #n');
       for (let momento=0;momento<3;momento++) {
-        click('#q .opt', (caso+vuelta*(momento+1))%3); click('#q #n');
-        if (d.querySelector('#q [data-v]')) { escenas.add('escuchar'); click('#q [data-v]',0); click('#q [data-v]',1); avanzar(); }
+        if (momento===0) { click('#q .opt', (caso+vuelta)%3); click('#q #n'); }
+        if (d.querySelector('#q .practica')) { escenas.add('práctica'); click('#q #sk'); }
+        else if (d.querySelector('#q [data-v]')) { escenas.add('escuchar'); click('#q [data-v]',0); click('#q [data-v]',1); avanzar(); }
         else if (d.querySelector('#q #nx')) { escenas.add('investigar'); click('#q #nx'); click('#q #nx'); click('#q #nx'); avanzar(); }
         else if (d.querySelector('#q [data-m]')) { escenas.add('reunión'); click('#q [data-m]',0); avanzar(); click('#q [data-m]',0); avanzar(); }
-        else if (d.querySelector('#q [data-c]')) { escenas.add('argumentar'); click('#q [data-c]',0); click('#q [data-c]',1); click('#q #go'); avanzar(); }
-        else if (d.querySelector('#q [data-a]')) { escenas.add('acuerdo'); for (let i=0;i<3;i++) click(`#q [data-a="${i}"]`); click('#q #go'); avanzar(); }
-        else assert.fail(`Escena desconocida: ${d.querySelector('#q').textContent}`);
+        else if (d.querySelector('#q [data-a]')) { assert.equal(momento,2,'el acuerdo cierra el caso'); escenas.add('acuerdo'); for (let i=0;i<3;i++) click(`#q [data-a="${i}"]`); click('#q #go'); avanzar(); }
+        else if (momento!==1) assert.fail(`Escena desconocida: ${d.querySelector('#q').textContent}`);
         click('#q #n');
       }
       click('#q #n'); click('#q .opt', caso);
@@ -80,7 +80,7 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
     if (numero===0) { click('#bCam'); if (d.querySelector('#q [data-g]')) { click('#q [data-g]'); click('#q #n'); } click('#bMap'); click(`#q [data-k="${isla}"]`); }
     click('#bMap');
   }
-  assert.deepEqual([...escenas].sort(), ['acuerdo','argumentar','escuchar','investigar','reunión']);
+  assert.deepEqual([...escenas].sort(), ['acuerdo','escuchar','investigar','práctica','reunión']);
 });
 
 test('un caso a medias se puede seguir o empezar de nuevo', () => {
@@ -127,15 +127,10 @@ test('caminos, simulación y recorrido familiar', () => {
   assert.equal(d.querySelectorAll('#q .tab3').length,3);
   for (let i=0;i<3;i++) click('#q .tab3',i);
   click('#q [data-v="2"]'); click('#q #wi'); click('#q [data-r]'); click('#q #n');
-  click('#q #fa'); click('#q [data-s]'); click('#q #n');
-  for (let i=0;i<3;i++) click('#q [data-f]',i);
-  click('#q #n'); click('#q [data-d]'); click('#q [data-a]'); click('#q #n');
-  click('#q .opt'); click('#q #n');
-  assert.match(d.querySelector('#q').textContent,/hoja|caminos/i);
-  click('#q #mp'); click('#q #c');
-  while (d.querySelector('#q .opt')) click('#q .opt',2);
-  click('#q #fa'); click('#q #so');
-  assert.match(d.querySelector('#q').textContent,/hoja|caminos/i);
+  click('#q #fa');
+  assert.match(d.querySelector('#q').textContent,/familia/i); assert.equal(d.querySelectorAll('#q input').length,0,'la familia no llena nada');
+  click('#q #bk'); assert.equal(d.querySelectorAll('#q .tab3').length,3);
+  click('#q #mp'); assert.equal(d.querySelectorAll('#q .isle').length,8);
 });
 
 test('perfiles disponibles llegan a tres caminos', () => {

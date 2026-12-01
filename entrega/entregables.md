@@ -23,13 +23,13 @@ Formulario en «Mi equipo»; lo puede completar cualquiera del equipo. **Cierra 
 Describe el prototipo terminado; ajustar a lo que realmente funcione.
 
 <!-- idea -->
-A los 16 años se elige carrera con poca información, presión en casa y test que no explican sus resultados. Una lista dice qué se estudia, no cómo se vive. VOCA es un juego 3D con un agente de IA para jóvenes de 4.° y 5.° de secundaria y sus familias. No pregunta «¿qué quieres ser?», sino «¿qué problema te gustaría resolver?».
+A los 16 años se elige carrera con poca información y con test que no explican. Una lista dice qué se estudia, pero no cómo se trabaja. VOCA es un juego 3D con un agente de IA para jóvenes de 4.° y 5.° de secundaria y sus familias: antes de elegir, pruebas.
 
-Creas tu avatar y visitas ocho islas, una por carrera de muestra, con 24 casos ficticios. Escuchas a las personas, investigas, llevas una reunión, argumentas y buscas un acuerdo. Después confirmas tú mismo qué te interesó: jugar algo no significa que te guste.
+Creas tu personaje, cuentas qué te gusta y visitas ocho islas. Cada isla es una carrera, con tres problemas ficticios de una comunidad. En cada uno entiendes qué pasa, haces una tarea del oficio (medir la temperatura, revisar una mototaxi, defender un caso en un mini juicio) y cierras con un acuerdo. Luego marcas lo que de verdad te gustó.
 
-El código cruza lo confirmado con la base y presenta al menos tres caminos, con requisitos, duración, costo referencial y salidas tomados de la base. Cada uno explica por qué aparece y qué podría no calzar. Si no hay coincidencias, los completa y los marca «para explorar».
+El código cruza eso con la base y muestra al menos tres carreras o programas técnicos, con requisitos, duración, costo referencial y salidas tomados de la base. Cada opción explica por qué aparece y en qué fijarse. Si no hay coincidencias, se completan y se marcan «para explorar».
 
-Eko, el agente, conversa y usa herramientas: consulta la ficha, busca carreras por interés, compara caminos y prepara preguntas para alguien que ejerce. Muestra qué consultó y un verificador revisa su respuesta antes de enseñarla. Ante una señal de crisis, deja de orientar y responde con cuidado.
+Eko, el agente, conversa y usa herramientas: consulta la ficha, busca por interés, compara carreras y prepara preguntas para alguien que trabaja en eso. Muestra qué consultó y un verificador revisa su respuesta. Ante una señal de crisis deja de orientar y responde con cuidado.
 
-Al final, «Conversarlo en casa» ayuda a la familia a comparar y acordar un siguiente paso. Funciona en celular, sin 3D y sin IA. VOCA orienta; el joven decide.
+Al final hay un plan claro para mostrar en casa, que se copia, comparte o imprime. Funciona en celular, sin 3D y sin IA. VOCA orienta; el joven decide.
 <!-- /idea -->

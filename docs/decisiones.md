@@ -51,3 +51,7 @@
 
 ## 2026-11-29 · Más mundos
 - El equipo decidió avanzar todas las islas. El motor admite cualquier cantidad (`isla.json` + `mundos.js`); los textos nacen como borrador y los perfecciona Loribel. Una isla se publica solo si se jugó completa.
+
+## 2026-12-01 · Más simple
+- Se quita el turno de la familia (adivinar, comparar, firmar): confundía. Queda un plan de lectura para conversar en casa.
+- Cada caso pasa de tres decisiones a entender, practicar y acordar. Las preguntas `revisar` y las opciones de `salidas.json` quedan en los textos, pero ya no se muestran.

@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VOCA</title>
-<meta name="description" content="Un mundo para vivir profesiones, conocer tu voz y conversar tus caminos.">
+<meta name="description" content="Un juego para probar ocho carreras y descubrir qué estudiar al terminar el colegio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232563ff%27/%3E%3Ccircle cx=%2712%27 cy=%2715%27 r=%273%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2720%27 cy=%2715%27 r=%273%27 fill=%27%23fff%27/%3E%3Cpath d=%27M11 21q5 4 10 0%27 stroke=%27%23fff%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/css/voca.css">
 <link rel="stylesheet" href="/css/resultados.css">
+<link rel="stylesheet" href="/css/practicas-a.css">
 </head>
 <body>
 <canvas id="gl" tabindex="0" aria-label="Mundo tridimensional. Todo se puede hacer con los botones."></canvas>
-<div class="top"><span class="brand">VOCA</span><span id="bd" hidden></span><span class="tg"><button class="pill" id="bCam" hidden>Mis caminos</button><button class="pill" id="bPat" hidden>Mi patrón</button><button class="pill" id="bMap" hidden>Mapa</button><button class="pill" id="bVoz" aria-pressed="true" aria-label="Voz automática"><i>Voz sí</i></button><button class="pill" id="bSnd" aria-pressed="true" aria-label="Sonidos del juego">♪</button><button class="pill" id="bSrc" aria-label="Fuentes"><i>Fuentes</i></button></span></div>
+<div class="top"><span class="brand">VOCA</span><span id="bd" hidden></span><span class="tg"><button class="pill" id="bCam" hidden>Mis carreras</button><button class="pill" id="bPat" hidden>Mi patrón</button><button class="pill" id="bMap" hidden>Mapa</button><button class="pill" id="bVoz" aria-pressed="true" aria-label="Voz automática"><i>Voz sí</i></button><button class="pill" id="bSnd" aria-pressed="true" aria-label="Sonidos del juego">♪</button><button class="pill" id="bSrc" aria-label="Fuentes"><i>Fuentes</i></button></span></div>
 <div id="cut"></div><button id="nud" hidden></button><div id="pins"></div><div id="bubs"></div><div id="toast" role="status" hidden></div>
 <button id="eko" aria-label="Conversar con Eko" hidden></button>
 <section id="q" aria-live="polite"></section>
@@ -35,6 +36,10 @@
 <script src="/js/isla-tecnologia.js"></script>
 <script src="/js/mundo.js"></script>
 <script src="/js/escenas.js"></script>
+<script src="/js/practicas.js"></script>
+<script src="/js/practicas-arte.js"></script>
+<script src="/js/practicas-a.js"></script>
+<script src="/js/practicas-b.js"></script>
 <script src="/js/voz.js"></script>
 <script src="/js/chat.js"></script>
 <script src="/js/pantallas.js"></script>

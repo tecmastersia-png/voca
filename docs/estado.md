@@ -9,7 +9,7 @@ https://voca.crm-ia.org (con contraseña). Guardar en GitHub no actualiza la web
 - Ocho islas jugables, 24 casos, cinco tipos de escena.
 - Preguntas con íconos, tres caminos visuales, ¿y si…?, recorrido familiar y hoja.
 - Eko con IA (Groq): consulta fichas, compara caminos, prepara preguntas, muestra qué consultó y una mini ficha exacta; verificador y pausa de cuidado. Voz: solo la del navegador.
-- 77 pruebas con la data del reto. Candado contra claves.
+- 79 pruebas con la data del reto. Candado contra claves.
 - Borrador de láminas, guion y pitch en `entrega/`.
 
 ## Mundos
@@ -49,3 +49,10 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - `app/pruebas/extremo.test.mjs` juega los 24 casos de las ocho islas tres veces, con decisiones distintas, más caminos, familia, Eko y perfiles (sin 3D).
 - La cámara evita objetos delante. Los finales ya no atribuyen al joven acciones que no eligió (pedido 1 de la lista anterior, resuelto como borrador; Loribel puede mejorarlos).
 - Falta: celular real, lector de pantalla real y validación con jóvenes.
+
+## 1-dic: contexto, práctica y familia (pedidos de Loribel por WhatsApp, 30-nov)
+- «¿Qué espera tu familia?», «¿A ti qué te preocupa?» y «Explora estas carreras»: hechos. La pregunta extra queda sola, sin explicación.
+- Cada caso: 1) entender el problema, 2) manos a la obra (tarea del oficio), 3) acuerdo. Las pistas salen una sola vez.
+- La familia ya no llena nada: recibe un plan que se lee, se copia, se comparte o se imprime.
+- La bienvenida y cada pantalla explican el juego a quien nunca oyó de VOCA. «Caminos» ahora se dice «carreras».
+- Prácticas en `app/contenido/<isla>/practicas.json` (título, instrucción y resultado se pueden pulir).

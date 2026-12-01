@@ -1,0 +1,139 @@
+{
+ "feria": {
+  "tipo": "mover",
+  "dibujo": "feria",
+  "titulo": "Ordena la feria",
+  "instruccion": "Toca un puesto y luego su lugar. Cuando estén bien ubicados, la gente podrá caminar.",
+  "resultado": "La feria se recorre sin choques y todos tienen lugar.",
+  "fichas": [
+   {
+    "n": "Puesto de jugos",
+    "ico": "puestoc",
+    "va": 0,
+    "pista": "Vende más donde la gente recién llega.",
+    "bien": "En la entrada atrae a todos."
+   },
+   {
+    "n": "Flores de siempre",
+    "ico": "flor",
+    "va": 1,
+    "pista": "Sus clientes la buscan en el centro.",
+    "bien": "Conserva su lugar conocido."
+   },
+   {
+    "n": "Ropa con probador",
+    "ico": "caja",
+    "va": 2,
+    "pista": "Necesita espacio y calma.",
+    "bien": "Aquí nadie se apura."
+   },
+   {
+    "n": "Música en vivo",
+    "ico": "musica",
+    "va": 3,
+    "pista": "Junta gente: lejos del pasillo.",
+    "bien": "La gente se queda sin tapar el paso."
+   }
+  ],
+  "sitios": [
+   {
+    "n": "Entrada",
+    "d": "Pasa mucha gente"
+   },
+   {
+    "n": "Centro",
+    "d": "Lugar conocido"
+   },
+   {
+    "n": "Esquina",
+    "d": "Amplia y tranquila"
+   },
+   {
+    "n": "Plazuela",
+    "d": "Fuera del pasillo"
+   }
+  ]
+ },
+ "pedidos": {
+  "tipo": "mover",
+  "dibujo": "faja",
+  "titulo": "Despacha los pedidos",
+  "instruccion": "Lee cada caja, tócala y luego toca el destino correcto. Cuidado con las parecidas.",
+  "resultado": "Cada caja salió hacia quien la espera.",
+  "fichas": [
+   {
+    "n": "12 mochilas azules",
+    "ico": "mochila",
+    "va": 0,
+    "pista": "Son muchas y del mismo color: ¿quién las usa juntas?",
+    "bien": "Al colegio."
+   },
+   {
+    "n": "1 mochila con nombre",
+    "ico": "mochila",
+    "va": 2,
+    "pista": "Es un regalo para una sola persona.",
+    "bien": "A la casa."
+   },
+   {
+    "n": "5 mochilas surtidas",
+    "ico": "caja",
+    "va": 1,
+    "pista": "Varias distintas para exhibir.",
+    "bien": "A la tienda."
+   }
+  ],
+  "sitios": [
+   {
+    "n": "Colegio",
+    "d": "12 iguales"
+   },
+   {
+    "n": "Tienda",
+    "d": "Variedad"
+   },
+   {
+    "n": "Casa",
+    "d": "Un regalo"
+   }
+  ]
+ },
+ "socios": {
+  "tipo": "graduar",
+  "dibujo": "balance",
+  "titulo": "Reparte el presupuesto",
+  "instruccion": "Hay 10 monedas para el mes. Mueve las palancas hasta que las tres personas queden conformes.",
+  "resultado": "Repartiste las 10 monedas y las tres quedaron conformes.",
+  "boton": "Proponer reparto",
+  "total": 10,
+  "palancas": [
+   {
+    "n": "Ideas nuevas",
+    "empieza": 1,
+    "max": 10,
+    "de": 3,
+    "a": 5,
+    "poco": "La socia que crea se queda sin nada para probar.",
+    "mucho": "Es mucho para ideas: falta para lo demás."
+   },
+   {
+    "n": "Ahorro",
+    "empieza": 8,
+    "max": 10,
+    "de": 3,
+    "a": 5,
+    "poco": "La socia de los números teme quedarse sin reserva.",
+    "mucho": "Guardar tanto frena al negocio."
+   },
+   {
+    "n": "Ayudante",
+    "empieza": 0,
+    "max": 10,
+    "de": 1,
+    "a": 3,
+    "poco": "La ayudante también necesita su parte.",
+    "mucho": "Alcanza con un poco menos aquí."
+   }
+  ]
+ }
+}

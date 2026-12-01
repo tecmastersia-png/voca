@@ -1,0 +1,141 @@
+{
+ "cocina": {
+  "tipo": "tiempos",
+  "dibujo": "cocina",
+  "titulo": "Coordina la cocina",
+  "instruccion": "Enciende la cocina y saca cada olla cuando su línea llegue a la zona verde. Cada una va a su ritmo.",
+  "resultado": "Las tres preparaciones salieron en su punto.",
+  "ollas": [
+   {
+    "n": "sopa",
+    "vel": 0.011
+   },
+   {
+    "n": "guiso",
+    "vel": 0.008
+   },
+   {
+    "n": "verduras",
+    "vel": 0.015
+   }
+  ]
+ },
+ "carta": {
+  "tipo": "componer",
+  "dibujo": "plato",
+  "titulo": "Monta el plato",
+  "instruccion": "La abuela quiere su guiso; el hijo, algo nuevo. Arma un plato que cuente las dos ideas y sírvelo.",
+  "resultado": "El plato cuenta la historia de la familia.",
+  "boton": "Servir",
+  "grupos": [
+   {
+    "n": "Base",
+    "op": [
+     "Arroz",
+     "Pastel de papa",
+     "Puré"
+    ]
+   },
+   {
+    "n": "Salsa",
+    "op": [
+     "Guiso familiar",
+     "Ají amarillo",
+     "Caramelo"
+    ],
+    "empieza": 2
+   },
+   {
+    "n": "Toque final",
+    "op": [
+     "Hierbas y flor",
+     "Crocante",
+     "Nada"
+    ],
+    "empieza": 2
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      1,
+      [
+       0
+      ]
+     ]
+    ],
+    "dice": "La abuela no reconoce su sabor en el plato."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "dice": "Al hijo le falta algo nuevo arriba."
+   }
+  ]
+ },
+ "sobras": {
+  "tipo": "mover",
+  "titulo": "Aprovecha los ingredientes",
+  "instruccion": "Toca cada ingrediente y llévalo a su lugar: usar hoy, guardar o compost para el huerto.",
+  "resultado": "Casi nada se botó y el huerto ganó compost.",
+  "fichas": [
+   {
+    "n": "Tomate maduro",
+    "ico": "tomate",
+    "va": 0,
+    "pista": "Está en su mejor momento.",
+    "bien": "Hoy va en la salsa."
+   },
+   {
+    "n": "Plátano con manchas",
+    "ico": "platano",
+    "va": 0,
+    "pista": "Muy dulce: ideal para un postre de hoy.",
+    "bien": "Hoy se vuelve postre."
+   },
+   {
+    "n": "Arroz sin cocinar",
+    "ico": "arroz",
+    "va": 1,
+    "pista": "Está seco y cerrado.",
+    "bien": "Se guarda en su envase."
+   },
+   {
+    "n": "Zanahoria fresca",
+    "ico": "zanahoria",
+    "va": 1,
+    "pista": "Aún puede esperar.",
+    "bien": "Se guarda para mañana."
+   },
+   {
+    "n": "Cáscaras",
+    "ico": "cascara",
+    "va": 2,
+    "pista": "No se comen, pero sirven a la tierra.",
+    "bien": "Al compost del huerto."
+   }
+  ],
+  "sitios": [
+   {
+    "n": "Usar hoy",
+    "d": ""
+   },
+   {
+    "n": "Guardar",
+    "d": ""
+   },
+   {
+    "n": "Compost",
+    "d": ""
+   }
+  ]
+ }
+}

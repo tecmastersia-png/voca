@@ -10,7 +10,7 @@ function bub(o,txt,click,ms,cls){if(!ok)return null;const e=document.createEleme
 function rm(b){const i=BB.indexOf(b);if(i>=0)BB.splice(i,1);if(b)b.el.remove()}
 function clearB(){BB.splice(0).forEach(b=>b.el.remove())}
 function emote(n,c){return bub(n,c,null,1400,'em')}
-const BI={esc:'<path d="M7 11a5 5 0 0 1 10 0c0 3-3 3.500-3 6a2.500 2.500 0 0 1-5 0M10 11a2 2 0 0 1 4 0"/>',inv:'<circle cx="10.500" cy="10.500" r="5.500"/><path d="M15 15l5 5"/>',dia:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-6 10-6 10 0M11 19c0-6 10-6 10 0"/>',arg:'<path d="M4 10v4h3l8 4V6l-8 4zM18 9.500a4 4 0 0 1 0 5"/>',reg:'<path d="M5 4h10v16H5zM8 9h4M8 13h4M15 15l5-6"/>'};
+const BI={esc:'<path d="M7 11a5 5 0 0 1 10 0c0 3-3 3.500-3 6a2.500 2.500 0 0 1-5 0M10 11a2 2 0 0 1 4 0"/>',inv:'<circle cx="10.500" cy="10.500" r="5.500"/><path d="M15 15l5 5"/>',dia:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-6 10-6 10 0M11 19c0-6 10-6 10 0"/>',pra:'<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 2-2-2z"/>',reg:'<path d="M5 4h10v16H5zM8 9h4M8 13h4M15 15l5-6"/>'};
 function badges(){$('#bd').innerHTML=Object.keys(TAG).map(k=>'<span class="'+(S.badges[k]?'y':'')+'" title="'+TAG[k]+'" aria-label="'+TAG[k]+(S.badges[k]?': vivido':': por vivir')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+BI[k]+'</svg></span>').join('')}
 /* actores */
 const cast=()=>S.p&&ok?npcs[S.p.id]:[];
@@ -62,7 +62,7 @@ function stage(o){S.scene='stage';S.st=Object.assign({t0:tnow,dist:8,h:4.2,ang:0
 function put(room,seats,av){const R0=ROOM[room];cast().forEach((n,i)=>{const s=seats[i];n.position.set(R0[0]+s[0],.09,R0[1]+s[1]);n.userData.goto=null;n.userData.look=null;n.rotation.y=Math.atan2(-s[0],-s[1])});avatar.position.set(R0[0]+av[0],.06,R0[1]+av[1])}
 function outro(x,done){gen++;S.badges[x[1]]=1;badges();sfx('warm');el({tag:'Lo que pasó',t:esc(fill(x[2])),p:esc(S.note||''),eko:1,body:'<div class="row act"><button class="main" id="n">Seguir</button></div>'});on('#n',()=>{clearB();const b=S.st&&S.st.room;const f=()=>{S.st=null;goHome();done()};b?cut(f):f()})}
 const HINT=EKO.por_escena;
-const mini=(tag,tt,body,read)=>{S.ctx='Problema: '+S.p.s+' Misión: '+S.p.mi+'. Escena: '+tag+'. '+tt;el({tag,t:tt,body,read,eko:1,hint:HINT[tag]});const s=document.createElement('button');s.className='chip';s.id='sk';s.textContent='Saltar';$('#sp').before(s)};
+const mini=(tag,tt,body,read)=>{S.ctx='Problema: '+S.p.s+' Misión: '+S.p.mi+'. Escena: '+tag+'. '+tt;el({tag:(tag==='Acuerdo'?'Paso 3 de 3 · ':S.k===0?'Paso 1 de 3 · ':'')+tag,t:tt,body,read,eko:1,hint:HINT[tag]});const s=document.createElement('button');s.className='chip';s.id='sk';s.textContent='Saltar';$('#sp').before(s)};
 function play(x,done){closeChat();clearB();const k=x[1];({esc:pEsc,inv:pInv,dia:pDia,arg:pArg,reg:pReg})[k](x,done)}
 function skip(x,done){on('#sk',()=>{clearB();outro(x,done)})}
 /* Escuchar: eliges a quién oír, solo dos */
@@ -97,7 +97,7 @@ function pArg(x,done){const D=SC[S.p.id],N=cast(),own=(S.clues[S.p.id]||[]).slic
   cut(()=>{put('sala',[[-2.5,1.1],[-1.5,1.1],[2.7,1.1]],[0,-.95]);const L=new THREE.Vector3(ROOM.sala[0],0,ROOM.sala[1]+.1);N.forEach(n=>n.userData.look=avatar.position);stage({room:1,look:L,dist:8.2,h:3.7,ang:.3,ty:1.2,mf:1.7});S.st.look=L;show()})}
 /* Crear acuerdos: armar el documento y firmarlo */
 function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];
-  const show=()=>{mini('Acuerdo','Arma el acuerdo con ellos.','<div class="doc">'+D.a.map((a,i)=>'<div><b>'+a[0]+'</b>'+a[1].map((o,j)=>'<button class="chip" data-a="'+i+'" data-j="'+j+'" aria-pressed="'+(pk[i]===j)+'">'+o+'</button>').join('')+'</div>').join('')+'</div><div class="row act"><button class="main" id="go" '+(pk.includes(-1)?'disabled':'')+'>Pedir firmas</button></div>');
+  const show=()=>{mini('Acuerdo','Lleguen a un acuerdo','<p>Elige una opción en cada tema y pide sus firmas.</p><div class="doc">'+D.a.map((a,i)=>'<div><b>'+a[0]+'</b>'+a[1].map((o,j)=>'<button class="chip" data-a="'+i+'" data-j="'+j+'" aria-pressed="'+(pk[i]===j)+'">'+o+'</button>').join('')+'</div>').join('')+'</div><div class="row act"><button class="main" id="go" '+(pk.includes(-1)?'disabled':'')+'>Pedir firmas</button></div>');
     on('[data-a]',b=>{const i=+b.dataset.a;pk[i]=+b.dataset.j;sfx('pop');if(ok){const n=N[(i+pk[i])%3];clearB();n.userData.talk=tnow+1;emote(n,pk[i]?'?':'!')}Q.querySelectorAll('[data-a]').forEach(q=>q.setAttribute('aria-pressed',pk[+q.dataset.a]===+q.dataset.j));$('#go').disabled=pk.includes(-1)});on('#go',sign);skip(x,done)};
   const sign=()=>{S.note='Acuerdo firmado: '+D.a.map((a,i)=>a[0].toLowerCase()+', '+a[1][pk[i]].toLowerCase()).join('; ')+'.';el({tag:'Acuerdo',t:D.a.map((a,i)=>a[1][pk[i]]).join(' · '),p:'Están firmando. Si alguien no cumple, vuelven a reunirse.',eko:1});if(ok){clearB();N.forEach((n,i)=>later(()=>{sfx('stamp');n.userData.talk=tnow+1;bub(n,'Firmo')},500+i*800))}later(()=>{if(ok){clearB();confetti(ROOM.com[0],2.4,0)}outro(x,done)},3400)};
   if(!ok)return show();
@@ -106,4 +106,4 @@ function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];
 function triumph(){const p=S.p,D=SC[p.id];S.solved[p.id]=1;delete S.pendientes[p.id];
   if(ok){const N=cast(),at=islaActiva==='social'?{losa:[-8,3.2],cel:[6.4,3.6],agua:[-6.2,-6]}[p.id]:p.at;worldState();const antes=islaActiva==='social'?fx.b4:taller.antes,despues=islaActiva==='social'?fx.af:taller.despues;antes[p.id].visible=true;despues[p.id].visible=false;stage({look:new THREE.Vector3(at[0],0,at[1]),dist:11,h:6.4,ang:bestAngle([{x:at[0],z:at[1]}],at[0],at[1],p.cam,11,6.4,N),skip:N,ty:1});N.forEach(n=>n.userData.look=avatar.position);
     later(()=>{worldState();confetti(at[0],2.5,at[1]);sfx('win');N.forEach((n,i)=>{n.userData.talk=tnow+3;later(()=>emote(n,'♥'),i*250)})},900)}
-  const fin=p.fin[S.path.id];el({tag:D.w,t:fin,eko:1,body:'<ul class="lst">'+S.case.map(c=>'<li><b>'+c[0]+':</b> '+esc(c[1])+'. '+esc(c[2])+'</li>').join('')+'</ul><div class="row act"><button class="main" id="n">Seguir</button></div>',read:S.case.map(c=>c[0]+': '+c[1]).join('. ')});on('#n',()=>{clearB();feel()})}
+  const fin=p.fin[S.path.id];el({tag:'Caso resuelto · '+D.w,t:fin,eko:1,body:'<ul class="lst">'+S.case.map(c=>'<li><b>'+c[0]+':</b> '+esc(c[1])+'. '+esc(c[2])+'</li>').join('')+'</ul><div class="row act"><button class="main" id="n">Seguir</button></div>',read:S.case.map(c=>c[0]+': '+c[1]).join('. ')});on('#n',()=>{clearB();feel()})}

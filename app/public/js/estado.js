@@ -13,7 +13,7 @@ function activarDatos(id){
 function guardarDatos(){for(const k of ['badges','clues','log','solved','feel','dis','vis','pendientes'])progreso[islaActiva][k]=S[k]}
 function posicionesIsla(id){const isla=ISLAS[id];isla.PROB.forEach(p=>Object.assign(p,{at:isla.POS[p.id].at,cam:isla.POS[p.id].cam}));Object.keys(isla.SCX).forEach(k=>isla.SCX[k].c=isla.SCX[k].pt.map((x,i)=>[x,...isla.POS[k].pistas[i]]))}
 Object.keys(ISLAS).forEach(posicionesIsla);
-const TAG={esc:'Escuchar',inv:'Investigar',dia:'Juntar a las partes',arg:'Argumentar',reg:'Crear acuerdos'};
+const TAG={esc:'Escuchar',inv:'Investigar',dia:'Juntar a las partes',pra:'Practicar',reg:'Crear acuerdos'};
 const PREP=EKO.respuestas_sin_ia;
 const AREAS=[['Tecnología',0x4f7dff,0x8fd3c0,'tec'],['Ingeniería',0xff9d3d,0xf0cf8c,'ing'],['Salud',0x23b59a,0xa6e3bd,'sal'],['Negocios',0xf2b418,0xd9dd8a,'neg'],['Arte y diseño',0xff5f8f,0xf3bccb,'art'],['Industria',0x5a7896,0xb7cbbf,'ind'],['Servicios',0xff6d4a,0xf6c9a2,'ser']];
 const S={badges:{},clues:{},st:null,scene:'',skin:0xb9784f,hair:'rizos',hairC:0x1d1411,top:0x2f6bff,acc:'nada',chair:false,suit:null,p:null,client:0,path:null,k:0,pick:null,first:null,asked:false,log:[],solved:{},feel:{},topic:'',pos:null};

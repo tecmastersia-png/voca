@@ -1,0 +1,138 @@
+{
+ "biblioteca": {
+  "tipo": "ordenar",
+  "dibujo": "codigo",
+  "titulo": "Ordena el código de la app",
+  "instruccion": "Toca los bloques en el orden correcto para que la reserva del libro se guarde.",
+  "resultado": "El programa guardó la reserva sin caerse.",
+  "pasos": [
+   "Recibir el libro elegido",
+   "Ver si está libre",
+   "Guardar la reserva",
+   "Avisar a la persona"
+  ],
+  "mezcla": [
+   3,
+   1,
+   0,
+   2
+  ],
+  "pistas": [
+   "Primero el programa necesita saber qué libro quieren.",
+   "Antes de guardar, comprueba algo del libro.",
+   "Todavía no está guardada la reserva.",
+   "Avisa cuando ya esté todo guardado."
+  ]
+ },
+ "bodega": {
+  "tipo": "revisar",
+  "dibujo": "compra",
+  "titulo": "Encuentra el error del programa",
+  "instruccion": "El programa cobra dos veces. Toca cada paso para ver qué hace y encuentra el que sobra.",
+  "resultado": "Encontraste el paso que cobraba dos veces.",
+  "inicio": "Toca un paso para ejecutarlo.",
+  "partes": [
+   {
+    "n": "Leer",
+    "x": 60,
+    "y": 56,
+    "dice": "lee el producto. Correcto."
+   },
+   {
+    "n": "Sumar",
+    "x": 160,
+    "y": 56,
+    "dice": "suma el total. Correcto."
+   },
+   {
+    "n": "Cobrar",
+    "x": 260,
+    "y": 56,
+    "dice": "cobra una vez. Correcto."
+   },
+   {
+    "n": "Reintentar",
+    "x": 110,
+    "y": 148,
+    "dice": "vuelve a cobrar aunque ya se pagó.",
+    "falla": true
+   },
+   {
+    "n": "Boleta",
+    "x": 210,
+    "y": 148,
+    "dice": "imprime la boleta. Correcto."
+   }
+  ]
+ },
+ "colores": {
+  "tipo": "componer",
+  "dibujo": "botones",
+  "titulo": "Haz botones que todos distingan",
+  "instruccion": "Cambia color, forma y marca. Toca «Probar» para verlos como alguien que confunde colores.",
+  "resultado": "Los botones se distinguen sin depender solo del color.",
+  "boton": "Probar con otra vista",
+  "grupos": [
+   {
+    "n": "Colores",
+    "op": [
+     "Rojo y verde",
+     "Azul y naranja",
+     "Rojo y naranja"
+    ]
+   },
+   {
+    "n": "Forma",
+    "op": [
+     "Iguales",
+     "Cuadrado y triángulo",
+     "Círculo y triángulo"
+    ]
+   },
+   {
+    "n": "Marca",
+    "op": [
+     "Sin marca",
+     "Visto y equis",
+     "La misma línea"
+    ]
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "dice": "Con esta vista los dos colores se parecen. Busca un par más distinto."
+   },
+   {
+    "si": [
+     [
+      1,
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "dice": "El color ayuda, pero si falla, ¿cómo se distinguen? Cambia la forma."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       1
+      ]
+     ]
+    ],
+    "dice": "Casi. Agrega una marca que diga cuál es sí y cuál es no."
+   }
+  ]
+ }
+}

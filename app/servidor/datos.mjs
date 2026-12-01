@@ -65,7 +65,7 @@ export function cargarContenido(carpeta) {
   const islas = {};
   for (const n of fs.readdirSync(carpeta).filter(n => fs.existsSync(path.join(carpeta, n, 'isla.json')))) {
     const m = j(`${n}/isla.json`);
-    islas[n] = { ...m, casos: m.casos.map(id => j(`${n}/casos/${id}.json`)), salidas: j(`${n}/salidas.json`), orden_casos: m.casos, reunion: fs.existsSync(path.join(carpeta, n, 'reunion.json')) ? j(`${n}/reunion.json`) : null };
+    islas[n] = { ...m, casos: m.casos.map(id => j(`${n}/casos/${id}.json`)), salidas: j(`${n}/salidas.json`), orden_casos: m.casos, practicas: fs.existsSync(path.join(carpeta, n, 'practicas.json')) ? j(`${n}/practicas.json`) : {}, reunion: fs.existsSync(path.join(carpeta, n, 'reunion.json')) ? j(`${n}/reunion.json`) : null };
   }
   return { islas, eko: j('social/eko.json'), reunion: j('social/reunion.json') };
 }
@@ -86,13 +86,18 @@ export function paraJuego(contenido, carreras = []) {
     return { PROB, SCX, PATHS, area, carrera, carreraId: ficha?.id || null };
   };
   const ISLAS = {};
-  for (const [k, v] of Object.entries(contenido.islas).sort((a, b) => a[1].orden - b[1].orden)) ISLAS[k] = { ...crear(k, v.orden_casos, v.area, v.carrera), borrador: v.estado === 'borrador', sug: v.sugerencia || '', MV: v.reunion ? v.reunion.map(r => [r.texto, r.respuesta, r.sube]) : null };
+  for (const [k, v] of Object.entries(contenido.islas).sort((a, b) => a[1].orden - b[1].orden)) ISLAS[k] = { ...crear(k, v.orden_casos, v.area, v.carrera), borrador: v.estado === 'borrador', sug: v.sugerencia || '', PRACTICAS: v.practicas || {}, MV: v.reunion ? v.reunion.map(r => [r.texto, r.respuesta, r.sube]) : null };
   return { ISLAS, EKO: contenido.eko, MV: contenido.reunion.map(r => [r.texto, r.respuesta, r.sube]) };
 }
 export function revisarContenido(cont) {
   return Object.keys(cont.islas).flatMap(nombre => {
     const isla = cont.islas[nombre], salidas = isla.salidas;
     const errores = [];
+    for (const [id, q] of Object.entries(isla.practicas || {})) {
+      if (!isla.orden_casos.includes(id)) errores.push(`Práctica ${nombre}/${id}: el caso no existe.`);
+      for (const [k, m] of [['tipo', 20], ['titulo', 52], ['instruccion', 150], ['resultado', 90]]) if (typeof q[k] !== 'string' || !q[k].trim() || q[k].length > m) errores.push(`Práctica ${nombre}/${id}: ${k} falta o pasa de ${m} letras.`);
+      if (JSON.stringify(q).includes('<')) errores.push(`Práctica ${nombre}/${id}: no uses el signo <.`);
+    }
     if (!Array.isArray(salidas) || salidas.length !== 3) return [`Isla ${nombre}: debe haber tres salidas.`];
     if (new Set(salidas.map(s => s.id)).size !== 3 || salidas.some(s => !/^[a-z_]{3,30}$/.test(s.id ?? ''))) errores.push(`Isla ${nombre}: identificadores de salidas inválidos o repetidos.`);
     salidas.forEach((s, i) => {

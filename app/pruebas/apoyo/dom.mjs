@@ -34,6 +34,7 @@ export class Elemento {
   before(n) { if (!this.parentNode) return; n.remove(); const p = this.parentNode; n.parentNode = p; p.childNodes.splice(p.childNodes.indexOf(this),0,n); }
   contains(n) { return n === this || this.children.some(x => x.contains(n)); }
   addEventListener(t, f) { (this.handlers[t] ||= []).push(f); }
+  removeEventListener(t, f) { this.handlers[t] = (this.handlers[t] || []).filter(x => x !== f); }
   dispatchEvent(e) { e.target ||= this; e.currentTarget = this; e.preventDefault ||= () => { e.defaultPrevented = true; }; for (const f of this.handlers[e.type] || []) f(e); this['on'+e.type]?.(e); if (e.bubbles && this.parentNode) this.parentNode.dispatchEvent(e); return !e.defaultPrevented; }
   click() {
     if (this.disabled) return;

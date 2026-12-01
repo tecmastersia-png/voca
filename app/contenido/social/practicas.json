@@ -1,0 +1,200 @@
+{
+ "losa": {
+  "tipo": "juicio",
+  "titulo": "Participa en un mini juicio",
+  "instruccion": "Defiendes que se escuche a ambas partes. Ante cada frase, elige qué mostrar. La balanza debe quedar al centro.",
+  "resultado": "Mostraste pruebas y las dos partes fueron escuchadas.",
+  "parte": -0.8,
+  "turnos": [
+   {
+    "quien": "Vecina",
+    "habla": 1,
+    "dice": "Todas las noches hacen ruido y no duermo.",
+    "op": [
+     [
+      "Horario de ensayos",
+      "Dice qué días bailan",
+      true,
+      "Bien: el horario muestra que son tres noches, no todas."
+     ],
+     [
+      "Foto del grupo",
+      "Salen sonriendo",
+      false,
+      "La foto no dice nada sobre la hora. Busca algo que sí."
+     ]
+    ]
+   },
+   {
+    "quien": "Grupo de baile",
+    "habla": 2,
+    "dice": "No tenemos otro lugar donde ensayar.",
+    "op": [
+     [
+      "Interrumpir",
+      "Decir que no es cierto",
+      false,
+      "Interrumpir desordena la sala. Es mejor preguntar o probar."
+     ],
+     [
+      "Lista de espacios del barrio",
+      "Muestra qué hay libre",
+      true,
+      "Bien: ahora todos ven qué lugares hay de verdad."
+     ]
+    ]
+   },
+   {
+    "quien": "Jueza",
+    "habla": 0,
+    "dice": "¿Qué le pide a esta sala?",
+    "op": [
+     [
+      "Que pierdan ellos",
+      "Castigar a una parte",
+      false,
+      "Un juicio busca una salida justa, no una revancha."
+     ],
+     [
+      "Escuchar a ambas partes",
+      "Y buscar un horario posible",
+      true,
+      "Bien: pediste algo claro y justo."
+     ]
+    ]
+   }
+  ]
+ },
+ "cel": {
+  "tipo": "juicio",
+  "titulo": "Encuentra la contradicción",
+  "instruccion": "Es un mini juicio por un celular roto. Escucha a cada parte y presenta la prueba que aclara los hechos.",
+  "resultado": "Aclaraste cuándo se rompió el celular con pruebas.",
+  "parte": 0.8,
+  "turnos": [
+   {
+    "quien": "Tienda",
+    "habla": 2,
+    "dice": "Salió de aquí en perfecto estado.",
+    "op": [
+     [
+      "Foto al empacar",
+      "Se ve la caja golpeada",
+      true,
+      "Bien: la foto contradice lo que dijo la tienda."
+     ],
+     [
+      "Boleta de compra",
+      "Dice el precio",
+      false,
+      "La boleta prueba la compra, no el estado."
+     ]
+    ]
+   },
+   {
+    "quien": "Repartidor",
+    "habla": 1,
+    "dice": "Yo lo entregué a las cuatro.",
+    "op": [
+     [
+      "Un rumor",
+      "Dicen que llegó tarde",
+      false,
+      "Un rumor no es una prueba."
+     ],
+     [
+      "Mensaje de entrega",
+      "Con hora y foto",
+      true,
+      "Bien: el mensaje confirma la hora y la caja golpeada."
+     ]
+    ]
+   },
+   {
+    "quien": "Jueza",
+    "habla": 0,
+    "dice": "Resuma su caso en una frase.",
+    "op": [
+     [
+      "El golpe fue antes del reparto",
+      "Lo muestran foto y mensaje",
+      true,
+      "Bien: uniste los hechos con las pruebas."
+     ],
+     [
+      "Todos tienen la culpa",
+      "Sin explicar por qué",
+      false,
+      "Falta unir los hechos con las pruebas."
+     ]
+    ]
+   }
+  ]
+ },
+ "agua": {
+  "tipo": "juicio",
+  "titulo": "Presenta tu alegato",
+  "instruccion": "Hablas ante la jueza por el agua de la quebrada. Elige cómo seguir en cada momento y mantén la balanza al centro.",
+  "resultado": "Presentaste un alegato claro y con respeto.",
+  "parte": -0.7,
+  "turnos": [
+   {
+    "quien": "Jueza",
+    "habla": 0,
+    "dice": "Empiece. ¿Qué pasó?",
+    "op": [
+     [
+      "Desde mayo el agua baja turbia",
+      "Un hecho con fecha",
+      true,
+      "Bien: empezaste con un hecho claro."
+     ],
+     [
+      "El taller es malo",
+      "Una opinión",
+      false,
+      "Eso es una opinión. Empieza por lo que pasó."
+     ]
+    ]
+   },
+   {
+    "quien": "Taller",
+    "habla": 2,
+    "dice": "¡Nosotros no fuimos!",
+    "op": [
+     [
+      "Gritar más fuerte",
+      "Para que se escuche",
+      false,
+      "Así nadie entiende. Muestra algo que se pueda ver."
+     ],
+     [
+      "Muestras de tres puntos",
+      "Antes y después del taller",
+      true,
+      "Bien: las muestras ayudan a ver de dónde viene."
+     ]
+    ]
+   },
+   {
+    "quien": "Familias",
+    "habla": 1,
+    "dice": "¿Y quién la va a limpiar?",
+    "op": [
+     [
+      "Pedir un plan entre todos",
+      "Con fechas y responsables",
+      true,
+      "Bien: pediste algo que se puede cumplir."
+     ],
+     [
+      "No responder",
+      "Esperar a que termine",
+      false,
+      "Esa pregunta importa. Propón un siguiente paso."
+     ]
+    ]
+   }
+  ]
+ }
+}

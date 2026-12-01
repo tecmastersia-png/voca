@@ -6,31 +6,31 @@ Elegir qué estudiar es difícil cuando una lista de carreras dice poco sobre c�
 
 ## 0:30–1:00 · Propuesta
 
-En VOCA creas un avatar y entras a ocho islas, de Salud a Tecnología. En cada una vives una carrera de muestra en tres casos ficticios. Escuchas, investigas, tomas decisiones y ves sus consecuencias. Después confirmas qué intereses te representan: jugar una actividad no significa automáticamente que te guste.
+En VOCA cada isla es una carrera. Ayudas a alguien con un problema, haces una tarea del oficio y cierras con un acuerdo: mides la temperatura, revisas una mototaxi, defiendes un caso en un mini juicio. Después marcas lo que de verdad te gustó: jugar algo no significa que te guste.
 
 ## 1:00–2:20 · Demostración
 
 **Plan A: web en línea.** Abrir https://voca.crm-ia.org, comprobar acceso, conexión y respuesta de Eko, y usar un perfil ficticio.
 
-1. Mostrar el avatar, entrar al mapa y abrir un caso de Sociales. Elegir una persona y enseñar una decisión, una reunión o un acuerdo.
-2. Pasar a Salud o Ingeniería, mostrar cómo cambia el mundo y abrir un caso. Volver a los caminos y confirmar intereses.
-3. Enseñar los tres caminos y abrir el detalle: por qué aparece, duración, requisitos, salidas y qué podría no calzar. Las alternativas adicionales se identifican como «para explorar».
-4. Pedirle a Eko que compare dos caminos y luego preguntas para alguien que ejerce. Mostrar lo que consultó y la mini ficha que arma el código.
-5. Abrir «Conversarlo en casa»: la familia compara intereses y acuerda un paso con el joven.
+1. Mostrar la bienvenida y el mapa. Abrir un caso de Salud: entender el problema, hacer la tarea y cerrar con el acuerdo.
+2. Pasar a Sociales y mostrar el mini juicio. Ir a «Ver mis carreras» y marcar lo que gustó.
+3. Enseñar las tres carreras y abrir el detalle: por qué aparece, duración, requisitos, salidas y en qué fijarse. Las alternativas adicionales se identifican como «para explorar».
+4. Pedirle a Eko que compare dos carreras y luego preguntas para alguien que ejerce. Mostrar lo que consultó y la mini ficha que arma el código.
+5. Abrir «Ver mi plan»: el resumen que el joven muestra en casa, con preguntas para conversar. Nadie llena nada.
 
 **Plan B: local.** Preparar y ensayar la aplicación en el equipo de presentación con Node 22 o superior, siguiendo el README. Abrir `http://localhost:8790`; sin clave de IA, Eko responde con contenido preparado. Si el servicio de IA falla, cambiar al modo sin IA y explicarlo. Sin los CSV oficiales, el sistema muestra datos ficticios de ejemplo y lo indica. Mantener las capturas locales como último respaldo visual, identificándolas como capturas.
 
 ## 2:20–3:00 · Cómo funciona Eko
 
-El motor cruza lo confirmado con la base y presenta tres caminos. Si no hay suficientes coincidencias, añade opciones identificadas para explorar. Eko conversa y elige entre cuatro herramientas: ver la ficha, buscar carreras por interés, comparar caminos y preparar preguntas; el verificador filtra determinados datos sin respaldo y órdenes que deciden por el joven. Requisitos, duración, costo referencial y salidas proceden de la base por código. La IA conversa; el código ordena.
+El motor cruza lo confirmado con la base y presenta tres carreras. Si no hay suficientes coincidencias, añade opciones identificadas para explorar. Eko conversa y elige entre cuatro herramientas: ver la ficha, buscar carreras por interés, comparar carreras y preparar preguntas; el verificador filtra determinados datos sin respaldo y órdenes que deciden por el joven. Requisitos, duración, costo referencial y salidas proceden de la base por código. La IA conversa; el código ordena.
 
 ## 3:00–3:35 · Familia y cuidado
 
-El recorrido familiar permite compartir, comparar y acordar un siguiente paso. El prototipo no solicita nombre, DNI, colegio ni contacto, y no guarda respuestas. Con IA activa, se informa que el texto enviado a Eko va al proveedor. Si se detecta una señal de crisis contemplada, se responde con cuidado sin enviar ese mensaje.
+La familia recibe un plan claro para leer y conversar: tres carreras, costos, duración y preguntas. El prototipo no solicita nombre, DNI, colegio ni contacto, y no guarda respuestas. Con IA activa, se informa que el texto enviado a Eko va al proveedor. Si se detecta una señal de crisis contemplada, se responde con cuidado sin enviar ese mensaje.
 
 ## 3:35–4:00 · Estado y cierre
 
-Hoy hay ocho islas, 24 casos, y modos sin IA y sin 3D. Pasan 77 pruebas automáticas. Proponemos probar VOCA con colegios y en ferias de Manantial para ayudar a jóvenes y familias a explorar caminos; esa aplicación es una hipótesis por validar. El siguiente paso es probar el recorrido en un celular y validar los casos con profesionales del Perú. VOCA orienta; el joven decide.
+Hoy hay ocho islas, 24 casos, y modos sin IA y sin 3D. Pasan 79 pruebas automáticas. Proponemos probar VOCA con colegios y en ferias de Manantial para ayudar a jóvenes y familias a explorar caminos; esa aplicación es una hipótesis por validar. El siguiente paso es probar el recorrido en un celular y validar los casos con profesionales del Perú. VOCA orienta; el joven decide.
 
 ## Preguntas difíciles
 

@@ -1,0 +1,83 @@
+{
+ "campana": {
+  "tipo": "sostener",
+  "dibujo": "vacuna",
+  "titulo": "Aplica una vacuna con cuidado",
+  "instruccion": "Es una simulación. Mantén presionado el botón en cada paso, sin apurarte, hasta que se complete.",
+  "resultado": "Completaste los tres pasos con cuidado.",
+  "rondas": [
+   {
+    "pide": "Primero: limpia la zona.",
+    "boton": "Mantén para limpiar",
+    "hasta": true,
+    "bien": "Zona limpia."
+   },
+   {
+    "pide": "Ahora: presiona despacio y sin soltar.",
+    "boton": "Mantén para aplicar",
+    "hasta": true,
+    "vel": 0.012,
+    "bien": "Muy bien, con pulso firme."
+   },
+   {
+    "pide": "Por último: cubre con la vendita.",
+    "boton": "Mantén para poner la vendita",
+    "hasta": true,
+    "vel": 0.03,
+    "bien": "Listo. ¡Gracias por cuidar!"
+   }
+  ]
+ },
+ "recreo": {
+  "tipo": "sostener",
+  "dibujo": "termometro",
+  "titulo": "Mide la temperatura",
+  "instruccion": "Mantén presionado el termómetro con cada estudiante hasta que termine de medir.",
+  "resultado": "Mediste a tres estudiantes y cuidaste a quien lo necesitaba.",
+  "rondas": [
+   {
+    "pide": "Primera persona.",
+    "boton": "Mantén para medir",
+    "hasta": true,
+    "bien": "Todo bien: puede volver a jugar con sombra cerca."
+   },
+   {
+    "pide": "Segunda persona: dice que tiene mucho calor.",
+    "boton": "Mantén para medir",
+    "hasta": true,
+    "bien": "Está con calor: va a la sombra, toma agua y avisas al equipo."
+   },
+   {
+    "pide": "Tercera persona.",
+    "boton": "Mantén para medir",
+    "hasta": true,
+    "bien": "Todo bien: también toma agua."
+   }
+  ]
+ },
+ "turno": {
+  "tipo": "ordenar",
+  "dibujo": "turno",
+  "titulo": "Entrega el turno",
+  "instruccion": "Toca las tarjetas en el orden en que contarías el caso a quien entra, para que no se pierda nada.",
+  "resultado": "Entregaste el turno sin perder información.",
+  "pasos": [
+   "Quién es la persona",
+   "Qué le pasó hoy",
+   "Qué falta hacer",
+   "Confirmar que se entendió"
+  ],
+  "mezcla": [
+   2,
+   0,
+   3,
+   1
+  ],
+  "pistas": [
+   "Empieza por saber de quién hablas.",
+   "Después de saber quién es, cuenta qué pasó.",
+   "Antes de cerrar, di qué queda pendiente.",
+   "Al final, comprueba que se entendió."
+  ]
+ }
+}

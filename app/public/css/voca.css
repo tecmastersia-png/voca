@@ -76,7 +76,7 @@ button.bub{background:#ffc53d;min-height:44px;min-width:52px}button.bub:after{bo
 .cnt{font-weight:700;color:var(--violet)}
 @media(prefers-reduced-motion:reduce){.bub,#bd span.y{animation:none}}
 .pill i{font-style:normal}
-@media(max-width:819px){#bd{position:fixed;left:var(--gl);top:calc(62px + env(safe-area-inset-top,0px))}#bd span{width:26px;height:26px}#bd svg{width:15px;height:15px}body.talk #bd{display:none}.pill{padding:8px 11px;font-size:13px}.tg{gap:5px}.brand{font-size:18px}body.in .brand{display:none}.pill{white-space:nowrap}#bCam{font-size:0!important}#bCam:after{content:"Caminos";font-size:13px}#bSrc i{font-size:0}#bSrc i:after{content:"i";font-size:15px}#toast{top:calc(104px + env(safe-area-inset-top,0px))}}
+@media(max-width:819px){#bd{position:fixed;left:var(--gl);top:calc(62px + env(safe-area-inset-top,0px))}#bd span{width:26px;height:26px}#bd svg{width:15px;height:15px}body.talk #bd{display:none}.pill{padding:8px 11px;font-size:13px}.tg{gap:5px}.brand{font-size:18px}body.in .brand{display:none}.pill{white-space:nowrap}#bCam{font-size:0!important}#bCam:after{content:"Carreras";font-size:13px}#bSrc i{font-size:0}#bSrc i:after{content:"i";font-size:15px}#toast{top:calc(104px + env(safe-area-inset-top,0px))}}
 @media(min-width:820px){body.side #q{left:auto;right:26px;width:410px;max-height:calc(100% - 110px)}body.side #q .opts{grid-template-columns:1fr}body.side #eko{right:460px}body.side.talk #q{left:26px;right:404px;max-width:560px;width:auto}body.side #q .two{flex-direction:column}body.side #q .two>.row{flex:none}body.talk #q{left:26px;right:404px}body.talk #eko{visibility:hidden}#eko{bottom:26px;width:74px;height:74px;right:26px}#eko svg{width:54px;height:54px}}
 @media(max-width:819px){
   body.talk #eko{display:none}
@@ -145,3 +145,6 @@ body:has(#ejemplo) #q{bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 @media(max-width:819px) and (max-height:720px){#q{max-height:60%}body.tall #q{max-height:80%}body.res #q{max-height:62%}#q h1{font-size:19px}#q h1.big{font-size:23px}}
 @media(max-width:819px){.isle em{font-size:11px;padding:2px 7px;white-space:nowrap}#sk{padding:0 11px;font-size:13px;min-height:38px}}
 @media(max-width:819px){.doc>div>b{flex-basis:100%;width:100%}}
+
+.pasos{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 12px}.pasos li{flex:1;font-size:12px;font-weight:600;color:#6b7aa5;border-top:4px solid #dbe4fa;padding-top:4px}.pasos .f{border-color:#9db6ff;color:var(--soft)}.pasos .a{border-color:var(--blue);color:var(--ink);font-weight:700}
+.practica{margin:8px 0}.practica-aviso{min-height:22px;margin:4px 0;font-weight:600}.practica-aviso.ok{color:#0b6b4f}.pie{font-size:14px}

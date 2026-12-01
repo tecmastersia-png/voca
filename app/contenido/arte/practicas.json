@@ -1,0 +1,216 @@
+{
+ "panaderia": {
+  "tipo": "componer",
+  "dibujo": "letrero",
+  "titulo": "Diseña el letrero",
+  "instruccion": "Tu panadería se confunde con la de la izquierda. Cambia símbolo, color y letras, y mírala de lejos.",
+  "resultado": "El letrero se distingue y se lee de lejos.",
+  "boton": "Ver de lejos",
+  "grupos": [
+   {
+    "n": "Símbolo",
+    "op": [
+     "Pan",
+     "Estrella",
+     "Cesta"
+    ]
+   },
+   {
+    "n": "Color",
+    "op": [
+     "Ocre",
+     "Morado",
+     "Verde"
+    ]
+   },
+   {
+    "n": "Letras",
+    "op": [
+     "Finas",
+     "Medianas",
+     "Grandes"
+    ]
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      0,
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "dice": "El símbolo es igual al de la vecina. Prueba otro."
+   },
+   {
+    "si": [
+     [
+      1,
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "dice": "El color todavía se confunde con el de al lado."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       2
+      ]
+     ]
+    ],
+    "dice": "De lejos las letras casi no se ven."
+   }
+  ]
+ },
+ "cartel": {
+  "tipo": "componer",
+  "dibujo": "senal",
+  "titulo": "Diseña la señal de salida",
+  "instruccion": "La puerta está a la derecha. Elige flecha, colores y lugar, y prueba si la persona encuentra la salida.",
+  "resultado": "La persona encontró la salida a la primera.",
+  "boton": "Probar la señal",
+  "grupos": [
+   {
+    "n": "Flecha",
+    "op": [
+     "Derecha",
+     "Arriba",
+     "Izquierda"
+    ],
+    "empieza": 1
+   },
+   {
+    "n": "Colores",
+    "op": [
+     "Blanco y verde",
+     "Claro y claro",
+     "Dos amarillos"
+    ],
+    "empieza": 1
+   },
+   {
+    "n": "Lugar",
+    "op": [
+     "Altura de los ojos",
+     "Cerca del piso",
+     "En el techo"
+    ],
+    "empieza": 1
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ],
+    "dice": "La persona duda: la flecha no lleva a la puerta."
+   },
+   {
+    "si": [
+     [
+      1,
+      [
+       0
+      ]
+     ]
+    ],
+    "dice": "La flecha casi no se ve. Busca más contraste."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       0
+      ]
+     ]
+    ],
+    "dice": "La señal no está donde la gente mira."
+   }
+  ]
+ },
+ "mural": {
+  "tipo": "componer",
+  "dibujo": "mural",
+  "titulo": "Pinta el mural",
+  "instruccion": "Tres vecinos tienen una idea. Elige un dibujo para cada zona y mira si todos se ven en el mural.",
+  "resultado": "El mural cuenta algo de cada vecino.",
+  "boton": "Mostrar el mural",
+  "grupos": [
+   {
+    "n": "Vecina: «mi fiesta de siempre»",
+    "op": [
+     "Fiesta",
+     "Montañas",
+     "Vacío"
+    ],
+    "empieza": 2
+   },
+   {
+    "n": "Jóvenes: «que salga nuestra cara»",
+    "op": [
+     "Vacío",
+     "Retrato",
+     "Ondas"
+    ]
+   },
+   {
+    "n": "Dueño: «cuiden la pared»",
+    "op": [
+     "Grietas",
+     "Plantas",
+     "Vacío"
+    ],
+    "empieza": 2
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ],
+    "dice": "La vecina todavía no se ve en el mural."
+   },
+   {
+    "si": [
+     [
+      1,
+      [
+       1
+      ]
+     ]
+    ],
+    "dice": "A los jóvenes les falta su parte."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       1
+      ]
+     ]
+    ],
+    "dice": "El dueño pidió cuidar la pared."
+   }
+  ]
+ }
+}

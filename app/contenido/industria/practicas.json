@@ -1,0 +1,133 @@
+{
+ "mototaxi": {
+  "tipo": "revisar",
+  "dibujo": "mototaxi",
+  "titulo": "Revisa la mototaxi",
+  "instruccion": "Toca sus partes hasta encontrar por qué frena tarde. Luego mantén presionado el freno para comprobarlo.",
+  "resultado": "Encontraste la falla y comprobaste el freno.",
+  "inicio": "Toca una parte para revisarla.",
+  "partes": [
+   {
+    "n": "Faro",
+    "x": 52,
+    "y": 70,
+    "dice": "enciende bien."
+   },
+   {
+    "n": "Rueda",
+    "x": 58,
+    "y": 158,
+    "dice": "tiene aire y gira pareja."
+   },
+   {
+    "n": "Freno",
+    "x": 112,
+    "y": 136,
+    "dice": "responde, pero le llega poca fuerza."
+   },
+   {
+    "n": "Manguera",
+    "x": 166,
+    "y": 112,
+    "dice": "tiene una gota: está perdiendo líquido.",
+    "falla": true
+   },
+   {
+    "n": "Cadena",
+    "x": 206,
+    "y": 156,
+    "dice": "está tensa y limpia."
+   }
+  ],
+  "final": {
+   "boton": "Mantén presionado el freno",
+   "avisa": "El equipo cambió la manguera. Prueba el freno."
+  }
+ },
+ "bus": {
+  "tipo": "revisar",
+  "dibujo": "tablero",
+  "titulo": "Lee el tablero del bus",
+  "instruccion": "Conectaste el escáner. Toca cada reloj y encuentra la lectura que explica por qué el bus gasta más.",
+  "resultado": "Encontraste la lectura que explica el gasto.",
+  "inicio": "Toca un reloj para leerlo.",
+  "partes": [
+   {
+    "n": "Aceite",
+    "x": 52,
+    "y": 66,
+    "dice": "está en su rango."
+   },
+   {
+    "n": "Temperatura",
+    "x": 130,
+    "y": 66,
+    "dice": "está en su rango."
+   },
+   {
+    "n": "Paso de aire",
+    "x": 208,
+    "y": 66,
+    "dice": "fuera de rango: el filtro está tapado.",
+    "falla": true
+   },
+   {
+    "n": "Batería",
+    "x": 276,
+    "y": 66,
+    "dice": "está en su rango."
+   },
+   {
+    "n": "Motor",
+    "x": 160,
+    "y": 148,
+    "dice": "trabaja más de lo normal, pero no es la causa."
+   }
+  ]
+ },
+ "carga": {
+  "tipo": "revisar",
+  "dibujo": "circuito",
+  "titulo": "Mide el circuito",
+  "instruccion": "Toca cada punto con el medidor hasta hallar dónde se corta la energía. Luego separa la línea.",
+  "resultado": "Ubicaste el corte y el cargador volvió a encender.",
+  "inicio": "Toca un punto para medirlo.",
+  "partes": [
+   {
+    "n": "Entrada",
+    "x": 40,
+    "y": 104,
+    "dice": "llega energía."
+   },
+   {
+    "n": "Cable",
+    "x": 100,
+    "y": 104,
+    "dice": "pasa energía."
+   },
+   {
+    "n": "Caja",
+    "x": 160,
+    "y": 104,
+    "dice": "pasa energía."
+   },
+   {
+    "n": "Unión",
+    "x": 220,
+    "y": 104,
+    "dice": "aquí cae: otra línea está conectada.",
+    "falla": true
+   },
+   {
+    "n": "Cargador",
+    "x": 280,
+    "y": 104,
+    "dice": "no recibe energía, el corte está antes."
+   }
+  ],
+  "final": {
+   "boton": "Mantén para separar la línea",
+   "avisa": "Con una persona autorizada, separa la otra línea."
+  }
+ }
+}

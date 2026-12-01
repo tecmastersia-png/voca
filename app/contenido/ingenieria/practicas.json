@@ -1,0 +1,123 @@
+{
+ "puente": {
+  "tipo": "componer",
+  "dibujo": "puente",
+  "titulo": "Refuerza el puente",
+  "instruccion": "Elige vigas, apoyos y baranda. Toca «Probar» y mira si el carrito de prueba cruza.",
+  "resultado": "El puente de prueba resistió y es seguro para cruzar.",
+  "boton": "Probar con peso",
+  "grupos": [
+   {
+    "n": "Vigas",
+    "op": [
+     "Delgadas",
+     "Medianas",
+     "Gruesas"
+    ]
+   },
+   {
+    "n": "Apoyos",
+    "op": [
+     "Ninguno",
+     "Uno",
+     "Dos"
+    ]
+   },
+   {
+    "n": "Baranda",
+    "op": [
+     "Sin baranda",
+     "Con baranda",
+     "Solo cinta"
+    ]
+   }
+  ],
+  "reglas": [
+   {
+    "si": [
+     [
+      0,
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "dice": "Se dobla: las vigas son muy delgadas."
+   },
+   {
+    "si": [
+     [
+      1,
+      [
+       2
+      ]
+     ]
+    ],
+    "dice": "Se hunde en el medio. Le faltan apoyos."
+   },
+   {
+    "si": [
+     [
+      2,
+      [
+       1
+      ]
+     ]
+    ],
+    "dice": "Resiste, pero alguien podría caerse. Mira los bordes."
+   }
+  ]
+ },
+ "rampa": {
+  "tipo": "graduar",
+  "dibujo": "rampa",
+  "titulo": "Ajusta la rampa",
+  "instruccion": "Mueve las palancas hasta que la silla de ruedas suba cómoda y la rampa quepa en el espacio.",
+  "resultado": "La rampa es suave, cabe y tiene baranda.",
+  "boton": "Probar la subida",
+  "palancas": [
+   {
+    "n": "Largo de la rampa",
+    "empieza": 1,
+    "max": 10,
+    "de": 7,
+    "a": 9,
+    "poco": "Está muy empinada. Hazla más larga.",
+    "mucho": "Se sale hacia la pista. Acórtala un poco."
+   },
+   {
+    "n": "Baranda",
+    "empieza": 0,
+    "max": 5,
+    "de": 3,
+    "a": 5,
+    "poco": "Falta una baranda de dónde agarrarse.",
+    "mucho": ""
+   }
+  ]
+ },
+ "cancha": {
+  "tipo": "girar",
+  "titulo": "Lleva el agua al jardín",
+  "instruccion": "Toca cada canaleta para girarla hasta que el agua de la cancha llegue al jardín y no a la casa.",
+  "resultado": "El agua llega al jardín y la cancha queda seca.",
+  "mapa": "....rc.c.crc",
+  "giros": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   0,
+   2,
+   0,
+   0,
+   1,
+   1
+  ],
+  "entra": 4,
+  "sale": 7
+ }
+}

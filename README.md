@@ -1,16 +1,14 @@
-# VOCA: un mundo para vivir profesiones antes de elegir
+# VOCA: prueba una carrera antes de elegirla
 
-Orientador de IA para jóvenes de 15 a 17 años y sus familias. En lugar de responder un test, **juegas problemas de una profesión**, confirmas qué intereses son tuyos y recibes **tres caminos explicados** con requisitos, duración y salidas. **Orienta, no decide.**
+Un juego para jóvenes de 15 a 17 años y sus familias. En lugar de responder un test, **ayudas a alguien, haces una tarea del oficio** y recibes **tres carreras explicadas** con requisitos, duración y salidas. **Orienta, no decide.**
 
 HACK[CIS] UNI 2026 · Track IA & Educación · Reto de Manantial.
 
 ## El recorrido
-1. **Tu avatar** y cuatro preguntas de Eko, el robot acompañante (o uno de los diez perfiles ficticios del reto).
-2. **Una isla, tres problemas.** Eliges a quién atender y desde qué salida de la carrera: escuchas, investigas, medias, argumentas y firmas acuerdos. El barrio cambia con lo que haces.
-3. **¿Cuánto de esto es tuyo?** Jugar no significa que te guste: solo cuenta lo que confirmas.
-4. **Tres caminos** con por qué, duración, requisitos, salidas, pensión de referencia, lo que podría no calzar y qué averiguar.
-5. **¿Y si…?** Cambias algo y ves qué pasa.
-6. **Conversar en casa.** La familia adivina, compara y acuerdan un paso. Al final, una hoja imprimible.
+1. **Tú.** Creas tu personaje y respondes cuatro preguntas cortas de Eko, el robot guía (o usas uno de los diez perfiles ficticios del reto).
+2. **Juega.** Cada isla es una carrera con tres problemas. En cada uno: entiendes el problema, haces una tarea del oficio y cierras con un acuerdo. El lugar cambia con lo que haces.
+3. **Carreras.** Marcas lo que de verdad te gustó y ves tres opciones: por qué aparecen, duración, requisitos, salidas, pensión de referencia, en qué fijarte y qué averiguar. Puedes cambiar tus gustos y comparar.
+4. **Plan.** Un resumen para mostrar en casa: se lee, se copia, se comparte o se imprime. Nadie llena formularios.
 
 Se juegan ocho islas y 24 casos: Derecho, Mecatrónica Automotriz, Enfermería, Desarrollo de Software, Diseño Gráfico, Ingeniería Civil, Administración y Gastronomía. Los textos de las siete últimas son borrador.
 

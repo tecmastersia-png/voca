@@ -95,6 +95,10 @@
       "opciones": [
         "Que la app avise que está cargando",
         "Que un doble toque no la trabe"
+      ],
+      "detalles": [
+        "Aparece «Guardando…». La gente deja de tocar, pero la app sigue igual de rápida.",
+        "El segundo toque no crea otra reserva. Evita el error, pero no avisa que está cargando."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Con un salón",
         "Con dos salones a la vez"
+      ],
+      "detalles": [
+        "Treinta alumnos a la misma hora. Es fácil de organizar, pero hay poca carga.",
+        "Sesenta alumnos a la vez. Se parece más a exámenes, pero hay que coordinar."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Se anota en el cuaderno",
         "Se usa la copia de cada día"
+      ],
+      "detalles": [
+        "El bibliotecario anota nombre, libro y hora. Siempre funciona, pero hay que pasarlo después.",
+        "Se recupera lo guardado la noche anterior. Es rápido, pero se pierde lo de ese día."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "programacion": "El equipo arregló la causa y el código quedó más claro.",
     "soporte": "La gente sabe qué hacer y a quién avisar si algo falla.",
     "pruebas": "Se probó como lo usa la gente, no como debería usarse."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Se toca el botón y no cambia nada. La gente vuelve a tocar."
+    },
+    {
+      "dice": "El error no dice qué hacer. Nadie sabe si la reserva quedó guardada.",
+      "hoja": [
+        "!ERROR 0x3F",
+        "Aceptar"
+      ]
+    },
+    {
+      "dice": "En el cuaderno, las horas con más reservas son las mismas en que la app se cae."
+    }
+  ]
 }

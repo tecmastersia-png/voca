@@ -95,6 +95,10 @@
       "opciones": [
         "Con un giro y un descanso",
         "Recta y más larga"
+      ],
+      "detalles": [
+        "Ocupa poco fondo y permite descansar. Girar exige espacio.",
+        "Se sube sin girar. Ocupa parte de la vereda."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Arreglarla toda de una vez",
         "Arreglarla por partes"
+      ],
+      "detalles": [
+        "Dos días de obra. Queda lista de una vez, pero cierra el paso.",
+        "Siempre queda un lado abierto. Toma más días."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Con la joven en silla de ruedas",
         "Con ella y también con mayores"
+      ],
+      "detalles": [
+        "Ella sube y baja sola, y dice qué corregir.",
+        "Se ven más necesidades. Hay que organizar dos pruebas."
       ]
     }
   ],
@@ -117,5 +129,42 @@
     "obras": "La rampa tiene una pendiente cómoda y barandas.",
     "proyectos": "El proyecto se rehízo escuchando a quien la usa.",
     "supervision": "La medida se revisó con la joven antes de vaciar el cemento."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El primer escalón llega casi a la rodilla. Una silla no puede subirlo."
+    },
+    {
+      "dice": "La vereda está rota antes de la puerta. La silla se traba incluso sin escalones."
+    },
+    {
+      "dice": "El plano tiene puerta y escalera. Nadie dibujó una rampa, aunque al costado hay espacio libre.",
+      "plano": [
+        "..PP...",
+        ".EEEE..",
+        ".EEEE.L",
+        ".EEEE.L",
+        "......L",
+        "VVVVVVV"
+      ],
+      "leyenda": [
+        [
+          "P",
+          "Puerta"
+        ],
+        [
+          "E",
+          "Escalera"
+        ],
+        [
+          "L",
+          "Espacio libre"
+        ],
+        [
+          "V",
+          "Vereda"
+        ]
+      ]
+    }
+  ]
 }

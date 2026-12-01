@@ -149,7 +149,7 @@ function crearSim(D,api){
   Object.keys(ev).forEach(k=>gl.addEventListener(k,para,{capture:true,passive:false}));
   const tecla=e=>{const m={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(m&&!e.target.closest('input')){meta.az+=m[0];meta.el=Math.max(meta.elMin,Math.min(meta.elMax,meta.el+m[1]))}};
   addEventListener('keydown',tecla);
-  E.querySelector('[data-k=salir]').onclick=()=>api.salir();
+  E.querySelector('[data-k=salir]').onclick=()=>dialogo('¿Saltar este simulador?','Pasarás al siguiente paso del caso. Lo que hiciste aquí no se guarda.','Saltar','Seguir jugando',()=>api.salir());
   E.querySelector('[data-k=paso]').onclick=()=>{const a=!fin&&G.auto&&G.auto();if(a)a();else X.avisar('Mira qué está pasando; enseguida puedes seguir.')};
   X.enMano=()=>tom;
   X.paso1=()=>{const a=!fin&&G.auto&&G.auto();if(a)a();return !!a};

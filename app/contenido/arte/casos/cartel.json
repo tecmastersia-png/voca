@@ -95,6 +95,10 @@
       "opciones": [
         "Con una sola flecha grande",
         "Con una línea pintada en el piso"
+      ],
+      "detalles": [
+        "Una flecha en cada cruce. Se ve de lejos, pero se tapa si hay mucha gente.",
+        "Va del salón a la salida. Se sigue sin leer, pero hay que repintarla cada año."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "A la altura de los ojos",
         "Arriba y también cerca del piso"
+      ],
+      "detalles": [
+        "A un metro y medio. Se lee bien de pie; quien es más bajo puede no verla.",
+        "Dos carteles por cruce. Sirve con humo o gente, pero cuesta el doble."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Con un simulacro sin avisar",
         "Con los más pequeños del colegio"
+      ],
+      "detalles": [
+        "Muestra qué pasa de verdad. Puede asustar, así que los profesores sí lo saben antes.",
+        "Si ellos la entienden, sirve para casi todos. Falta probarlo con el colegio lleno."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "marca": "Todo el colegio usa el mismo sistema y se reconoce.",
     "digital": "El mapa del celular y las señales dicen lo mismo.",
     "ilustracion": "Los dibujos se entienden sin leer ni una palabra."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "En el mismo cruce, una flecha manda a la izquierda y otra a la derecha.",
+      "hoja": [
+        "Salida →",
+        "!← Salida"
+      ]
+    },
+    {
+      "dice": "Con la puerta abierta, el cartel queda tapado. Solo se ve con la puerta cerrada."
+    },
+    {
+      "dice": "Las huellas del piso van al patio trasero, pero la salida está adelante."
+    }
+  ]
 }

@@ -95,6 +95,10 @@
       "opciones": [
         "Cerrar el puente por completo",
         "Dejar pasar de a una persona"
+      ],
+      "detalles": [
+        "Nadie cruza hasta terminar. Es lo más seguro, pero el camino al colegio se alarga.",
+        "Una persona con casco cuida cada lado. Sigue abierto solo si la inspección lo permite."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Con una movilidad compartida",
         "En grupo, por el otro camino"
+      ],
+      "detalles": [
+        "Sale a la misma hora cada día. Llegan secos, pero hay que pagarla entre todos.",
+        "Salen juntos a las siete con un adulto. No cuesta, pero caminan más."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Después de cada lluvia fuerte",
         "Una vez al mes"
+      ],
+      "detalles": [
+        "Se mira la base al día siguiente. Se adapta al río, pero nadie sabe la fecha antes.",
+        "El primer sábado. Tiene fecha fija, aunque una lluvia puede llegar antes."
       ]
     }
   ],
@@ -117,5 +129,16 @@
     "obras": "La obra reforzó la base y puso barandas.",
     "proyectos": "El plan cuidó el río, el camino y el presupuesto.",
     "supervision": "Cada etapa se revisó y nadie cruzó antes de tiempo."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Un tablón está partido cerca del apoyo. Puede ceder con varias personas."
+    },
+    {
+      "dice": "El río se llevó tierra de la base. El apoyo quedó casi al aire."
+    },
+    {
+      "dice": "La marca muestra que el río ya subió hasta la base. Puede volver a pasar."
+    }
+  ]
 }

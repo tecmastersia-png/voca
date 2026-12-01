@@ -95,6 +95,10 @@
       "opciones": [
         "En un solo cuaderno",
         "En una lista en el celular"
+      ],
+      "detalles": [
+        "Queda en la mesa y nadie lo edita por error. No se ve desde la calle.",
+        "La ven todos al momento. Si alguien borra una fila, hay que notarlo."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Con un color por cliente",
         "Con el nombre de quien la espera"
+      ],
+      "detalles": [
+        "Se reconoce de un vistazo. Si hay muchos clientes, se acaban los colores.",
+        "No se confunde. Hay que escribirlo en cada caja."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "La persona que cose",
         "La persona que reparte"
+      ],
+      "detalles": [
+        "Conoce la mochila y ve fallas. Deja de coser unos minutos.",
+        "Compara la lista al cargar. No sabe si la costura está bien."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "gestion": "El taller decide mejor porque la información está en un lugar.",
     "emprendimiento": "La dueña volvió a tener tiempo para crear.",
     "operaciones": "El camino de cada pedido se entiende y se cumple."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Tres cajas iguales y ninguna tiene nombre. Quien reparte tiene que adivinar."
+    },
+    {
+      "dice": "El cuaderno y el chat dicen cosas distintas sobre el mismo pedido.",
+      "hoja": [
+        "Cuaderno: 2 azules",
+        "!Chat: 3 azules"
+      ]
+    },
+    {
+      "dice": "Los pedidos listos y los que faltan están juntos. Ahí se mezclan."
+    }
+  ]
 }

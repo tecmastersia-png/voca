@@ -95,6 +95,10 @@
       "opciones": [
         "Limpiar el canal que está tapado",
         "Abrir una zanja nueva"
+      ],
+      "detalles": [
+        "Cuatro horas con palas y sin gasto. Puede taparse otra vez.",
+        "Lleva más agua. Toma dos semanas y hay que cuidar que no apunte a la casa."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Al jardín de la esquina",
         "A un pozo que la absorbe"
+      ],
+      "detalles": [
+        "Riega las plantas y queda lejos de la casa. Con mucha lluvia se llena.",
+        "Guarda más agua. Hay que cavar y cubrirlo para que nadie caiga."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "El equipo, antes de cada torneo",
         "El barrio, por turnos"
+      ],
+      "detalles": [
+        "Treinta minutos antes de jugar. Si no hay torneo, nadie limpia.",
+        "Una familia cada semana. No depende del torneo, pero necesita una lista."
       ]
     }
   ],
@@ -117,5 +129,16 @@
     "obras": "La obra llevó el agua al jardín y no a la casa.",
     "proyectos": "El proyecto avanzó por etapas que se podían pagar.",
     "supervision": "El equipo comprobó el nivel en cada esquina antes de terminar."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El canal está lleno de tierra y hojas. El agua no tiene por dónde salir."
+    },
+    {
+      "dice": "La marca muestra hasta dónde subió el agua: casi llega a la casa."
+    },
+    {
+      "dice": "Esta esquina está más baja. El agua se junta aquí y sigue hacia la casa."
+    }
+  ]
 }

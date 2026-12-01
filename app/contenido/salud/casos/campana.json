@@ -95,6 +95,10 @@
       "opciones": [
         "Por la tarde, después del colegio",
         "El sábado por la mañana"
+      ],
+      "detalles": [
+        "De tres a seis. Las familias pasan al recoger a sus hijos; el personal sale más tarde.",
+        "De nueve a una. Pueden ir quienes trabajan; hay que esperar al sábado."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "De puerta en puerta",
         "Con una nota desde el colegio"
+      ],
+      "detalles": [
+        "El promotor conversa y responde dudas. Llega a menos casas por día.",
+        "Llega a muchas familias el mismo día. Nadie responde preguntas al momento."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Con números de atención",
         "Con sillas según la llegada"
+      ],
+      "detalles": [
+        "Cada persona recibe un número al llegar. Puede sentarse sin perder su turno.",
+        "Se avanza de silla en silla. No usa papel, pero obliga a moverse."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "hospitales": "Con calma y palabras claras, cada persona decidió. La atención fluyó.",
     "comunitaria": "El barrio ayudó a organizar. La próxima fecha ya tiene voluntarios.",
     "ocupacional": "Se ordenó el espacio para que nadie esperara de pie al sol."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "La letra es tan chica que solo se lee de cerca. No explica para qué es la vacuna."
+    },
+    {
+      "dice": "El horario se cambió a mano y ahora coincide con la salida del colegio.",
+      "hoja": [
+        "-9:00 a 12:00",
+        "!12:00 a 2:00"
+      ]
+    },
+    {
+      "dice": "Hay sillas, pero nadie las abrió. La gente espera de pie y se va."
+    }
+  ]
 }

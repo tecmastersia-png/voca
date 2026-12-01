@@ -95,6 +95,10 @@
       "opciones": [
         "Un poco cada día",
         "Según los platos reservados"
+      ],
+      "detalles": [
+        "Se bota menos. Hay que ir al mercado cada mañana.",
+        "Las reservas cierran a las nueve. Se calcula mejor, pero algunos llegan sin avisar."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Solo lo que no llegó a servirse",
         "Lo apto, a una hora fija"
+      ],
+      "detalles": [
+        "Se guarda frío y tapado, con hora. Es más seguro, pero hay menos cantidad.",
+        "A las cuatro, con control de temperatura. Sale más comida, pero pide más cuidado."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Abono para el huerto",
         "Se dan a un taller de compost"
+      ],
+      "detalles": [
+        "Se llevan dos veces por semana. Ayuda al barrio; hay que separar bien.",
+        "El taller las recoge. Da menos trabajo, pero el abono no queda en el huerto."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "cocina": "Se cocina con medida y cada ingrediente cuenta.",
     "pasteleria": "Frutas maduras se vuelven postres que todos piden.",
     "negocio": "El negocio gasta menos y el barrio gana un huerto."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Casi todo es arroz que no llegó a servirse. Se cocina de más."
+    },
+    {
+      "dice": "El arroz aparece dos veces en la misma compra.",
+      "hoja": [
+        "Arroz: 10 kg",
+        "Verduras: 6 kg",
+        "!Arroz: 10 kg"
+      ]
+    },
+    {
+      "dice": "El huerto del barrio necesita abono. Aquí se botan cáscaras todos los días."
+    }
+  ]
 }

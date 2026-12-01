@@ -95,6 +95,10 @@
       "opciones": [
         "La estrella del molde de su abuela",
         "El horno donde hace el pan"
+      ],
+      "detalles": [
+        "Ya está en cada pan, así que solo es suya. Hay que dibujarla simple para que se vea chiquita.",
+        "Cuenta cómo trabaja. Es más común: otras panaderías también usan un horno."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Amarillo, como el pan recién hecho",
         "Azul, distinto al de enfrente"
+      ],
+      "detalles": [
+        "Da hambre y combina con el pan. El de enfrente también usa amarillo.",
+        "Se distingue desde la esquina. Al inicio la gente no lo une con pan."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "En las bolsas, que cuestan menos",
         "En el letrero de la puerta"
+      ],
+      "detalles": [
+        "Cien bolsas y una semana de prueba. Si no gusta, se cambia barato.",
+        "Lo ve toda la calle desde el primer día. Corregirlo cuesta bastante más."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "marca": "Su marca nació de su historia y ya nadie se confunde.",
     "digital": "Se ve bien en el letrero, la bolsa y el celular.",
     "ilustracion": "La estrella de la abuela ahora se reconoce de lejos."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Los dos letreros usan el mismo color, la misma letra y un pan redondo.",
+      "hoja": [
+        "La Espiga Dorada",
+        "!La Espiga de Oro"
+      ]
+    },
+    {
+      "dice": "El molde de la abuela deja una estrella en cada pan. El vecino no la usa."
+    },
+    {
+      "dice": "Alguien dibujó estrellas en la servilleta: la clienta ya la relaciona con su pan."
+    }
+  ]
 }

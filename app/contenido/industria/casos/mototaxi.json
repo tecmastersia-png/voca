@@ -95,6 +95,10 @@
       "opciones": [
         "No sale hasta que frene bien",
         "Solo se prueba dentro del patio"
+      ],
+      "detalles": [
+        "La dueña pierde un día de trabajo, pero nadie se arriesga.",
+        "Se prueba sin pasajeros y sin salir a la calle. El arreglo avanza, pero ese día no se trabaja."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Bajando una pendiente despacio",
         "Con el peso de tres pasajeros"
+      ],
+      "detalles": [
+        "Primero despacio y con espacio libre. Muestra la falla que aparece en bajada.",
+        "Con sacos que pesan lo mismo, nunca con personas. Muestra si frena cargada."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Una vez al mes",
         "Cada quince días"
+      ],
+      "detalles": [
+        "Cuesta menos tiempo. Una fuga nueva puede durar semanas.",
+        "Se detecta antes. Son dos paradas cortas al mes."
       ]
     }
   ],
@@ -117,5 +129,20 @@
     "diagnostico": "El equipo halló la fuga, cambió la manguera y la mototaxi pasó la prueba.",
     "mantenimiento": "El taller reparó, probó y anotó cada paso. Ahora hay un control fijo.",
     "venta": "La dueña conoció sus opciones sin susto y eligió sabiendo qué pagaba."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Hay líquido debajo de la rueda: el freno está perdiendo."
+    },
+    {
+      "dice": "La manguera se abre al doblarla. Por ahí escapa el líquido al frenar."
+    },
+    {
+      "dice": "La última revisión anotada es de hace tiempo. La siguiente nunca se llenó.",
+      "hoja": [
+        "Revisión: hecha",
+        "!Siguiente: en blanco"
+      ]
+    }
+  ]
 }

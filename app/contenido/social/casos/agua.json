@@ -94,6 +94,10 @@
       "opciones": [
         "Reparar el tubo oxidado",
         "Medir el agua otra vez"
+      ],
+      "detalles": [
+        "Dos días de trabajo. Arregla algo visible, pero puede no ser la única causa.",
+        "Tres puntos, de día y de noche. Da más certeza, pero la reparación espera."
       ]
     },
     {
@@ -101,6 +105,10 @@
       "opciones": [
         "El colegio, con su cuaderno",
         "Las familias, por turnos"
+      ],
+      "detalles": [
+        "Ya tienen cuaderno y fechas. En vacaciones alguien debe seguir.",
+        "Cada familia anota una semana. Participan más, pero todos deben anotar igual."
       ]
     },
     {
@@ -108,6 +116,10 @@
       "opciones": [
         "Una vez por semana",
         "Una vez al mes"
+      ],
+      "detalles": [
+        "Todos los sábados. Se nota rápido un cambio.",
+        "El primer sábado. Es más fácil de cumplir, pero un problema puede crecer."
       ]
     }
   ],
@@ -116,5 +128,21 @@
     "abogacia": "Con pruebas y sin acusar a ciegas, el taller reparó su tubo. El agua empezó a aclararse.",
     "asesoria": "Taller y familias acordaron reparar y medir juntos. El agua empezó a aclararse.",
     "sector_publico": "Ahora se revisa la quebrada cada mes y todos pueden ver el resultado."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "La muestra de la noche está más oscura que la de la mañana."
+    },
+    {
+      "dice": "El tubo está oxidado y gotea antes de llegar al taller."
+    },
+    {
+      "dice": "El colegio anotó el color cada día. Ya estaba turbia más arriba del taller.",
+      "hoja": [
+        "Lunes: clara",
+        "!Martes noche: turbia",
+        "!Más arriba: turbia"
+      ]
+    }
+  ]
 }

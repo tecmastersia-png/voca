@@ -95,6 +95,10 @@
       "opciones": [
         "En la pizarra de la sala",
         "En una sola hoja por paciente"
+      ],
+      "detalles": [
+        "Todos la ven al entrar. Cuida la privacidad: se usa el número, no el nombre.",
+        "Va con cada paciente. No se borra, pero hay que guardarla siempre en el mismo lugar."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Hablan quien sale y quien entra",
         "También está la familia"
+      ],
+      "detalles": [
+        "Diez minutos frente a la lista. Se preguntan dudas, aunque el turno sale más tarde.",
+        "La familia agrega lo que sabe. Toma más tiempo y se pide permiso al paciente."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Todos los días",
         "Una vez por semana"
+      ],
+      "detalles": [
+        "Cinco minutos al cerrar. Los errores se ven pronto.",
+        "Los viernes. Da una mejor visión, pero un error puede repetirse varios días."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "hospitales": "El cambio de turno ahora se hace de a dos y se confirma.",
     "comunitaria": "La familia sabe a quién preguntar y qué sigue.",
     "ocupacional": "El equipo bajó el apuro y cuida también a quien trabaja."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "La nota sí se escribió. Quedó debajo de una carpeta y nadie la vio."
+    },
+    {
+      "dice": "En la pizarra solo se lee la mitad de los pendientes.",
+      "hoja": [
+        "Cama 2: control",
+        "!Cama 4: ......",
+        "-Cama 5: alta"
+      ]
+    },
+    {
+      "dice": "El reloj va atrasado. Los dos turnos creen que el cambio es a otra hora."
+    }
+  ]
 }

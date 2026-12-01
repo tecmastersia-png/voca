@@ -95,6 +95,10 @@
       "opciones": [
         "Se arregla el bebedero del patio",
         "Cada uno trae su botella"
+      ],
+      "detalles": [
+        "Agua para todos en el patio. Mientras lo arreglan, hace falta otra solución.",
+        "Empieza mañana. Alguien puede olvidarla, así que se llevan algunas de más."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Se abre la zona techada",
         "Se pone un toldo en el patio"
+      ],
+      "detalles": [
+        "Se abre hoy y no cuesta. Caben pocos salones a la vez.",
+        "Cubre donde juegan. Hay que comprarlo y fijarlo bien."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Más temprano, con menos sol",
         "Por turnos cortos"
+      ],
+      "detalles": [
+        "El juego pasa a las nueve. Hay menos sol, pero cambia el horario de clases.",
+        "Diez minutos al sol y cinco a la sombra. Todos juegan, pero menos tiempo seguido."
       ]
     }
   ],
@@ -117,5 +129,16 @@
     "hospitales": "El equipo notó un patrón, avisó a tiempo y el colegio actuó.",
     "comunitaria": "Alumnos y familias cuidan el agua y la sombra del patio.",
     "ocupacional": "El profesor cambió su horario y cuida a su grupo al trabajar."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El caño no bota agua. A la hora de más calor no hay dónde tomar."
+    },
+    {
+      "dice": "El techo da sombra a medio patio, pero está cerrado con cadena."
+    },
+    {
+      "dice": "Hay ocho gorras en la percha. Nadie las saca al recreo."
+    }
+  ]
 }

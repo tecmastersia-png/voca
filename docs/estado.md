@@ -65,3 +65,11 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - Los montos, temperaturas y límites son **valores del simulador**: falta que los revise alguien de cada profesión.
 - Acuerdos y problemas de los 24 casos reescritos para que se entiendan solos. Loribel: por favor léelos, sobre todo Derecho y Mecatrónica.
 - Falta probar en celular real.
+
+## Ajustes tras la prueba en celular (1-dic)
+- Ningún grupo, sugerencia o botón queda escondido a la derecha; si hay más contenido abajo, el panel lo avisa.
+- Cada pista se lee: texto en `pistas_ver` de cada caso y, en algunas, un plano o una hoja. Textos por revisar: Loribel.
+- Cada opción del acuerdo dice qué se hará, qué gana y qué cuesta (`detalles`). Textos por revisar: Loribel.
+- Eko recibe el caso completo y contesta directo, también sin IA. No da por descubierta una pista que aún no se vio.
+- Mapa, Mis carreras, Mi patrón y Saltar un simulador preguntan antes de salir.
+- Se quitaron «Caminando hacia», «Volviendo a» y frases repetidas.

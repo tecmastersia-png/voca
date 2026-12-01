@@ -95,6 +95,10 @@
       "opciones": [
         "Apagar el letrero mientras carga",
         "Cargar solo de día"
+      ],
+      "detalles": [
+        "De siete a diez, el letrero queda apagado. Carga sin cortes, pero la estación se ve menos.",
+        "De ocho a cinco. Evita la hora del corte, pero quien reparte de día pierde tiempo."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Treinta minutos por auto",
         "Una hora por auto"
+      ],
+      "detalles": [
+        "Alcanza para más autos. Algunos no terminan su carga.",
+        "Cada auto carga más. La cola avanza más lento."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Una persona autorizada, cada mes",
         "La persona autorizada junto al vecino"
+      ],
+      "detalles": [
+        "El primer lunes deja un registro firmado. Cuesta una visita al mes.",
+        "El vecino mira y pregunta. Da confianza, pero hay que coincidir en el horario."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "diagnostico": "El equipo probó una causa a la vez. El problema era compartir la línea.",
     "mantenimiento": "El equipo separó la línea con una persona autorizada y dejó control.",
     "venta": "Con turnos y límites claros, la repartidora eligió el plan que le servía."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El cargador y el letrero salen del mismo cable. Juntos piden demasiado."
+    },
+    {
+      "dice": "El interruptor quema al acercar la mano. No se toca: lo revisa alguien autorizado."
+    },
+    {
+      "dice": "El letrero se prende a las siete, justo cuando empiezan los cortes.",
+      "hoja": [
+        "6:00  carga normal",
+        "!7:00  prende el letrero",
+        "!7:05  se corta"
+      ]
+    }
+  ]
 }

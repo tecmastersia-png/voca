@@ -95,6 +95,10 @@
       "opciones": [
         "El guiso de la familia",
         "Un postre nuevo con su receta"
+      ],
+      "detalles": [
+        "Es lo que la gente recuerda. Hay que escribir la receta para que salga igual.",
+        "Trae algo nuevo con el sabor de casa. Falta saber si la gente lo pide."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Una vez al mes",
         "En las fiestas del barrio"
+      ],
+      "detalles": [
+        "El primer viernes sale un plato nuevo. Da motivos para volver, pero exige probar seguido.",
+        "Se prepara para cuatro fiestas. Hay más tiempo, pero menos novedades."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "En la pizarra de la entrada",
         "La cuentan al servir"
+      ],
+      "detalles": [
+        "Todos la leen al entrar. Debe ser corta.",
+        "Quien sirve la cuenta en una frase. Es cercano, pero con mucha gente se olvida."
       ]
     }
   ],
@@ -117,5 +129,22 @@
     "cocina": "La receta familiar volvió, con una presentación nueva.",
     "pasteleria": "Un postre nació de la mezcla de dos generaciones.",
     "negocio": "El local tiene historia propia y la gente la cuenta."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El plato del guiso vuelve vacío. Los otros vuelven con comida."
+    },
+    {
+      "dice": "La receta de la abuela solo está en esta servilleta. Si se pierde, se pierde el plato."
+    },
+    {
+      "dice": "La pizarra tiene muchos platos tachados: la cocina no alcanza.",
+      "hoja": [
+        "Guiso de la casa",
+        "-Pasta",
+        "-Hamburguesa",
+        "-Ceviche"
+      ]
+    }
+  ]
 }

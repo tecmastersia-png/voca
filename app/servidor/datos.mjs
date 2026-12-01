@@ -54,7 +54,8 @@ export function revisarCaso(c, salidas = ['abogacia', 'asesoria', 'sector_public
   dice(c.introduccion, 'introduccion', 3, 70); dice(c.reunion, 'reunion', 2, 50);
   for (const k of ['entender', 'revisar']) { if (!c[k]) { e.push(`${d}: falta ${k}.`); continue; } txt(c[k].pregunta, `la pregunta de ${k}`, 90); if (lista(c[k].opciones, `opciones de ${k}`, 3)) c[k].opciones.forEach((o, i) => { txt(o.texto, `${k}, opción ${i + 1}`, 44); txt(o.resultado, `${k}, resultado ${i + 1}`, 90); if (!ESC[o.escena]) e.push(`${d}: ${k}, opción ${i + 1}: la escena debe ser ${ESCENAS.join(', ')}.`); }); }
   for (const [k, m] of [['escuchar', 50], ['pistas', 34], ['razones', 44]]) if (lista(c[k], k, 3)) c[k].forEach((x, i) => txt(x, `${k} ${i + 1}`, m));
-  if (lista(c.acuerdo, 'acuerdo', 3)) c.acuerdo.forEach((a, i) => { txt(a.tema, `tema ${i + 1} del acuerdo`, 44); if (lista(a.opciones, `opciones del acuerdo ${i + 1}`, 2)) a.opciones.forEach(o => txt(o, `opción del acuerdo ${i + 1}`, 44)); });
+  if (lista(c.acuerdo, 'acuerdo', 3)) c.acuerdo.forEach((a, i) => { txt(a.tema, `tema ${i + 1} del acuerdo`, 44); if (lista(a.opciones, `opciones del acuerdo ${i + 1}`, 2)) a.opciones.forEach(o => txt(o, `opción del acuerdo ${i + 1}`, 44)); if (a.detalles && lista(a.detalles, `detalles del acuerdo ${i + 1}`, 2)) a.detalles.forEach(o => txt(o, `detalle del acuerdo ${i + 1}`, 110)); });
+  if (c.pistas_ver && lista(c.pistas_ver, 'pistas_ver', 3)) c.pistas_ver.forEach((p, i) => txt(p.dice, `lo que muestra la pista ${i + 1}`, 130));
   for (const k of salidas) txt(c.finales?.[k], `final de ${k}`, 120);
   return e;
 }
@@ -80,7 +81,7 @@ export function paraJuego(contenido, carreras = []) {
       if (!c) throw new Error(`Falta el caso ${id} de ${clave}.`);
       return { id: c.id, n: c.titulo, a: c.angulo, s: c.resumen, mi: c.mision, c: c.personas, it: c.introduccion.map(x => [x.persona - 1, x.dice]), q1: c.entender.pregunta, o1: op(c.entender.opciones), q3: c.revisar.pregunta, o3: op(c.revisar.opciones), fin: Object.fromEntries(salidas.map(x => [sal(x.id), c.finales[x.id]])) };
     });
-    const SCX = Object.fromEntries(casos.map(c => [c.id, { v: c.escuchar, pt: c.pistas, m: c.reunion.map(x => [x.persona - 1, x.dice]), z: c.razones, a: c.acuerdo.map(a => [a.tema, a.opciones]), w: c.cambio_en_el_barrio }]));
+    const SCX = Object.fromEntries(casos.map(c => [c.id, { v: c.escuchar, pt: c.pistas, pv: c.pistas_ver || [], m: c.reunion.map(x => [x.persona - 1, x.dice]), z: c.razones, a: c.acuerdo.map(a => [a.tema, a.opciones, a.detalles || []]), w: c.cambio_en_el_barrio }]));
     const PATHS = salidas.map(p => ({ id: sal(p.id), n: p.nombre, d: p.descripcion, q: p.pregunta, o: op(p.opciones) }));
     const ficha = carreras.find(c => c.n.toLocaleLowerCase('es') === carrera.toLocaleLowerCase('es'));
     return { PROB, SCX, PATHS, area, carrera, carreraId: ficha?.id || null };

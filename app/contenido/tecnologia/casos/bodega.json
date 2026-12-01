@@ -95,6 +95,10 @@
       "opciones": [
         "Con la versión anterior del sistema",
         "A mano, con boleta"
+      ],
+      "detalles": [
+        "Se vuelve a lo que funcionaba ayer. Se pierde lo bueno del cambio.",
+        "No depende del programa. La cola avanza más lento."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Se devuelve el dinero",
         "Se da un vale por ese monto"
+      ],
+      "detalles": [
+        "En efectivo y con boleta de las siete ventas. La bodega necesita ese dinero hoy.",
+        "Cuesta menos hoy. Obliga al vecino a volver a comprar."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Dos personas cobran a la vez",
         "Se repiten las ventas de ayer"
+      ],
+      "detalles": [
+        "Se ve si falla con dos cajas. Hay que hacerlo con la bodega cerrada.",
+        "Se compara con los montos reales. No muestra casos nuevos."
       ]
     }
   ],
@@ -117,5 +129,24 @@
     "programacion": "Se volvió a una versión segura y se corrigió con calma.",
     "soporte": "La dueña sabe qué mirar y a quién llamar.",
     "pruebas": "Quedaron pruebas que avisan antes de que el error llegue al cliente."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El mismo producto aparece dos veces, con la misma hora.",
+      "hoja": [
+        "10:15  Leche",
+        "!10:15  Leche"
+      ]
+    },
+    {
+      "dice": "La lectora pita dos veces con una sola pasada."
+    },
+    {
+      "dice": "Ayer cambiaron el programa y no lo probaron. Los cobros dobles empezaron hoy.",
+      "hoja": [
+        "!Ayer: cambio en la caja",
+        "Prueba: no se hizo"
+      ]
+    }
+  ]
 }

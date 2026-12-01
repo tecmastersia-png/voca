@@ -95,6 +95,10 @@
       "opciones": [
         "Una forma distinta en cada botón",
         "Un sonido distinto en cada botón"
+      ],
+      "detalles": [
+        "Se distingue sin color ni sonido. Hay que dibujar cuatro formas.",
+        "Sirve con los ojos cerrados. No sirve si hay bulla o alguien no oye."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Al empezar el juego",
         "En el menú de opciones"
+      ],
+      "detalles": [
+        "Todos la ven. El juego empieza con un paso más.",
+        "No interrumpe. Quien la necesita puede no encontrarla."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Con tres alumnos distintos",
         "Con todo el salón"
+      ],
+      "detalles": [
+        "Cada uno juega y dice qué le costó. Son pocas opiniones.",
+        "Se ve con mucha gente. Es más difícil escuchar a cada uno."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "programacion": "El código cambió: el color ya no es la única pista.",
     "soporte": "Quien tenga dudas encuentra ayuda dentro del juego.",
     "pruebas": "Se probó con personas distintas, no solo con quien lo hizo."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Los cuatro botones tienen la misma forma. Solo cambia el color."
+    },
+    {
+      "dice": "Los mismos alumnos siempre quedan al final.",
+      "hoja": [
+        "Ronda 1: 2 puntos",
+        "!Ronda 2: 0 puntos",
+        "!Ronda 3: 0 puntos"
+      ]
+    },
+    {
+      "dice": "Alguien ya dibujó un círculo, un cuadrado, un triángulo y una estrella."
+    }
+  ]
 }

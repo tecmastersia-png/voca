@@ -95,6 +95,10 @@
       "opciones": [
         "Cada uno junto a donde se usa",
         "Con un color por tipo de comida"
+      ],
+      "detalles": [
+        "Se camina menos. Si alguien cambia de puesto, debe aprender el lugar.",
+        "Evita mezclar lo crudo con lo listo. Hay que respetar siempre los colores."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Con un compañero que lo guía",
         "Con una lista de pasos a la vista"
+      ],
+      "detalles": [
+        "Un mes con la misma persona. Puede preguntar, pero el compañero va más lento.",
+        "Diez pasos pegados en la pared. No depende de nadie, pero no responde dudas."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Todos, antes de abrir",
         "De a uno, por turnos"
+      ],
+      "detalles": [
+        "Comen a las once y media. Abren descansados; hay que llegar antes.",
+        "La cocina nunca queda vacía. Siempre falta una mano."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "cocina": "El equipo cocina coordinado y el nuevo ya sonríe.",
     "pasteleria": "Cada preparación tiene su momento y su lugar.",
     "negocio": "El negocio atiende mejor sin agotar a su gente."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Los cuchillos y cucharas están en tres lugares. Buscar quita tiempo."
+    },
+    {
+      "dice": "Hay agua por donde todos pasan. Alguien puede caer con una olla."
+    },
+    {
+      "dice": "La misma mesa pidió una vez, pero se anotó dos veces.",
+      "hoja": [
+        "Mesa 4: pollo",
+        "!Mesa 4: pollo",
+        "Mesa 7: ensalada"
+      ]
+    }
+  ]
 }

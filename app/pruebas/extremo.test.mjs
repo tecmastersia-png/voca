@@ -67,7 +67,7 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
         if (momento===0) { click('#q .opt', (caso+vuelta)%3); click('#q #n'); }
         if (d.querySelector('#q .practica')) { escenas.add('práctica'); click('#q #sk'); }
         else if (d.querySelector('#q [data-v]')) { escenas.add('escuchar'); click('#q [data-v]',0); click('#q [data-v]',1); avanzar(); }
-        else if (d.querySelector('#q #nx')) { escenas.add('investigar'); click('#q #nx'); click('#q #nx'); click('#q #nx'); avanzar(); }
+        else if (d.querySelector('#q #nx')) { escenas.add('investigar'); for (let z=0;z<4;z++) click('#q #nx'); avanzar(); }
         else if (d.querySelector('#q [data-m]')) { escenas.add('reunión'); click('#q [data-m]',0); avanzar(); click('#q [data-m]',0); avanzar(); }
         else if (d.querySelector('#q [data-a]')) { assert.equal(momento,2,'el acuerdo cierra el caso'); escenas.add('acuerdo'); for (let i=0;i<3;i++) click(`#q [data-a="${i}"]`); click('#q #go'); avanzar(); }
         else if (momento!==1) assert.fail(`Escena desconocida: ${d.querySelector('#q').textContent}`);
@@ -87,11 +87,14 @@ test('un caso a medias se puede seguir o empezar de nuevo', () => {
   const j=iniciar(), {document:d,click}=j; click('#g'); for (let i=0;i<4;i++) click('#q #n');
   const ids=d.querySelectorAll('#q .isle').map(e=>e.dataset.k);
   j.isla(ids[0]); click('#q .isle'); click('#q .opt'); click('#q #s'); click('#q #n'); click('#q #n'); click('#q #n');
-  click('#q .opt'); click('#q #n'); click('#bMap');
+  click('#q .opt'); click('#q #n');
+  const antes=d.querySelector('#q h1').textContent; click('#bMap'); click('dialog.cuidado .main');
+  assert.equal(d.querySelector('#q h1').textContent, antes, 'Seguir jugando no cambia la pantalla');
+  click('#bMap'); click('dialog.cuidado .chip');
   j.isla(ids[1]); click(`#q [data-k="${ids[1]}"]`); click('#bMap');
   j.isla(ids[0]); click(`#q [data-k="${ids[0]}"]`); click('#q .opt');
   click('#q #seguirCaso'); j.avanzar(); assert.match(d.querySelector('#q').textContent, /Entender/);
-  click('#bMap'); click(`#q [data-k="${ids[0]}"]`); click('#q .opt'); click('#q #reiniciarCaso');
+  click('#bMap'); click('dialog.cuidado .chip'); click(`#q [data-k="${ids[0]}"]`); click('#q .opt'); click('#q #reiniciarCaso');
   assert.ok(d.querySelector('#q #s'), 'El caso vuelve a su introducción');
 });
 

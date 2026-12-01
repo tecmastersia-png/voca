@@ -94,6 +94,10 @@
       "opciones": [
         "Le cambian el celular",
         "Le devuelven su dinero"
+      ],
+      "detalles": [
+        "Recibe uno igual y revisado. La tienda debe tener otro disponible.",
+        "Recupera lo que pagó. Tendrá que buscar otro celular."
       ]
     },
     {
@@ -101,6 +105,10 @@
       "opciones": [
         "En tres días",
         "En una semana"
+      ],
+      "detalles": [
+        "Resuelve rápido. La tienda tiene poco tiempo para reunir el dinero o el equipo.",
+        "Da tiempo para revisar. Ella espera más sin celular."
       ]
     },
     {
@@ -108,6 +116,10 @@
       "opciones": [
         "La caja se abre al recibirla",
         "Se toma una foto al entregar"
+      ],
+      "detalles": [
+        "Se mira juntos en la puerta. La entrega toma unos minutos más.",
+        "Queda una prueba con fecha. Solo muestra lo de afuera."
       ]
     }
   ],
@@ -116,5 +128,16 @@
     "abogacia": "La prueba mostró que el golpe ocurrió antes de la entrega. La compradora recibe una solución.",
     "asesoria": "Llegaron a un acuerdo sin pelear: solución para la compradora y un paso nuevo al entregar.",
     "sector_publico": "Las tiendas del barrio ahora revisan la caja delante de quien compra."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Una esquina está hundida. El golpe pasó antes de abrirla."
+    },
+    {
+      "dice": "La boleta prueba la compra y la fecha. No muestra cómo estaba el celular."
+    },
+    {
+      "dice": "En la foto de la tienda, la esquina ya se ve golpeada."
+    }
+  ]
 }

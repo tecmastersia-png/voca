@@ -95,6 +95,10 @@
       "opciones": [
         "Un sabor nuevo cada mes",
         "Solo cuando alguien lo pide"
+      ],
+      "detalles": [
+        "El primer lunes se prueba uno, con un límite de diez frascos. Hay novedad y el gasto tiene tope.",
+        "Se anota cuando tres clientes lo piden. Casi no hay riesgo, pero hay menos novedades."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "En una reunión todos los lunes",
         "Solo si las dos firman"
+      ],
+      "detalles": [
+        "A las nueve, veinte minutos, con la lista de ventas. Deciden juntas, pero lo urgente espera al lunes.",
+        "Cualquier gasto lleva dos firmas. Nadie decide a solas, pero todo demora más."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Se lo cuentan en persona",
         "Lo leen en una pizarra"
+      ],
+      "detalles": [
+        "Al terminar la reunión hablan con ella. Puede preguntar, pero puede olvidar detalles.",
+        "Se escribe precio, sabor y fecha. Queda claro, aunque no puede preguntar ahí."
       ]
     }
   ],
@@ -117,5 +129,25 @@
     "gestion": "Ahora deciden con datos y sin gritos.",
     "emprendimiento": "El sueño sigue vivo, paso a paso.",
     "operaciones": "El día a día se volvió claro para todos."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "El jugo de siempre vende más, pero el sabor nuevo también se vende.",
+      "hoja": [
+        "Naranja: 18",
+        "Papaya: 12",
+        "!Nuevo (maracuyá): 9"
+      ]
+    },
+    {
+      "dice": "Compraron frascos para un sabor que nadie aprobó. Ese dinero está parado."
+    },
+    {
+      "dice": "Los dos letreros del local dicen precios distintos. Cada socia puso el suyo.",
+      "hoja": [
+        "Jugo  S/ 5",
+        "!Jugo  S/ 6"
+      ]
+    }
+  ]
 }

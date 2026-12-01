@@ -95,6 +95,10 @@
       "opciones": [
         "La fiesta que todos recuerdan",
         "El camino que unió al barrio"
+      ],
+      "detalles": [
+        "La foto sirve de modelo. Todos se reconocen; los jóvenes piden sumar algo de hoy.",
+        "Muestra cómo se abrió la calle. Une a todos, aunque pocos guardan fotos de eso."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Cada cuadra pinta una parte",
         "Todo el barrio el mismo día"
+      ],
+      "detalles": [
+        "Cada cuadra recibe un metro y medio. Participan más, pero hay que unir los estilos.",
+        "Un solo domingo. Queda parejo, pero quien trabaja ese día no participa."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Una limpieza cada mes",
         "Un repaso antes de cada fiesta"
+      ],
+      "detalles": [
+        "El primer sábado, dos familias por turno. Cuesta poco y pide constancia.",
+        "Se repasa antes de cada fiesta. Se ve nuevo ese día, pero se gasta en el año."
       ]
     }
   ],
@@ -117,5 +129,16 @@
     "marca": "El barrio adoptó los colores del mural como suyos.",
     "digital": "Cada dibujo tiene una historia que se escucha en el celular.",
     "ilustracion": "Los personajes salieron de los recuerdos de todos."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "La foto muestra a todo el barrio bailando aquí mismo. Salen jóvenes y mayores."
+    },
+    {
+      "dice": "Es un dibujo de los jóvenes con música y skate. Alguien lo botó sin mostrarlo."
+    },
+    {
+      "dice": "La pared está húmeda abajo. Si se pinta así, el mural se descascara."
+    }
+  ]
 }

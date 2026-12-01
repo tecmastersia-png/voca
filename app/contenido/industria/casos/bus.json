@@ -95,6 +95,10 @@
       "opciones": [
         "Inflar llantas y cambiar el filtro",
         "Cambiar la ruta con subidas"
+      ],
+      "detalles": [
+        "Se hace en una mañana y cuesta poco. No cambia las tres cuestas.",
+        "Evita las cuestas. Algunos alumnos caminarían una cuadra más."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Una vez por semana",
         "Una vez al mes"
+      ],
+      "detalles": [
+        "Todos los viernes. El cambio se nota rápido, pero son más datos que anotar.",
+        "El último día. Es menos trabajo, pero un problema puede durar semanas."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "El chofer, al terminar su ruta",
         "La practicante, en el taller"
+      ],
+      "detalles": [
+        "Anota kilómetros y combustible al estacionar. Conoce la ruta, aunque termina con cansancio.",
+        "Anota cada viernes con el mismo aparato. Es más exacto, pero el bus debe ir al taller."
       ]
     }
   ],
@@ -117,5 +129,21 @@
     "diagnostico": "Los datos separaron tres causas. Se arregló lo barato y el gasto bajó.",
     "mantenimiento": "El taller dejó una rutina simple que el chofer puede seguir.",
     "venta": "Con costos y límites a la vista, el colegio esperó antes de comprar."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "La llanta está por debajo de la marca. Con poca presión, el motor hace más esfuerzo."
+    },
+    {
+      "dice": "El filtro está gris de polvo. Al motor le entra menos aire."
+    },
+    {
+      "dice": "Antes de marzo, la presión se anotaba cada semana. Desde marzo no hay nada.",
+      "hoja": [
+        "Febrero: presión anotada",
+        "!Marzo: en blanco",
+        "!Abril: en blanco"
+      ]
+    }
+  ]
 }

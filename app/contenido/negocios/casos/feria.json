@@ -95,6 +95,10 @@
       "opciones": [
         "Por sorteo",
         "Rotando cada mes"
+      ],
+      "detalles": [
+        "El primer domingo se sortean los lugares. Nadie escoge, pero alguien puede repetir atrás.",
+        "Cada mes, la última fila pasa adelante. Todos venden, pero los clientes deben buscar su puesto."
       ]
     },
     {
@@ -102,6 +106,10 @@
       "opciones": [
         "Dos caminos: uno de ida y uno de vuelta",
         "Un solo camino bien ancho"
+      ],
+      "detalles": [
+        "Se sube por uno y se baja por otro. La gente recorre todo, pero cada camino es más angosto.",
+        "Pasan dos coches a la vez. Es cómodo, pero se pierde el lugar de un puesto."
       ]
     },
     {
@@ -109,6 +117,10 @@
       "opciones": [
         "Con música al final del pasaje",
         "Con un mapa en la entrada"
+      ],
+      "detalles": [
+        "Una banda de once a una. Atrae gente, pero los puestos de al lado oyen más ruido.",
+        "Muestra los puestos del fondo. Cuesta poco, pero hay que actualizarlo si rotan."
       ]
     }
   ],
@@ -117,5 +129,42 @@
     "gestion": "La feria ordenó personas, espacios y tareas sin apagarse.",
     "emprendimiento": "Los nuevos encontraron su lugar y probaron ideas.",
     "operaciones": "Todo fluye: se carga temprano y se pasea tranquilo."
-  }
+  },
+  "pistas_ver": [
+    {
+      "dice": "Una mesa y dos cajas ocupan el paso. El coche del bebé no entra."
+    },
+    {
+      "dice": "En una hora, por este puesto del fondo no pasó nadie."
+    },
+    {
+      "dice": "Los dos caminos quedan tapados en el medio. Por eso la gente no llega a la última fila.",
+      "plano": [
+        "xxxxxxx",
+        ".......",
+        "vv#v#vv",
+        "vv.v.vv",
+        "vv.v.vv",
+        "...E..."
+      ],
+      "leyenda": [
+        [
+          "v",
+          "Puesto con clientes"
+        ],
+        [
+          "x",
+          "Puesto sin visitas"
+        ],
+        [
+          "#",
+          "Paso tapado"
+        ],
+        [
+          "E",
+          "Entrada"
+        ]
+      ]
+    }
+  ]
 }

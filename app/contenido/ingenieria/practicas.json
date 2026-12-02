@@ -136,7 +136,7 @@
      "Une puntos con barras y elige el cimiento.",
      "Pulsa «Ensayar» y mira si el puente aguanta."
     ],
-    "gana": "Ganas si soporta 120 personas y la crecida, gastando hasta S/ 24 000.",
+    "gana": "soporta 120 personas y la crecida, gastando hasta S/ 24 000.",
     "atasco": "Toca dos puntos vecinos: aparece una barra entre ellos."
    }
   }
@@ -230,7 +230,7 @@
      "Arrastra las esferas y activa barandas y piso rugoso.",
      "Pulsa «Probar» y mira las cuatro subidas."
     ],
-    "gana": "Ganas con 4 subidas, pendiente de hasta 8 % y costo de hasta S/ 4600.",
+    "gana": "logras 4 subidas, pendiente de hasta 8 % y costo de hasta S/ 4600.",
     "atasco": "Baja una esfera: menos altura por tramo = rampa más suave."
    }
   }
@@ -396,7 +396,7 @@
      "Elige «Cavar» y desliza para abrir un canal.",
      "Pulsa «Que llueva» y mira las dos lluvias."
     ],
-    "gana": "Ganas si quedan hasta 2 cm de agua en casa y cancha, gastando hasta S/ 700.",
+    "gana": "quedan hasta 2 cm de agua en casa y cancha, gastando hasta S/ 700.",
     "atasco": "El agua baja: cava desde la cancha hacia el canal viejo."
    }
   }

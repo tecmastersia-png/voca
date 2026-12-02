@@ -193,7 +193,7 @@
      "Lleva las necesidades y la medición a los espacios del acta.",
      "Elige hora, música y cómo revisar; pulsa «Ensayar acuerdo»."
     ],
-    "gana": "Ganas si todos pueden ensayar o descansar y el acuerdo se puede revisar.",
+    "gana": "todos pueden ensayar o descansar y el acuerdo se puede revisar.",
     "atasco": "Sin una medición del ruido nadie puede comprobar el acuerdo: ponla en el acta."
    }
   }
@@ -420,7 +420,7 @@
      "Arrastra las pruebas a los momentos que demuestran.",
      "Marca cada momento y presenta ante la jueza."
     ],
-    "gana": "Ganas si pruebas los 4 momentos, escuchas parejo y no afirmas nada sin prueba.",
+    "gana": "pruebas los 4 momentos, escuchas parejo y no afirmas nada sin prueba.",
     "atasco": "Cada prueba va al momento que muestra: arrástrala a ese casillero."
    }
   }
@@ -607,7 +607,7 @@
      "Ordena las muestras: primero aguas arriba, luego aguas abajo.",
      "Separa lo observado de lo que falta investigar y elige una revisión."
     ],
-    "gana": "Ganas si no acusas sin pruebas y propones cómo comprobarlo.",
+    "gana": "no acusas sin pruebas y propones cómo comprobarlo.",
     "atasco": "Ver gotear un tubo no prueba que sea la causa: eso va en «por investigar»."
    }
   }

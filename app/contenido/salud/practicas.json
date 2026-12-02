@@ -98,7 +98,7 @@
      "Arrastra personal a las carpas y la caja a la sombra.",
      "Ajusta «Horario» y «Conversar»; abre la campaña."
     ],
-    "gana": "Ganas si atiendes a 22, informas al 90 %, nadie espera más de 12 min y cuidas la caja.",
+    "gana": "atiendes a 22, informas al 90 %, nadie espera más de 12 min y cuidas la caja.",
     "atasco": "La caja fría va a la sombra; luego reparte al personal."
    }
   }
@@ -228,7 +228,7 @@
      "Ordena las tres acciones del 1 al 3: primero lo más urgente.",
      "Pulsa «Ensayar el orden» y mira si llega la ayuda."
     ],
-    "gana": "Ganas si avisas y acompañas antes de organizar la prevención.",
+    "gana": "avisas y acompañas antes de organizar la prevención.",
     "atasco": "Una respuesta confusa es una señal de alerta: el aviso va primero."
    }
   }
@@ -426,7 +426,7 @@
      "Lleva la tarjeta de aviso a la cama que empeoró.",
      "Ordena los datos de cada cama en su fila y entrega el turno."
     ],
-    "gana": "Ganas si avisas a tiempo y cada cama dice qué se vio, qué se hizo y qué falta.",
+    "gana": "avisas a tiempo y cada cama dice qué se vio, qué se hizo y qué falta.",
     "atasco": "Compara las camas: una cambió desde la última ronda. Esa necesita aviso."
    }
   }

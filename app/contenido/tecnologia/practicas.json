@@ -237,7 +237,7 @@
      "Toca una línea y agrega órdenes con los botones.",
      "Pulsa «Ejecutar las pruebas» y corrige lo que falle."
     ],
-    "gana": "Ganas si pasas las 4 pruebas y el robot avisa cuando no hay libro.",
+    "gana": "pasas las 4 pruebas y el robot avisa cuando no hay libro.",
     "atasco": "Pulsa «Ejecutar el programa actual» para ver dónde falla el robot."
    }
   }
@@ -452,7 +452,7 @@
      "Arrastra cada máquina a su número, del 1 al 5.",
      "Prueba una compra y luego frena los cobros dobles."
     ],
-    "gana": "Que 30 ventas pasen sin ningún cobro doble.",
+    "gana": "30 ventas pasan sin ningún cobro doble.",
     "atasco": "Arrastra el Lector al número 1: ahí empieza toda compra."
    }
   }
@@ -568,7 +568,7 @@
      "Arrastra formas y colores al celular; ajusta el tamaño.",
      "Pulsa «Probar con personas» y mira los errores."
     ],
-    "gana": "Ganas si los botones se distinguen con los 4 lentes y el error es de 5 % o menos.",
+    "gana": "los botones se distinguen con los 4 lentes y el error es de 5 % o menos.",
     "atasco": "No dependas solo del color: dale a cada botón una forma distinta."
    }
   }

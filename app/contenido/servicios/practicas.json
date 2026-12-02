@@ -98,7 +98,7 @@
      "Arrastra cada riesgo a su lugar y abre el servicio.",
      "Cocina, arma los platos y súbelos al pase."
     ],
-    "gana": "Ganas si sirves 3 platos a tiempo, con el pollo a 74 °C y sin desperdicio.",
+    "gana": "sirves 3 platos a tiempo, con el pollo a 74 °C y sin desperdicio.",
     "atasco": "Arrastra el pollo crudo a la bandeja separada."
    }
   }
@@ -242,7 +242,7 @@
      "Arrastra carne, ají panca y culantro a los tres espacios.",
      "Cambia una sola tarjeta, ajusta el fuego y compara las dos pruebas."
     ],
-    "gana": "Ganas si cambias una sola cosa y el fuego no quema el guiso.",
+    "gana": "cambias una sola cosa y el fuego no quema el guiso.",
     "atasco": "Si cambias dos tarjetas no sabrás cuál hizo la diferencia: cambia solo una."
    }
   }
@@ -409,7 +409,7 @@
      "Arrastra cada bandeja a su destino según su historial.",
      "Ajusta las raciones a los 50 pedidos y prueba el servicio."
     ],
-    "gana": "Ganas si cada bandeja va a su destino y no sobra ni falta comida.",
+    "gana": "cada bandeja va a su destino y no sobra ni falta comida.",
     "atasco": "Si una ficha no dice cuándo se cocinó, la bandeja va a «Consultar»."
    }
   }

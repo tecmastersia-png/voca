@@ -89,7 +89,7 @@
      "Arrastra colores y símbolo; ajusta el tamaño.",
      "Pulsa «Probar en la calle» y mira de día y de noche."
     ],
-    "gana": "Ganas con 75 % de reconocimiento de día y un costo de hasta S/ 480.",
+    "gana": "logras 75 % de reconocimiento de día y un costo de hasta S/ 480.",
     "atasco": "Contraste fuerte y un símbolo grande se reconocen de lejos."
    }
   }
@@ -271,7 +271,7 @@
      "Arrastra señales; toca una y pulsa «Girar flecha».",
      "Pulsa «Hacer el simulacro» y revisa con ambas luces."
     ],
-    "gana": "Ganas si todos salen en 55 s, con hasta 3 entradas erradas y S/ 300 de costo.",
+    "gana": "todos salen en 55 s, con hasta 3 entradas erradas y S/ 300 de costo.",
     "atasco": "Pon una señal donde la gente dudó y gira la flecha hacia la salida."
    }
   }
@@ -410,7 +410,7 @@
      "Mide y sella el muro; arrastra bocetos a los paños.",
      "Pulsa «Ver tres años» y revisa el resultado."
     ],
-    "gana": "Ganas si cada grupo tiene 25 %, se pierde hasta 45 % de pintura y gastas S/ 560.",
+    "gana": "cada grupo tiene 25 %, se pierde hasta 45 % de pintura y gastas S/ 560.",
     "atasco": "Sella el muro antes de pintar: si no, la humedad lo pela."
    }
   }

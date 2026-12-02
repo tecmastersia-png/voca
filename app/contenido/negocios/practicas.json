@@ -194,7 +194,7 @@
      "Arrastra los puestos; selecciónalos y usa «Girar».",
      "Pulsa «Abrir la feria» y mira tres momentos."
     ],
-    "gana": "Ganas si vendes S/ 1150, todos pueden pasar y los atascos no pasan del 20 %.",
+    "gana": "vendes S/ 1150, todos pueden pasar y los atascos no pasan del 20 %.",
     "atasco": "Deja un pasillo libre: separa los puestos que tienen cola."
    }
   }
@@ -321,7 +321,7 @@
      "Arrastra estaciones y personas a los círculos.",
      "Abre el despacho, carga las cajas y sal a repartir."
     ],
-    "gana": "Ganas si despachas con 1 error como máximo en 180 min y mueves 1 caja extra como máximo.",
+    "gana": "despachas con 1 error como máximo en 180 min y mueves 1 caja extra como máximo.",
     "atasco": "Ordena en fila: recibir, etiquetar, armar y cargar."
    }
   }
@@ -446,7 +446,7 @@
      "Arrastra la reunión y el reparto de tareas al acuerdo.",
      "Mueve la compra de fruta, prueba una semana y ajusta."
     ],
-    "gana": "Ganas si el acuerdo está completo y la fruta comprada se acerca a lo vendido.",
+    "gana": "el acuerdo está completo y la fruta comprada se acerca a lo vendido.",
     "atasco": "Mira cuánta fruta se vendió la semana pasada y compra cerca de eso."
    }
   }

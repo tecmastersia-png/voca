@@ -149,7 +149,7 @@
      "Mide el freno, gira las tuercas y cambia las piezas.",
      "Ajusta, purga y pulsa «Montar y probar»."
     ],
-    "gana": "Ganas si frena en hasta 11,5 m en las 3 pruebas, gastando hasta S/ 90.",
+    "gana": "frena en hasta 11,5 m en las 3 pruebas, gastando hasta S/ 90.",
     "atasco": "Arrastra la palanca de la gata arriba y abajo para subir la mototaxi."
    }
   }
@@ -226,7 +226,7 @@
      "Arrastra un cambio al bus y pruébalo; repite.",
      "Pulsa «Entregar diagnóstico» después de las pruebas."
     ],
-    "gana": "Ganas si baja el consumo 25 %, gastas hasta S/ 450 y pruebas 2 cambios por separado.",
+    "gana": "baja el consumo 25 %, gastas hasta S/ 450 y pruebas 2 cambios por separado.",
     "atasco": "Toca «Presión de llanta» para empezar a medir."
    }
   }
@@ -356,7 +356,7 @@
      "Arrastra los tres bloques a sus horas y elige la línea A o B.",
      "Prueba la noche y mira si alguna línea se corta."
     ],
-    "gana": "Ganas si todos cargan a tiempo y ninguna línea se corta.",
+    "gana": "todos cargan a tiempo y ninguna línea se corta.",
     "atasco": "Dos equipos a la vez en la misma línea suman potencia: sepáralos en horas o líneas."
    }
   }

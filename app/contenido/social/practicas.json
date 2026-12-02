@@ -107,7 +107,16 @@
     "afirma": "Decisiones tomadas",
     "seleccion": "Opciones elegidas",
     "observado": "En el acta",
-    "investigar": "Pendiente"
+    "investigar": "Pendiente",
+    "pruebaInicio": "ENSAYO EN LA LOSA",
+    "pruebaTiempo": "El grupo practica 40 minutos",
+    "pruebaMal": "AJUSTA EL ACTA",
+    "pruebaPista": "Revisa la hora y la medición",
+    "pruebaBien": "ACUERDO EN PRUEBA",
+    "pruebaDescanso": "Se medirá el ruido y se revisará",
+    "pruebaHora": "El descanso se retrasa 60 min",
+    "pruebaSinMedir": "Sin medición no se comprueba el ruido",
+    "pruebaOrden": "Revisa las necesidades recogidas"
    },
    "observaciones": [
     {

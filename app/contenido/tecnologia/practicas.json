@@ -430,7 +430,7 @@
     "viaje": "Mira cómo viaja la compra de máquina en máquina.",
     "paro": "La compra se detuvo en el {n}.",
     "bienOrden": "¡Funciona! Así viaja una compra: leer, sumar, cobrar, guardar y dar la boleta. Ahora llega la hora punta.",
-    "punta": "Hora punta: pasan 12 ventas. Mira el registro de la pared.",
+    "punta": "Hora punta: mira las ventas. Las copias rojas muestran un cobro doble.",
     "vistoDoble": "El orden está bien, pero hay cobros dobles: unos porque el lector pitó dos veces y otros porque alguien tocó «Pagar» dos veces.",
     "porPitido": "el lector pitó dos veces",
     "porToque": "tocaron «Pagar» dos veces",
@@ -450,9 +450,9 @@
     "pasos": [
      "Escucha qué pasó en la bodega.",
      "Arrastra cada máquina a su número, del 1 al 5.",
-     "Prueba una compra y luego frena los cobros dobles."
+     "Pulsa «Probar una compra» y coloca las protecciones."
     ],
-    "gana": "30 ventas pasan sin ningún cobro doble.",
+    "gana": "las 30 ventas pasan sin ningún cobro doble.",
     "atasco": "Arrastra el Lector al número 1: ahí empieza toda compra."
    }
   }

@@ -145,12 +145,12 @@
    },
    "guia": {
     "pasos": [
-     "Mueve la palanca de la gata arriba y abajo.",
-     "Mide el freno, gira las tuercas y cambia las piezas.",
+     "Arrastra el medidor a los puntos del freno.",
+     "Pulsa «Preparar reparación» y arrastra los repuestos.",
      "Ajusta, purga y pulsa «Montar y probar»."
     ],
     "gana": "frena en hasta 11,5 m en las 3 pruebas, gastando hasta S/ 90.",
-    "atasco": "Arrastra la palanca de la gata arriba y abajo para subir la mototaxi."
+    "atasco": "Compara la bomba y la rueda; después lleva la manguera y una pastilla al freno."
    }
   }
  },

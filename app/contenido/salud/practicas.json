@@ -213,7 +213,7 @@
     "mirar": "Simulación: escucha a las tres personas del patio.",
     "decidir": "Ordena tres acciones del 1 al 3, empezando por la más urgente.",
     "ensayo": "La simulación reproduce tu orden de acciones.",
-    "mal": "La prevención llegó antes del aviso: la persona sigue esperando ayuda.",
+    "mal": "El aviso aún no llega: la persona sigue esperando ayuda.",
     "cumple": "Aviso y prevención organizados",
     "observado": "Hay acciones por reorganizar",
     "leeBien": "Reconociste una señal preocupante y avisaste antes de organizar el patio. La prevención se planifica después del aviso. Los tiempos son valores de la simulación.",

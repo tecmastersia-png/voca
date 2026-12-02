@@ -47,3 +47,5 @@ button.sim-e{min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;ba
 .sim-guia .gana{background:#eaf7ef;border-radius:12px;padding:9px 12px;font-size:14.5px;margin:0 0 14px}.sim-guia .main{width:100%;min-height:48px;border-radius:14px;background:#2f5fe0;color:#fff;font-weight:600;font-size:16px}
 body.en-sim #chat{z-index:12}
 @media(max-width:560px){.sim-acc{display:grid;grid-template-columns:auto auto;gap:6px}.sim-acc button.ico{min-height:40px}}
+
+.sim-guia-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}.sim .sim-voz{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:0;border-radius:999px;background:#eef1ff;color:#2f4fd0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.sim .sim-voz svg{width:18px;height:18px}.sim .sim-voz.on{background:#2f5fe0;color:#fff}

@@ -1,9 +1,9 @@
 # Estado de VOCA (tablero del equipo)
 
-Lo actualiza TecMasters en cada subida. Última: dom 29-nov-2026, noche. Cierre: **mié 2-dic, 4:00 p. m.** (entregar antes de 2:00 p. m.).
+Lo actualiza TecMasters en cada subida. Última: mié 2-dic-2026, madrugada. Cierre: **mié 2-dic, 4:00 p. m.** (entregar antes de 2:00 p. m.).
 
 ## En línea
-https://voca.crm-ia.org (con contraseña). Guardar en GitHub no actualiza la web: TecMasters revisa, prueba y publica.
+https://voca.crm-ia.org (**abierta, sin contraseña**, a pedido de TecMasters para que Codex la pruebe; se puede volver a cerrar al publicar sin `--abierto`). Guardar en GitHub no actualiza la web: TecMasters revisa, prueba y publica.
 
 ## Hecho
 - Ocho islas jugables, 24 casos, cinco tipos de escena.
@@ -31,6 +31,14 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - Lun 30, 10 p. m.: recorrido completo en celular real o se corta la segunda isla.
 - Mar 1, noche: congelar. Grabar video.
 - Mié 2, antes de 2:00 p. m.: entregar.
+
+## 2-dic (madrugada)
+- Los 24 juegos tienen tarjeta «Cómo se juega» (3 pasos, «Ganas si:» y pista) y botón Eko dentro del juego; tras 15 s sin avanzar aparece una pista.
+- Ocho juegos rehechos con Codex (recreo, turno, agua, losa, sobras, carta, socios, carga) y bodega rehecha: conectar el flujo de una compra y protegerla de cobros dobles. El robot los termina en los 4 modos.
+- Eko explica por qué aparece cada carrera (IA, verificada contra las fichas) y qué podría no encajar.
+- Inicio más corto: dos preguntas, el caso en una sola pantalla y el acuerdo familiar un tema a la vez con botón de voz.
+- 87 de 87 pruebas.
+- En curso: ronda gráfica de Codex en 5 equipos (quitar lo que sobra, mejor encuadre en celular, que el problema se vea pasar).
 
 ## 30-nov (madrugada)
 - Arte nuevo en Arte, Ingeniería, Negocios y Servicios; cielo propio en cada isla.

@@ -82,6 +82,15 @@
     "leeCosto": "Funciona, pero pasa el presupuesto. ¿Qué podría quedar para después?",
     "leeLuz": "La luz ayuda de noche y cuesta más. El símbolo propio hace el resto. Son valores del simulador.",
     "leeSimple": "Sin luz cuesta menos, pero de noche se pierde. Es una decisión válida si vende de día. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Mira los dos letreros y escucha a la panadera y la clienta; pulsa «Empezar».",
+     "Arrastra colores y símbolo; ajusta el tamaño.",
+     "Pulsa «Probar en la calle» y mira de día y de noche."
+    ],
+    "gana": "Ganas con 75 % de reconocimiento de día y un costo de hasta S/ 480.",
+    "atasco": "Contraste fuerte y un símbolo grande se reconocen de lejos."
    }
   }
  },
@@ -255,6 +264,15 @@
     "leeGrande": "La letra grande se lee de lejos y permite usar menos señales, aunque cada una cuesta más. El contraste hizo la diferencia con poca luz.",
     "leeChica": "Con letra pequeña gastaste menos, pero hay que acercarse para leer. Funciona porque pusiste las señales justo en los cruces.",
     "leeFalta": "Fíjate en el piso rojo: ahí la gente duda. Una señal sirve si se ve antes del cruce, no después."
+   },
+   "guia": {
+    "pasos": [
+     "Pulsa «Ver el simulacro» y mira dónde dudan.",
+     "Arrastra señales; toca una y pulsa «Girar flecha».",
+     "Pulsa «Hacer el simulacro» y revisa con ambas luces."
+    ],
+    "gana": "Ganas si todos salen en 55 s, con hasta 3 entradas erradas y S/ 300 de costo.",
+    "atasco": "Pon una señal donde la gente dudó y gira la flecha hacia la salida."
    }
   }
  },
@@ -385,6 +403,15 @@
     "leeCosto": "Quedó bien, pero pasa el presupuesto del barrio. Revisa pintura y sellador.",
     "leeBuena": "Sellaste lo húmedo y usaste buena pintura. Las tres voces se ven. Son valores del simulador.",
     "leeSimple": "Con pintura común y buena preparación alcanzó. Habrá que repasarla antes. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha a los tres grupos y mira la pared; pulsa «Empezar».",
+     "Mide y sella el muro; arrastra bocetos a los paños.",
+     "Pulsa «Ver tres años» y revisa el resultado."
+    ],
+    "gana": "Ganas si cada grupo tiene 25 %, se pierde hasta 45 % de pintura y gastas S/ 560.",
+    "atasco": "Sella el muro antes de pintar: si no, la humedad lo pela."
    }
   }
  }

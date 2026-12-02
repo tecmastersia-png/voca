@@ -91,6 +91,15 @@
     "leePocas": "Algunas personas se fueron de la cola. Mira qué carpa necesita más personal.",
     "leeEspera": "Todo se hizo bien, pero la espera fue larga. Mueve personal a la carpa con más cola.",
     "leeBien": "Conversar sin apuro tomó más personal, y valió la pena: hubo confianza. Es una simulación con valores de juego."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha a las tres personas y mira la caja fría; pulsa «Empezar».",
+     "Arrastra personal a las carpas y la caja a la sombra.",
+     "Ajusta «Horario» y «Conversar»; abre la campaña."
+    ],
+    "gana": "Ganas si atiendes a 22, informas al 90 %, nadie espera más de 12 min y cuidas la caja.",
+    "atasco": "La caja fría va a la sombra; luego reparte al personal."
    }
   }
  },
@@ -153,140 +162,74 @@
   },
   "sim": {
    "nombre": "recreo",
-   "titulo": "Calor en el patio",
-   "resultado": "Observaste, mediste y decidiste a quién atender primero.",
+   "titulo": "Simulación: calor en el patio",
+   "resultado": "Exploraste cómo priorizar un aviso y organizar la prevención.",
    "requisitos": {
-    "minutos": 14,
     "espera": 5
    },
-   "vasos": 7,
-   "panos": 3,
    "personas": [
     {
-     "nom": "Marco",
-     "x": -6.3,
-     "z": -1.0,
-     "ang": 1.1,
-     "temp": 38.6,
-     "hid": 62,
-     "act": 0.1,
-     "vel": 0.5,
-     "ruta": 0.6,
-     "postura": "sentada",
+     "n": "Marco",
+     "dice": "Tengo mucha sed y dolor de cabeza.",
      "piel": 12157024,
-     "cabello": "corto",
-     "alto": 1.6,
-     "dice": "Está sentado al sol y respira rápido.",
-     "respuesta": "Me duele la cabeza y tengo mucha sed."
+     "cabello": "corto"
     },
     {
-     "nom": "Lucía",
-     "x": 1.6,
-     "z": 1.5,
-     "ang": -0.4,
-     "temp": 38.8,
-     "hid": 58,
-     "act": 0.6,
-     "vel": 0.55,
-     "ruta": 1.6,
-     "postura": "",
-     "confusa": true,
+     "n": "Lucía",
+     "dice": "¿Ya es la salida? No recuerdo dónde estoy.",
      "piel": 13672568,
-     "cabello": "largo",
-     "alto": 1.58,
-     "dice": "Camina sin rumbo y tarda en responder.",
-     "respuesta": "¿Ya es la salida? No... no recuerdo."
+     "cabello": "largo"
     },
     {
-     "nom": "Diego",
-     "x": -1.8,
-     "z": 2.3,
-     "ang": 0.6,
-     "temp": 37.2,
-     "hid": 82,
-     "act": 1,
-     "vel": 2.1,
-     "ruta": 2.8,
-     "postura": "",
+     "n": "Rosa",
+     "dice": "Siento calor y un poco de mareo.",
      "piel": 9067070,
-     "cabello": "corto",
-     "alto": 1.64,
-     "dice": "Corre, suda y se ríe.",
-     "respuesta": "Estoy bien, solo cansado."
+     "cabello": "largo"
+    }
+   ],
+   "acciones": [
+    {
+     "n": "Pedir ayuda",
+     "corto": "AVISO",
+     "dice": "Avisas al personal responsable de la simulación."
     },
     {
-     "nom": "Ana",
-     "x": 4.2,
-     "z": 2.2,
-     "ang": -1,
-     "temp": 37.1,
-     "hid": 84,
-     "act": 0.8,
-     "vel": 1.6,
-     "ruta": 2,
-     "postura": "",
-     "piel": 12157024,
-     "cabello": "mono",
-     "alto": 1.55,
-     "dice": "Juega y toma descansos.",
-     "respuesta": "Todo bien. Traje mi botella."
+     "n": "Acompañar a sombra",
+     "corto": "SOMBRA",
+     "dice": "La persona queda acompañada en un lugar con sombra."
     },
     {
-     "nom": "Julio",
-     "x": 5.8,
-     "z": -1.7,
-     "ang": -0.9,
-     "temp": 37.3,
-     "hid": 80,
-     "act": 0.1,
-     "vel": 0.5,
-     "ruta": 0.4,
-     "postura": "sentada",
-     "piel": 13672568,
-     "cabello": "rapado",
-     "alto": 1.62,
-     "dice": "Está sentado conversando.",
-     "respuesta": "Descanso un rato, nada más."
+     "n": "Abrir toldo",
+     "corto": "TOLDO",
+     "dice": "El toldo da sombra al patio; requiere preparación."
     },
     {
-     "nom": "Rosa",
-     "x": -3.7,
-     "z": 3.7,
-     "ang": 0.2,
-     "temp": 38.2,
-     "hid": 60,
-     "act": 0.4,
-     "vel": 0.6,
-     "ruta": 1.1,
-     "postura": "",
-     "piel": 9067070,
-     "cabello": "largo",
-     "alto": 1.57,
-     "dice": "Camina lento, con la cabeza baja.",
-     "respuesta": "Siento calor y un poco de mareo."
+     "n": "Jugar por turnos",
+     "corto": "TURNOS",
+     "dice": "Los turnos incluyen pausas; se juega menos tiempo seguido."
     }
    ],
    "textos": {
-    "observar": "Mira cómo se mueven. Toca a quien te preocupe y mídelo.",
-    "medir": "Lleva el termómetro a la frente o el reloj a la muñeca.",
-    "quieto": "Midiendo…",
-    "frente": "El termómetro va en la frente.",
-    "muneca": "El reloj va en la muñeca, para contar el pulso.",
-    "atender": "Lleva a cada persona a la sombra. Reparte agua y paños. El tiempo corre.",
-    "sinAgua": "Ya no queda agua.",
-    "sinPano": "Ya no quedan paños.",
-    "lleno": "Acércala más a un lugar libre en la sombra.",
-    "acerca": "Llévalo hasta una persona.",
-    "avisado": "La posta viene y la familia ya sabe.",
-    "turnosSi": "Ahora juegan por turnos y descansan.",
-    "turnosNo": "Vuelven a jugar todos a la vez.",
-    "toldo": "El toldo da sombra a la zona de juego.",
-    "eToldo": "Abrir toldo",
-    "cumple": "Nadie quedó en riesgo",
-    "observado": "El patio mejoró, con cosas por corregir",
-    "leeTurnos": "Además de atender, cambiaste el juego: por turnos, nadie vuelve a calentarse tanto. Se juega menos rato. Los límites son valores del simulador.",
-    "leeToldo": "Atendiste y además diste sombra al patio. Abrir el toldo tomó tiempo mientras alguien esperaba: priorizar es parte del trabajo.",
-    "leeNada": "Atendiste a quienes estaban mal, pero el sol y el juego siguen igual. Mañana puede repetirse."
+    "mirar": "Simulación: escucha a las tres personas del patio.",
+    "decidir": "Ordena tres acciones del 1 al 3, empezando por la más urgente.",
+    "ensayo": "La simulación reproduce tu orden de acciones.",
+    "mal": "La prevención llegó antes del aviso: la persona sigue esperando ayuda.",
+    "cumple": "Aviso y prevención organizados",
+    "observado": "Hay acciones por reorganizar",
+    "leeBien": "Reconociste una señal preocupante y avisaste antes de organizar el patio. La prevención se planifica después del aviso. Los tiempos son valores de la simulación.",
+    "leeMal": "Una respuesta confusa es una señal preocupante. Prioriza pedir ayuda antes de organizar la prevención. Los tiempos son valores de la simulación.",
+    "espera": "Esperando ayuda",
+    "avisada": "Aviso enviado",
+    "probar": "Ensayar el orden"
+   },
+   "guia": {
+    "pasos": [
+     "Escucha a las tres personas del patio; pulsa «Empezar».",
+     "Ordena las tres acciones del 1 al 3: primero lo más urgente.",
+     "Pulsa «Ensayar el orden» y mira si llega la ayuda."
+    ],
+    "gana": "Ganas si avisas y acompañas antes de organizar la prevención.",
+    "atasco": "Una respuesta confusa es una señal de alerta: el aviso va primero."
    }
   }
  },
@@ -333,8 +276,8 @@
   },
   "sim": {
    "nombre": "turno",
-   "titulo": "La entrega del turno",
-   "resultado": "Revisaste cuatro camas y entregaste lo importante.",
+   "titulo": "Simulación: entrega del turno",
+   "resultado": "Exploraste cómo comunicar observaciones y pendientes entre turnos.",
    "requisitos": {
     "min": 8
    },
@@ -434,7 +377,7 @@
     {
      "t": "Cama 2: dolor leve",
      "f": 1,
-     "cri": true,
+     "cri": false,
      "cama": 1
     },
     {
@@ -457,18 +400,34 @@
     }
    ],
    "textos": {
-    "ronda": "Lleva el carrito a cada cama. Mira sus datos y decide si alguien necesita ayuda.",
+    "ronda": "Simulación: lleva el carrito a las cuatro camas y observa cada cambio.",
     "ayudaSi": "El equipo médico va a la cama. Bien visto.",
     "ayudaNo": "Revisan esa cama: está estable. Mira quién cambió.",
-    "entrega": "Arrastra cada dato a su fila. Entrega lo importante y deja lo que distrae.",
+    "entrega": "Ordena por fila los datos de cada cama. Incluye lo que falta.",
     "bien": "Va en esa fila.",
     "otra": "Ese dato se entiende mejor en: {f}.",
-    "cumple": "Nadie queda sin atención por un dato perdido",
-    "observado": "La entrega dejó algo sin cubrir",
-    "leeAlerta": "La entrega ordena, pero alguien estaba cambiando y necesitaba ayuda en ese momento.",
-    "leeFalta": "Faltó un dato importante o quedó en otra fila. Quien entra no puede adivinarlo.",
-    "leeRuido": "Está lo importante, pero mezclado con datos que distraen y alargan la entrega.",
-    "leeBien": "Observaste, pediste ayuda a tiempo y entregaste con un orden claro. Es una simulación: los valores son de juego."
+    "cumple": "Entrega organizada",
+    "observado": "La entrega dejó pendientes",
+    "leeAlerta": "En esta simulación el aviso por el cambio quedó pendiente. Comunicar lo observado no sustituye avisar al equipo.",
+    "leeFalta": "Una entrega por paciente identifica a la persona, lo observado, lo hecho y lo pendiente. Revisa las tarjetas que faltan o están en otra fila.",
+    "leeRuido": "Los datos ajenos a la atención alargan la entrega y pueden distraer. El caso y sus tiempos son simulados.",
+    "leeBien": "Avisaste por el cambio y organizaste quién es la persona, qué observaste, qué se hizo y qué falta. La entrega por paciente evita perder información. El caso y sus tiempos son simulados.",
+    "tarjeta": "Pedir ayuda",
+    "verSala": "Ver la sala",
+    "preparar": "Preparar la entrega",
+    "avisoHecho": "Cama 3: se avisó|al equipo",
+    "avisoPendiente": "Cama 3: aviso|pendiente",
+    "ensayo": "La simulación revisa la entrega y sus pendientes.",
+    "ensayoDato": "Datos revisados"
+   },
+   "guia": {
+    "pasos": [
+     "Lleva el carrito a las cuatro camas y mira qué cambió.",
+     "Lleva la tarjeta de aviso a la cama que empeoró.",
+     "Ordena los datos de cada cama en su fila y entrega el turno."
+    ],
+    "gana": "Ganas si avisas a tiempo y cada cama dice qué se vio, qué se hizo y qué falta.",
+    "atasco": "Compara las camas: una cambió desde la última ronda. Esa necesita aviso."
    }
   }
  }

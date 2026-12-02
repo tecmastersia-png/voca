@@ -187,6 +187,15 @@
     "leeJusta": "Las ventas quedaron repartidas: nadie se siente al fondo. Quizá se vendería más con todo en la entrada, pero otros perderían.",
     "leeVende": "La feria vende bien, pero los puestos del fondo reciben menos gente. Administrar también es decidir a quién le toca mejor lugar.",
     "leeFalta": "Hay espacio para caminar, pero faltan ventas. Prueba acercar los puestos al camino de la gente. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Pulsa «Ver un día de feria» y mira los atascos.",
+     "Arrastra los puestos; selecciónalos y usa «Girar».",
+     "Pulsa «Abrir la feria» y mira tres momentos."
+    ],
+    "gana": "Ganas si vendes S/ 1150, todos pueden pasar y los atascos no pasan del 20 %.",
+    "atasco": "Deja un pasillo libre: separa los puestos que tienen cola."
    }
   }
  },
@@ -305,6 +314,15 @@
     "leeCarga": "El taller funciona, pero la carga obliga a mover cajas. Lo primero que se entrega va junto a la puerta.",
     "leeRevisa": "Revisar toma tiempo, pero evita devoluciones. Pusiste gente donde hacía falta. Son valores del simulador.",
     "leeSin": "Sin revisar vas más rápido y dependes de que la etiqueta esté bien. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Mira las cajas sin nombre, la mesa mezclada y la camioneta; pulsa «Empezar».",
+     "Arrastra estaciones y personas a los círculos.",
+     "Abre el despacho, carga las cajas y sal a repartir."
+    ],
+    "gana": "Ganas si despachas con 1 error como máximo en 180 min y mueves 1 caja extra como máximo.",
+    "atasco": "Ordena en fila: recibir, etiquetar, armar y cargar."
    }
   }
  },
@@ -380,32 +398,56 @@
   },
   "sim": {
    "nombre": "socios",
-   "titulo": "Seis semanas en la juguería",
-   "resultado": "Dirigiste una juguería durante seis semanas.",
-   "requisitos": {
-    "caja": 800,
-    "merma": 12,
-    "conf": 65
-   },
+   "titulo": "Decisiones en la juguería",
+   "resultado": "Comparaste dos compras semanales en la juguería.",
+   "requisitos": {},
    "textos": {
-    "mirar": "Escucha a las socias y mira el cuaderno.",
-    "o1": "Alma: «Trabajo 40 horas y mis ideas nunca se prueban».",
-    "o2": "Berta: «Vengo 15 horas y hago las cuentas de noche. Me asusta gastar».",
-    "o3": "Ayudante: «Cada una me pide algo distinto».",
-    "o4": "Hay S/ 300 en caja. La fruta que sobra se pierde.",
-    "decide": "Mueve las correderas y acuerden las reglas. Luego abre la semana.",
-    "semana": "Mira quién compra y quién se va.",
-    "faltaGente": "Hubo cola: faltaron horas para atender.",
-    "faltaFruta": "Se acabó la fruta antes.",
-    "sobra": "Sobró fruta y se perdió.",
-    "justo": "Alcanzó casi justo.",
-    "cumple": "El negocio y la amistad siguen",
-    "observado": "El negocio sigue, con un pendiente",
-    "leeConf": "Los números importan, pero las horas disparejas y decidir a solas gastan la confianza.",
-    "leeCaja": "Se llevan mejor, pero la caja no alcanza. Prueba otro precio o compra según lo que se vende.",
-    "leeMerma": "Hay ventas, pero se pierde mucha fruta. Comprar menos también es ganar.",
-    "leeNuevo": "Probar un sabor con un límite dejó contentas a las dos: hay ideas y hay control. Son valores del simulador.",
-    "leeCuida": "Sin sabor nuevo gastaste menos y creció la caja, pero Alma tiene menos espacio para crear. Son valores del simulador."
+    "tablero": "PLAN DE LA JUGUERÍA",
+    "acuerdo": "Acuerdo",
+    "compra": "Fruta comprada",
+    "unidades": "unidades",
+    "rango": "Mueve la pieza: 40 a 120 unidades",
+    "reunion": "Reunión semanal",
+    "tareas": "Reparto de tareas",
+    "semana": "Semana",
+    "merma": "Fruta perdida",
+    "ajusta": "Ajusta la compra para la segunda semana y vuelve a probar.",
+    "decide": "Arrastra las dos tarjetas al acuerdo y ajusta la compra de fruta.",
+    "probar": "Probar semana",
+    "incompleto": "Falta reunión o reparto de tareas: el acuerdo está incompleto.",
+    "ensayo": "Observa la venta y las cajas que quedan sin vender.",
+    "sobra": "Sobran {n} unidades: se pierden y bajan la caja.",
+    "falta": "Se acabó la fruta antes de atender toda la demanda.",
+    "justo": "Se vendió toda la fruta comprada.",
+    "cumple": "El plan redujo la pérdida",
+    "observado": "El plan dejó un pendiente",
+    "comprada": "Fruta comprada",
+    "vendida": "Fruta vendida",
+    "hasta": "hasta 10 unidades",
+    "caja": "Caja final",
+    "ficticia": "valores del simulador",
+    "completo": "2 tarjetas",
+    "dos": "2 tarjetas",
+    "leeMerma": "Comparaste compras y ventas. Comprar por encima de la demanda deja fruta que se pierde. Las cantidades y costos son valores del simulador.",
+    "leeBien": "Comparaste compras y ventas. Planificar el inventario con lo vendido y dejar claras las tareas ayuda a decidir. Las cantidades y costos son valores del simulador.",
+    "socia1": "Socia creativa",
+    "socia2": "Socia de cuentas",
+    "ayudante": "Ayudante",
+    "fruta": "Fruta sobrante",
+    "o1": "Quiero probar sabores nuevos.",
+    "o2": "Quiero cuidar el dinero de la compra.",
+    "o3": "Necesito saber qué tarea me corresponde.",
+    "o4": "Sobró fruta de la semana anterior. Lo que no se vende se pierde.",
+    "mirar": "Escucha a las dos socias y a la ayudante; observa la fruta."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha a las socias y mira la fruta que sobró; pulsa «Empezar».",
+     "Arrastra la reunión y el reparto de tareas al acuerdo.",
+     "Mueve la compra de fruta, prueba una semana y ajusta."
+    ],
+    "gana": "Ganas si el acuerdo está completo y la fruta comprada se acerca a lo vendido.",
+    "atasco": "Mira cuánta fruta se vendió la semana pasada y compra cerca de eso."
    }
   }
  }

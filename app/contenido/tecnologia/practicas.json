@@ -230,6 +230,15 @@
     "cumple": "El programa pasa todas las pruebas",
     "leeBien": "Un programa corto que además cubre los errores es más fácil de mantener. Las pruebas encontraron lo que a simple vista no se veía.",
     "leeLargo": "Funciona, pero el robot recorre de más. En programación se busca que resuelva bien y también que no desperdicie tiempo."
+   },
+   "guia": {
+    "pasos": [
+     "Pulsa «Ejecutar el programa actual» y mira la falla.",
+     "Toca una línea y agrega órdenes con los botones.",
+     "Pulsa «Ejecutar las pruebas» y corrige lo que falle."
+    ],
+    "gana": "Ganas si pasas las 4 pruebas y el robot avisa cuando no hay libro.",
+    "atasco": "Pulsa «Ejecutar el programa actual» para ver dónde falla el robot."
    }
   }
  },
@@ -552,6 +561,15 @@
     "leeTam": "Se distinguen, pero cuesta acertar. Un botón más grande ayuda a más gente.",
     "leeForma": "La forma funciona con cualquier lente y al sol. El juego conserva sus colores. Son valores del simulador.",
     "leePaleta": "Elegiste colores que se separan bien o agregaste texto. Funciona, aunque depende más de la pantalla. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Mira el juego y escucha a alumno, abuela y profesora; pulsa «Empezar».",
+     "Arrastra formas y colores al celular; ajusta el tamaño.",
+     "Pulsa «Probar con personas» y mira los errores."
+    ],
+    "gana": "Ganas si los botones se distinguen con los 4 lentes y el error es de 5 % o menos.",
+    "atasco": "No dependas solo del color: dale a cada botón una forma distinta."
    }
   }
  }

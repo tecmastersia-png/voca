@@ -81,123 +81,120 @@
    }
   },
   "sim": {
-   "nombre": "cel",
-   "titulo": "Audiencia: el ruido de la losa",
-   "resultado": "Escuchaste a todos y mostraste qué ruido está probado.",
-   "requisitos": {
-    "turnos": 12,
-    "certeza": 0.6,
-    "minimo": 4
+   "nombre": "losa",
+   "titulo": "Un acuerdo para la losa",
+   "resultado": "Construiste y pusiste a prueba una propuesta de convivencia.",
+   "textos": {
+    "mirar": "Escucha a las tres partes antes de preparar el acta.",
+    "hacer": "Lleva las necesidades y la medición a los espacios del acta.",
+    "segunda": "Elige una hora, una música y una forma de revisar.",
+    "ensayo": "Comprueba el acuerdo durante un ensayo simulado.",
+    "durante": "La noche simulada muestra ensayo, descanso y seguimiento.",
+    "bien": "La propuesta permite ensayar y prevé comprobar el descanso.",
+    "mal": "La propuesta dejó una necesidad o la comprobación pendiente.",
+    "informe": "Un acuerdo que se puede revisar",
+    "lectura": "La mediación busca recoger intereses, acordar compromisos concretos y revisar si funcionan. Esta prueba usa horarios y niveles ficticios; no demuestra que las partes hayan aceptado.",
+    "revisar": "Ajustar el acta",
+    "probar": "Ensayar acuerdo",
+    "siguiente": "Continuar",
+    "faltan": "Completa los tres espacios del acta.",
+    "error": "Sin medición el ruido queda desconocido: falta comprobar el descanso.",
+    "revision": "Medición y revisión",
+    "estado": "Ensayo simulado",
+    "pendiente": "Pendiente",
+    "logrado": "Previsto",
+    "paso": "Necesidades recogidas",
+    "afirma": "Decisiones tomadas",
+    "seleccion": "Opciones elegidas",
+    "observado": "En el acta",
+    "investigar": "Pendiente"
    },
-   "partes": [
+   "observaciones": [
     {
      "n": "Vecina",
-     "dice": [
-      "Trabajo de madrugada. El parlante retumba en mi cuarto.",
-      "No quiero que cierren la losa: quiero dormir."
-     ]
+     "dice": "Necesito descansar temprano porque trabajo de madrugada."
     },
     {
      "n": "Grupo de baile",
-     "dice": [
-      "Ensayamos cuarenta minutos, tres noches por semana.",
-      "No tenemos otro lugar. Podemos bajar el volumen."
-     ]
+     "dice": "Necesitamos un lugar para ensayar 40 minutos."
     },
     {
      "n": "Junta vecinal",
-     "dice": [
-      "Recibimos quejas, pero nadie midió el ruido.",
-      "Los domingos también hay partidos hasta tarde."
+     "dice": "No hay reglas claras de horario ni volumen; podemos revisarlas juntos."
+    }
+   ],
+   "fases": [
+    {
+     "objetivo": "hacer",
+     "casas": [
+      "Descanso",
+      "Ensayo",
+      "Medición"
+     ],
+     "piezas": [
+      {
+       "n": "Dormir temprano",
+       "destino": 0
+      },
+      {
+       "n": "Ensayar 40 min",
+       "destino": 1
+      },
+      {
+       "n": "Medir el ruido",
+       "destino": 2
+      }
+     ]
+    },
+    {
+     "objetivo": "segunda",
+     "casas": [
+      "Hora de cierre",
+      "Música",
+      "Seguimiento"
+     ],
+     "piezas": [
+      {
+       "n": "Hasta las 8",
+       "destino": 0,
+       "v": 0
+      },
+      {
+       "n": "Hasta las 9",
+       "destino": 0,
+       "v": 1
+      },
+      {
+       "n": "Parlante bajo",
+       "destino": 1,
+       "v": 0
+      },
+      {
+       "n": "Palmas",
+       "destino": 1,
+       "v": 1
+      },
+      {
+       "n": "Medir y revisar",
+       "destino": 2,
+       "v": 0
+      },
+      {
+       "n": "Sin medición",
+       "destino": 2,
+       "v": 1
+      }
      ]
     }
    ],
-   "momentos": [
-    {
-     "n": "Ensayo"
-    },
-    {
-     "n": "Parlante"
-    },
-    {
-     "n": "Otros ruidos"
-    },
-    {
-     "n": "Descanso"
-    },
-    {
-     "n": "Reglas"
-    }
-   ],
-   "pruebas": [
-    {
-     "n": "Video con hora",
-     "ico": "foto",
-     "va": 0,
-     "peso": 0.7,
-     "dice": "El video muestra que el ensayo dura 40 minutos.",
-     "no": "El video muestra cuánto dura el ensayo."
-    },
-    {
-     "n": "Medición de ruido",
-     "ico": "otro",
-     "va": 1,
-     "peso": 0.76,
-     "dice": "El ruido sube solo cuando se usa el parlante grande.",
-     "no": "La medición compara el ruido con y sin parlante."
-    },
-    {
-     "n": "Un comentario",
-     "ico": "msj",
-     "va": 2,
-     "peso": 0.2,
-     "dice": "Alguien dijo que también pasan motos. Es un indicio débil.",
-     "no": "Ese comentario habla de otros ruidos de la calle."
-    },
-    {
-     "n": "Horario de trabajo",
-     "ico": "papel",
-     "va": 3,
-     "peso": 0.68,
-     "dice": "La vecina entra a trabajar a las 4 de la mañana.",
-     "no": "El horario muestra cuándo necesita descansar la vecina."
-    },
-    {
-     "n": "Acta de la junta",
-     "ico": "papel",
-     "va": 4,
-     "peso": 0.66,
-     "dice": "El acta muestra que la losa no tenía reglas de horario ni volumen.",
-     "no": "El acta habla de las reglas de la losa."
-    },
-    {
-     "n": "Foto de la losa",
-     "ico": "foto",
-     "va": -1,
-     "peso": 0,
-     "dice": "",
-     "no": "La foto muestra el lugar, pero no prueba el ruido ni el horario."
-    }
-   ],
-   "textos": {
-    "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
-    "sinTurnos": "La jueza indica que ya no quedan turnos.",
-    "yaDijo": "Ya dijo todo lo que sabe.",
-    "armar": "Lleva cada prueba al momento que demuestra.",
-    "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
-    "sinDecir": "toca",
-    "probado": "probado",
-    "noProbado": "falta prueba",
-    "alegato": "Presentas el caso. Escucha las objeciones.",
-    "inicio": "La escucho. ¿Qué puede sostener con pruebas?",
-    "objeta": "Objeción: sobre «{m}» no hay prueba suficiente.",
-    "omite": "Sobre «{m}» sí había prueba y no la usaste.",
-    "honesto": "Reconoce que sobre «{m}» falta prueba. Eso da confianza.",
-    "cumple": "Un caso sostenido con pruebas",
-    "observado": "El caso tiene puntos débiles",
-    "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
-    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
-    "leeBien": "Quedó probado que el problema es el parlante y la falta de reglas, no el baile. Así se puede acordar sin cerrar la losa ni quitarle el descanso a nadie."
+   "guia": {
+    "pasos": [
+     "Escucha a las tres partes; pulsa «Empezar».",
+     "Lleva las necesidades y la medición a los espacios del acta.",
+     "Elige hora, música y cómo revisar; pulsa «Ensayar acuerdo»."
+    ],
+    "gana": "Ganas si todos pueden ensayar o descansar y el acuerdo se puede revisar.",
+    "atasco": "Sin una medición del ruido nadie puede comprobar el acuerdo: ponla en el acta."
    }
   }
  },
@@ -416,6 +413,15 @@
     "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
     "leeBien": "Quedó claro que la caja ya tenía un golpe al empacar, pero no cuándo se rompió la pantalla. Con eso pueden acordar una solución sin culpar a nadie a ciegas.",
     "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha la versión de cada persona; pulsa «Empezar».",
+     "Arrastra las pruebas a los momentos que demuestran.",
+     "Marca cada momento y presenta ante la jueza."
+    ],
+    "gana": "Ganas si pruebas los 4 momentos, escuchas parejo y no afirmas nada sin prueba.",
+    "atasco": "Cada prueba va al momento que muestra: arrástrala a ese casillero."
    }
   }
  },
@@ -496,123 +502,113 @@
    }
   },
   "sim": {
-   "nombre": "cel",
-   "titulo": "Audiencia: el agua turbia",
-   "resultado": "Separaste lo probado de lo que solo se supone.",
-   "requisitos": {
-    "turnos": 12,
-    "certeza": 0.6,
-    "minimo": 4
-   },
-   "partes": [
-    {
-     "n": "Familias",
-     "dice": [
-      "Hace dos semanas el agua baja turbia.",
-      "De noche se pone peor."
-     ]
-    },
-    {
-     "n": "Taller",
-     "dice": [
-      "Nos culpan, pero nadie revisó nada.",
-      "Hay un tubo viejo detrás. No sabemos si gotea."
-     ]
-    },
-    {
-     "n": "Colegio",
-     "dice": [
-      "Anotamos el color del agua cada día.",
-      "Después de la lluvia cambia más arriba del taller."
-     ]
-    }
-   ],
-   "momentos": [
-    {
-     "n": "Río arriba"
-    },
-    {
-     "n": "Tubo viejo"
-    },
-    {
-     "n": "Quién lo hizo"
-    },
-    {
-     "n": "Río abajo"
-    },
-    {
-     "n": "Fechas"
-    }
-   ],
-   "pruebas": [
-    {
-     "n": "Muestra de arriba",
-     "ico": "otro",
-     "va": 0,
-     "peso": 0.66,
-     "dice": "Antes del taller el agua ya baja un poco turbia cuando llueve.",
-     "no": "Esa muestra se tomó río arriba."
-    },
-    {
-     "n": "Foto del tubo",
-     "ico": "foto",
-     "va": 1,
-     "peso": 0.7,
-     "dice": "La foto muestra el tubo oxidado y goteando.",
-     "no": "La foto muestra el tubo detrás del taller."
-    },
-    {
-     "n": "Un rumor",
-     "ico": "msj",
-     "va": 2,
-     "peso": 0.15,
-     "dice": "Dicen que alguien botó algo de noche. Nadie lo vio: no es prueba.",
-     "no": "El rumor habla de quién pudo hacerlo."
-    },
-    {
-     "n": "Muestra de abajo",
-     "ico": "otro",
-     "va": 3,
-     "peso": 0.74,
-     "dice": "Después del tubo, la turbidez sube mucho.",
-     "no": "Esa muestra se tomó río abajo."
-    },
-    {
-     "n": "Cuaderno del colegio",
-     "ico": "papel",
-     "va": 4,
-     "peso": 0.72,
-     "dice": "El cuaderno muestra desde qué día cambió el agua.",
-     "no": "El cuaderno registra fechas y colores."
-    },
-    {
-     "n": "Boleta de reparación",
-     "ico": "papel",
-     "va": -1,
-     "peso": 0,
-     "dice": "",
-     "no": "Esa boleta es de otro año: no explica lo que pasa hoy."
-    }
-   ],
+   "nombre": "agua",
+   "titulo": "Investigar el agua turbia",
+   "resultado": "Comparaste indicios y planteaste una revisión.",
    "textos": {
-    "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
-    "sinTurnos": "La jueza indica que ya no quedan turnos.",
-    "yaDijo": "Ya dijo todo lo que sabe.",
-    "armar": "Lleva cada prueba al momento que demuestra.",
-    "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
-    "sinDecir": "toca",
-    "probado": "probado",
-    "noProbado": "falta prueba",
-    "alegato": "Presentas el caso. Escucha las objeciones.",
-    "inicio": "La escucho. ¿Qué puede sostener con pruebas?",
-    "objeta": "Objeción: sobre «{m}» no hay prueba suficiente.",
-    "omite": "Sobre «{m}» sí había prueba y no la usaste.",
-    "honesto": "Reconoce que sobre «{m}» falta prueba. Eso da confianza.",
-    "cumple": "Un caso sostenido con pruebas",
-    "observado": "El caso tiene puntos débiles",
-    "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
-    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
-    "leeBien": "Quedó probado que el tubo gotea y que el agua empeora después. No quedó probado quién lo hizo. Con eso se puede exigir la reparación sin acusar a ciegas."
+    "mirar": "Observa los tres puntos de la quebrada.",
+    "hacer": "Ordena las muestras: primero aguas arriba y luego aguas abajo.",
+    "segunda": "Separa cada afirmación: ¿observada o por investigar?",
+    "ensayo": "Elige una revisión y comprueba tu propuesta.",
+    "durante": "La revisión recorre la quebrada y comprueba lo que se puede afirmar.",
+    "bien": "La propuesta distingue observaciones de lo que falta investigar.",
+    "mal": "Hay una afirmación sin sustento o faltan muestras en orden.",
+    "informe": "Investigar antes de acusar",
+    "lectura": "Comparar muestras ayuda a orientar una investigación. Que el tubo gotee y aumente la turbidez no demuestra que el tubo sea la causa ni quién es responsable. Los valores son del simulador.",
+    "revisar": "Revisar decisiones",
+    "probar": "Comprobar propuesta",
+    "siguiente": "Continuar",
+    "faltan": "Coloca las dos muestras para comparar el recorrido.",
+    "error": "Nadie vio quién lo hizo: esa afirmación queda por investigar.",
+    "revision": "Revisión elegida",
+    "estado": "Resultado de la revisión",
+    "pendiente": "Por corregir",
+    "logrado": "Sustentada",
+    "paso": "Puntos ordenados",
+    "afirma": "Afirmaciones ubicadas",
+    "seleccion": "Elige cómo seguir",
+    "observado": "Observado",
+    "investigar": "Por investigar"
+   },
+   "observaciones": [
+    {
+     "n": "Aguas arriba",
+     "dice": "El agua ya está algo turbia antes del tubo."
+    },
+    {
+     "n": "Tubo viejo",
+     "dice": "El tubo está oxidado y gotea; aún no sabemos qué contiene."
+    },
+    {
+     "n": "Aguas abajo",
+     "dice": "La muestra de abajo se ve más turbia que la de arriba."
+    }
+   ],
+   "fases": [
+    {
+     "objetivo": "hacer",
+     "casas": [
+      "Primero: arriba",
+      "Después: abajo"
+     ],
+     "piezas": [
+      {
+       "n": "Muestra arriba",
+       "destino": 0
+      },
+      {
+       "n": "Muestra abajo",
+       "destino": 1
+      }
+     ]
+    },
+    {
+     "objetivo": "segunda",
+     "casas": [
+      "Observado",
+      "Por investigar"
+     ],
+     "multi": true,
+     "piezas": [
+      {
+       "n": "Tubo gotea",
+       "destino": 0
+      },
+      {
+       "n": "Agua más turbia",
+       "destino": 0
+      },
+      {
+       "n": "Quién lo hizo",
+       "destino": 1
+      }
+     ]
+    },
+    {
+     "objetivo": "ensayo",
+     "casas": [
+      "Plan de revisión"
+     ],
+     "piezas": [
+      {
+       "n": "Nuevas muestras",
+       "destino": 0
+      },
+      {
+       "n": "Revisar tubo y medir",
+       "destino": 0
+      }
+     ]
+    }
+   ],
+   "guia": {
+    "pasos": [
+     "Mira los tres puntos de la quebrada; pulsa «Empezar».",
+     "Ordena las muestras: primero aguas arriba, luego aguas abajo.",
+     "Separa lo observado de lo que falta investigar y elige una revisión."
+    ],
+    "gana": "Ganas si no acusas sin pruebas y propones cómo comprobarlo.",
+    "atasco": "Ver gotear un tubo no prueba que sea la causa: eso va en «por investigar»."
    }
   }
  }

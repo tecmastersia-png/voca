@@ -142,6 +142,15 @@
     "cumple": "La mototaxi frena segura",
     "observado": "Todavía no debe salir a la calle",
     "leeSin": "Sin cambiar la manguera y la pastilla, la mototaxi no frena. Probar antes de entregar evitó un accidente."
+   },
+   "guia": {
+    "pasos": [
+     "Mueve la palanca de la gata arriba y abajo.",
+     "Mide el freno, gira las tuercas y cambia las piezas.",
+     "Ajusta, purga y pulsa «Montar y probar»."
+    ],
+    "gana": "Ganas si frena en hasta 11,5 m en las 3 pruebas, gastando hasta S/ 90.",
+    "atasco": "Arrastra la palanca de la gata arriba y abajo para subir la mototaxi."
    }
   }
  },
@@ -210,6 +219,15 @@
     "leeTaller": "Con dos arreglos baratos alcanzó y se conservó la ruta nueva. Cada prueba aisló una causa. Son valores del simulador.",
     "leeRuta": "Cambiar la ruta ahorra, pero algunos alumnos caminan más. Con los datos, el colegio puede decidir. Son valores del simulador.",
     "leePoco": "El consumo bajó poco. Revisa qué medida estaba más lejos de lo normal."
+   },
+   "guia": {
+    "pasos": [
+     "Toca los cuatro puntos para medir el bus.",
+     "Arrastra un cambio al bus y pruébalo; repite.",
+     "Pulsa «Entregar diagnóstico» después de las pruebas."
+    ],
+    "gana": "Ganas si baja el consumo 25 %, gastas hasta S/ 450 y pruebas 2 cambios por separado.",
+    "atasco": "Toca «Presión de llanta» para empezar a medir."
    }
   }
  },
@@ -315,16 +333,31 @@
     "o2": "El letrero se prende a las 19:00, cuando empiezan los cortes.",
     "o3": "Debe salir a repartir a las 2:00 con la batería llena.",
     "o4": "Su refrigeradora está en la línea A y se apaga con cada corte.",
-    "turnos": "Arrastra cada bloque a su hora. Cambia de línea y decide el letrero.",
+    "turnos": "Arrastra los tres bloques a sus horas. Elige línea y prueba la noche.",
     "noche": "La estación trabaja sola hasta las 6:00. Mira las líneas.",
     "corta": "Se cortó la línea {l}: pidió demasiada corriente.",
     "cumple": "Todos cargan y nadie se queda sin luz",
     "observado": "La noche tuvo problemas",
-    "leeCorte": "Dos equipos a la vez en una línea pasan el límite. Sepáralos por hora o por línea.",
-    "leeCalor": "No se cortó, pero el cable se calentó mucho. Reparte mejor la carga.",
-    "leeFalta": "No hubo cortes, pero un auto no completó su carga. Revisa si su turno alcanza.",
-    "leeLineas": "Usaste las dos líneas y el letrero siguió prendido. Esto es una simulación: en la realidad lo hace personal autorizado.",
-    "leeLetrero": "Apagar el letrero liberó corriente; la estación se vio menos. Esto es una simulación: en la realidad lo hace personal autorizado."
+    "leeCorte": "La potencia de equipos simultáneos puede superar el límite de la línea y causar un corte. Separa los turnos o las líneas. Valores del simulador.",
+    "leeCalor": "La potencia simultánea calentó el cable en este modelo. Reparte los turnos. Valores del simulador.",
+    "leeFalta": "La potencia indica cuánto se demanda a la vez; la energía acumulada depende también del tiempo. Un auto quedó incompleto. Valores del simulador.",
+    "leeLineas": "La potencia de las cargas simultáneas se suma; la energía recibida depende también del tiempo. Son valores del simulador; la instalación real requiere personal autorizado.",
+    "leeLetrero": "La potencia de las cargas simultáneas se suma; la energía recibida depende también del tiempo. Son valores del simulador; la instalación real requiere personal autorizado.",
+    "demo": "Separa los dos bloques en el tiempo y prueba la línea A.",
+    "probarCorto": "Probar línea",
+    "potencia": "Potencia en línea A",
+    "demoMal": "Juntas piden demasiado: la línea se corta y un auto queda sin carga. Mueve un bloque.",
+    "demoBien": "Separadas, las cargas no suman su potencia a la vez.",
+    "continuar": "Organizar la noche"
+   },
+   "guia": {
+    "pasos": [
+     "Es de noche: toca los cuatro puntos de la estación.",
+     "Arrastra los tres bloques a sus horas y elige la línea A o B.",
+     "Prueba la noche y mira si alguna línea se corta."
+    ],
+    "gana": "Ganas si todos cargan a tiempo y ninguna línea se corta.",
+    "atasco": "Dos equipos a la vez en la misma línea suman potencia: sepáralos en horas o líneas."
    }
   }
  }

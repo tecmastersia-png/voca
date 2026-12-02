@@ -61,7 +61,7 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
   for (const [numero,isla] of islas.entries()) {
     j.isla(isla); click(`#q [data-k="${isla}"]`);
     for (let caso=0;caso<3;caso++) {
-      click('#q .opt', caso); click('#q #s'); click('#q #n'); click('#q #n');
+      click('#q .opt', caso); click('#q #n');
       click('#q .opt', (caso+vuelta)%3); click('#q #n');
       for (let momento=0;momento<3;momento++) {
         if (momento===0) { click('#q .opt', (caso+vuelta)%3); click('#q #n'); }
@@ -86,7 +86,7 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
 test('un caso a medias se puede seguir o empezar de nuevo', () => {
   const j=iniciar(), {document:d,click}=j; click('#g'); for (let i=0;i<2;i++) click('#q #n');
   const ids=d.querySelectorAll('#q .isle').map(e=>e.dataset.k);
-  j.isla(ids[0]); click('#q .isle'); click('#q .opt'); click('#q #s'); click('#q #n'); click('#q #n'); click('#q #n');
+  j.isla(ids[0]); click('#q .isle'); click('#q .opt'); click('#q #n'); click('#q #n');
   click('#q .opt'); click('#q #n');
   const antes=d.querySelector('#q h1').textContent; click('#bMap'); click('dialog.cuidado .main');
   assert.equal(d.querySelector('#q h1').textContent, antes, 'Seguir jugando no cambia la pantalla');
@@ -95,7 +95,7 @@ test('un caso a medias se puede seguir o empezar de nuevo', () => {
   j.isla(ids[0]); click(`#q [data-k="${ids[0]}"]`); click('#q .opt');
   click('#q #seguirCaso'); j.avanzar(); assert.match(d.querySelector('#q').textContent, /Entender/);
   click('#bMap'); click('dialog.cuidado .chip'); click(`#q [data-k="${ids[0]}"]`); click('#q .opt'); click('#q #reiniciarCaso');
-  assert.ok(d.querySelector('#q #s'), 'El caso vuelve a su introducción');
+  assert.match(d.querySelector('#q').textContent, /Tu misión/, 'El caso vuelve a su introducción');
 });
 
 test('Eko responde, usa respaldo, limita intentos y protege ante crisis', async () => {

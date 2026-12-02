@@ -91,6 +91,15 @@
     "leeTarde": "Un plato salió tarde. Adelantar ensalada y papas mientras el pollo se cocina es la clave para coordinar.",
     "leeSeco": "Todo salió a tiempo. Con fuego muy fuerte el pollo se dora por fuera antes de cocinarse por dentro: bajar un poco mejora el plato.",
     "leeBien": "Coordinaste tiempos, temperatura y orden a la vez. Eso es una cocina profesional. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Mira el pollo crudo, el piso y el pedido repetido; pulsa «Empezar».",
+     "Arrastra cada riesgo a su lugar y abre el servicio.",
+     "Cocina, arma los platos y súbelos al pase."
+    ],
+    "gana": "Ganas si sirves 3 platos a tiempo, con el pollo a 74 °C y sin desperdicio.",
+    "atasco": "Arrastra el pollo crudo a la bandeja separada."
    }
   }
  },
@@ -169,158 +178,72 @@
   },
   "sim": {
    "nombre": "carta",
-   "titulo": "El sabor que se recuerda",
-   "resultado": "Recreaste el guiso familiar y le diste un toque nuevo.",
-   "requisitos": {
-    "igual": 80,
-    "costo": 12,
-    "nuevo": 15
-   },
-   "meta": [
-    5.1,
-    2.9,
-    1.9,
-    2.6,
-    4.0
-   ],
-   "guia": {
-    "carne": 200,
-    "aji": 40,
-    "sal": 12,
-    "culantro": 40,
-    "zapallo": 60,
-    "limon": 10,
-    "mani": 20
-   },
+   "titulo": "La receta que se recuerda",
+   "resultado": "Comparaste dos versiones de una receta simulada.",
+   "requisitos": {},
    "ingredientes": [
     {
-     "id": "carne",
      "n": "Carne",
-     "col": 9062965,
-     "dosis": 100,
-     "precio": 0.022,
-     "ap": [
-      0.06,
-      0.01,
-      0,
-      0,
-      0
-     ],
-     "nuevo": false
+     "grupo": 0,
+     "valor": 2,
+     "col": 10044746
     },
     {
-     "id": "aji",
      "n": "Ají panca",
-     "col": 9056034,
-     "dosis": 10,
-     "precio": 0.03,
-     "ap": [
-      0.03,
-      0.08,
-      0.03,
-      0.5,
-      0.05
-     ],
-     "nuevo": false
+     "grupo": 1,
+     "valor": 2,
+     "col": 10040125
     },
     {
-     "id": "sal",
-     "n": "Sal",
-     "col": 15921902,
-     "dosis": 4,
-     "precio": 0.005,
-     "ap": [
-      2.2,
-      0,
-      0,
-      0,
-      0
-     ],
-     "nuevo": false
-    },
-    {
-     "id": "culantro",
      "n": "Culantro",
-     "col": 5208634,
-     "dosis": 10,
-     "precio": 0.02,
-     "ap": [
-      0,
-      0,
-      0.1,
-      0,
-      1.0
-     ],
-     "nuevo": false
+     "grupo": 2,
+     "valor": 2,
+     "col": 5215802
     },
     {
-     "id": "zapallo",
      "n": "Zapallo",
-     "col": 14256701,
-     "dosis": 60,
-     "precio": 0.006,
-     "ap": [
-      0,
-      0.2,
-      0,
-      0,
-      0
-     ],
-     "nuevo": false
+     "grupo": 0,
+     "valor": 1,
+     "col": 14256701
     },
     {
-     "id": "limon",
-     "n": "Limón",
-     "col": 12175434,
-     "dosis": 10,
-     "precio": 0.02,
-     "ap": [
-      0,
-      0,
-      1.0,
-      0,
-      0.02
-     ],
-     "nuevo": true
+     "n": "Ají suave",
+     "grupo": 1,
+     "valor": 1,
+     "col": 12543835
     },
     {
-     "id": "mani",
-     "n": "Maní tostado",
-     "col": 13212255,
-     "dosis": 20,
-     "precio": 0.02,
-     "ap": [
-      0.03,
-      0.08,
-      0,
-      0,
-      0
-     ],
-     "nuevo": true
+     "n": "Más culantro",
+     "grupo": 2,
+     "valor": 3,
+     "col": 3907657
     }
    ],
    "textos": {
-    "mirar": "Escucha a tres personas y mira el perfil de sabor.",
-    "o1": "Cocinera: «Nunca escribí la receta. Lleva bastante culantro y ají».",
-    "o2": "Hijo: «Quiero un toque nuevo, pero que siga siendo nuestro guiso».",
-    "o3": "Cliente: «Me recuerda a mi casa. Que no lo cambien del todo».",
-    "o4": "La línea verde es el sabor que la gente recuerda.",
-    "cocina": "Lleva frascos a la olla y mueve el fuego. Acércate a la línea verde.",
-    "quema": "Se está pegando al fondo. Baja el fuego.",
-    "sirve": "Tres personas prueban tu plato.",
-    "si1": "Sabe a lo de siempre.",
-    "no1": "Está bueno, pero no es el que recuerdo.",
-    "si2": "Tiene algo nuevo y me gusta.",
-    "no2": "Es rico, aunque no me sorprende.",
-    "si3": "La cocción está en su punto.",
-    "no3": "Sabe a quemado.",
-    "no4": "La textura no está bien.",
-    "cumple": "Un plato con historia y con un toque propio",
-    "observado": "El plato tiene base, pero falta ajustar",
-    "leeCoc": "El sabor puede estar bien, pero la cocción manda. Mira la temperatura y sirve a tiempo.",
-    "leeSabor": "Todavía se aleja del recuerdo. Compara las puntas del gráfico y ajusta de a poco.",
-    "leeNuevo": "Cambiaste poco y con intención: se reconoce y trae algo nuevo. Son valores del simulador.",
-    "leeFiel": "Respetaste el recuerdo. Es fiel y fácil de repetir, aunque sorprende menos. Son valores del simulador."
+    "mirar": "Escucha el recuerdo de la cocinera.",
+    "recuerdo": "Cocinera: «Recuerdo el guiso con carne, ají panca y culantro. Nunca escribí la receta».",
+    "base": "Arrastra carne, ají panca y culantro a los tres espacios.",
+    "cambio": "Cambia una sola tarjeta y compara las dos pruebas.",
+    "fuego": "Ajusta el fuego simulado y sirve la segunda prueba.",
+    "ensayo": "Compara los resultados de las dos pruebas.",
+    "mala": "Cambiaste varias tarjetas: no sabemos cuál causó la diferencia. Puedes corregirlo.",
+    "buena": "Cambió una tarjeta: puedes relacionarla con la diferencia simulada.",
+    "sinCambio": "Aún no cambiaste ninguna tarjeta.",
+    "fuerte": "El fuego simulado es alto: la preparación se oscurece.",
+    "bien": "El fuego simulado conserva el aspecto del guiso.",
+    "tituloBien": "Dos pruebas comparables",
+    "tituloMal": "Falta aislar el cambio",
+    "lecturaBien": "Estandarizar una receta significa registrar su base para repetirla. Cambiar un ingrediente por vez facilita relacionar el ajuste con el resultado. Los indicadores de sabor y fuego son valores del simulador; no sustituyen una degustación.",
+    "lecturaMal": "Registrar la receta base permite repetirla. Para saber qué cambio produjo una diferencia, prueba un ingrediente por vez. Los indicadores de sabor y fuego son valores del simulador; no sustituyen una degustación."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha el recuerdo de la cocinera; pulsa «Empezar».",
+     "Arrastra carne, ají panca y culantro a los tres espacios.",
+     "Cambia una sola tarjeta, ajusta el fuego y compara las dos pruebas."
+    ],
+    "gana": "Ganas si cambias una sola cosa y el fuego no quema el guiso.",
+    "atasco": "Si cambias dos tarjetas no sabrás cuál hizo la diferencia: cambia solo una."
    }
   }
  },
@@ -437,145 +360,57 @@
   },
   "sim": {
    "nombre": "sobras",
-   "titulo": "Que no se bote",
-   "resultado": "Mediste, separaste y planificaste una semana de cocina.",
+   "titulo": "Cada bandeja tiene una historia",
+   "resultado": "Revisaste bandejas y probaste una cantidad de raciones.",
    "requisitos": {
-    "bota": 35,
-    "antes": 95,
-    "baja": 60,
-    "falta": 28
+    "pedidos": 50
    },
-   "pedidos": [
-    42,
-    55,
-    38,
-    60,
-    71
-   ],
    "bandejas": [
     {
      "n": "Arroz sin servir",
-     "kg": 3.2,
-     "t": 64,
-     "h": 1,
-     "col": [
-      15920344,
-      15130566
-     ],
-     "serv": false,
-     "casc": false
+     "hist": "Registro completo: no se sirvió; conservación registrada.",
+     "destino": 2,
+     "col": 14272929
     },
     {
-     "n": "Arroz de mesas",
-     "kg": 1.4,
-     "t": 30,
-     "h": 2,
-     "col": [
-      15920344,
-      14266506
-     ],
-     "serv": true,
-     "casc": false
+     "n": "Guiso sin registro",
+     "hist": "Falta el registro de conservación.",
+     "destino": 0,
+     "col": 9988163
     },
     {
-     "n": "Verdura cortada",
-     "kg": 1.8,
-     "t": 5,
-     "h": 1,
-     "col": [
-      7313994,
-      14256701,
-      13193021
-     ],
-     "serv": false,
-     "casc": false
-    },
-    {
-     "n": "Guiso olvidado",
-     "kg": 1.6,
-     "t": 24,
-     "h": 4,
-     "col": [
-      9067061,
-      10119999
-     ],
-     "serv": false,
-     "casc": false
-    },
-    {
-     "n": "Cáscaras",
-     "kg": 2.4,
-     "t": 20,
-     "h": 2,
-     "col": [
-      12165706,
-      8149557,
-      7309898
-     ],
-     "serv": false,
-     "casc": true
-    },
-    {
-     "n": "Pollo sin servir",
-     "kg": 1.5,
-     "t": 66,
-     "h": 1,
-     "col": [
-      14262367,
-      12155450
-     ],
-     "serv": false,
-     "casc": false
-    },
-    {
-     "n": "Ensalada de mesas",
-     "kg": 0.7,
-     "t": 18,
-     "h": 2,
-     "col": [
-      7313994,
-      13193021
-     ],
-     "serv": true,
-     "casc": false
-    },
-    {
-     "n": "Pan del día",
-     "kg": 0.9,
-     "t": 19,
-     "h": 1,
-     "col": [
-      13210191,
-      14264422
-     ],
-     "serv": false,
-     "casc": false
+     "n": "Comida de mesas",
+     "hist": "Esta bandeja ya se sirvió en mesas.",
+     "destino": 1,
+     "col": 8492643
     }
    ],
    "textos": {
-    "mide": "Pesa y mide cada bandeja en la balanza. Luego llévala a su destino.",
-    "cascara": "Las cáscaras no van al comedor.",
-    "peligro": "No se comparte: volvió de una mesa o pasó mucho tiempo sin frío.",
-    "comedor": "Apto: no se sirvió y está a buena temperatura.",
-    "compost": "Las cáscaras se vuelven abono.",
-    "apta": "Todavía se puede comer. Mejor aprovecharla.",
-    "cocido": "Lo cocido atrae insectos en el compost de este huerto.",
-    "bien": "No es seguro guardarlo ni compartirlo.",
-    "pena": "Esto todavía se podía aprovechar.",
-    "frio": "A tiempo: en frío dura más.",
-    "frioNo": "El frío no arregla un alimento que ya es riesgoso.",
-    "plan": "¿Cuánto arroz cocinar? Mueve la corredera o usa reservas. Prueba cinco días.",
-    "falta": "Faltaron {n} platos.",
-    "sobra": "Sobraron {n} raciones.",
-    "justo": "Alcanzó casi justo.",
-    "cumple": "Se aprovecha más, sin arriesgar a nadie",
-    "observado": "Se bota menos, pero falta corregir",
-    "leePel": "Compartir es bueno solo si es seguro. Lo servido o con horas sin frío no se entrega.",
-    "leeBota": "Todavía se bota mucho que se podía aprovechar. Mide antes de decidir.",
-    "leeFalta": "Casi no sobra, pero faltaron platos. Cocinar menos no siempre es planificar mejor.",
-    "leeSobra": "La comida se separó bien, pero se sigue cocinando de más. Mira los pedidos de cada día.",
-    "leeRes": "Las reservas acercan lo cocinado a lo pedido. Algunos llegan sin avisar y hay que explicarlo. Son valores del simulador.",
-    "leeFijo": "Una cantidad fija es simple, pero unos días falta y otros sobra. Son valores del simulador."
+    "mirar": "Revisa las tres fichas de las bandejas.",
+    "clasifica": "Arrastra cada bandeja al destino indicado por su historial.",
+    "plan": "Ajusta las raciones y compara con los 50 pedidos.",
+    "ensayo": "Observa la comparación con los pedidos.",
+    "consulta": "Consultar",
+    "no": "No compartir",
+    "aprovecha": "Planificar uso",
+    "error": "Faltan datos o la bandeja ya fue servida: revisa su destino.",
+    "bien": "El destino coincide con el historial registrado.",
+    "falta": "Faltaron raciones para los pedidos.",
+    "sobra": "Quedaron raciones sin pedir.",
+    "justo": "Las raciones cubrieron los pedidos.",
+    "tituloBien": "Una planificación revisada",
+    "tituloMal": "Hay decisiones por revisar",
+    "lectura": "La trazabilidad reúne el historial de cada bandeja para decidir con información; si faltan datos, consulta al responsable. Comparar producción y pedidos ayuda a reducir pérdidas. Las cantidades son valores del simulador.",
+    "obs": "Fichas revisadas"
+   },
+   "guia": {
+    "pasos": [
+     "Revisa las fichas de las tres bandejas; pulsa «Empezar».",
+     "Arrastra cada bandeja a su destino según su historial.",
+     "Ajusta las raciones a los 50 pedidos y prueba el servicio."
+    ],
+    "gana": "Ganas si cada bandeja va a su destino y no sobra ni falta comida.",
+    "atasco": "Si una ficha no dice cuándo se cocinó, la bandeja va a «Consultar»."
    }
   }
  }

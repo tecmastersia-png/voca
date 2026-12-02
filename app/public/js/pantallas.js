@@ -40,17 +40,14 @@ function isle(){S.scene='isle';S.p=null;S.st=null;S.suit=null;orbit=0;zoom=1;wal
   on('.opt',b=>elegirProblema(PROB[+b.dataset.i]));on('#otra',mapView);on('#pt',pattern);on('#cm',confirmGame)}
 function elegirProblema(p){if(!S.pendientes[p.id])return pickProb(p);el({tag:p.n,t:'Tienes un caso en curso',body:'<div class="row act"><button class="main" id="seguirCaso">Seguir donde quedaste</button><button class="chip" id="reiniciarCaso">Empezar de nuevo</button><button class="chip" id="volverIsla">Volver a la isla</button></div>'});on('#seguirCaso',()=>{if(!recuperarCaso(S,p,PATHS))return pickProb(p);orbit=p.cam;zoom=1;S.scene='site';S.topic=p.n;if(!ok)return moment();dressUp();go(p.at[0],p.at[1]);llega();moment()});on('#reiniciarCaso',()=>{delete S.pendientes[p.id];delete S.clues[p.id];for(let i=S.log.length;i--;)if(S.log[i].p===p.id)S.log.splice(i,1);pickProb(p)});on('#volverIsla',isle)}
 function pickProb(p){S.case=null;intro.c='';S.p=p;S.client=0;S.path=null;S.suit=null;S.k=0;S.scene='site';S.st=null;orbit=p.cam;zoom=1;S.topic=p.n;
-  if(ok)go(p.at[0],p.at[1]);intro(0)}
+  if(ok)go(p.at[0],p.at[1]);intro()}
 /* si alguien sigue antes de que termine de caminar, el personaje ya está en su sitio */
 function llega(){if(ok&&walk&&S.p){walk=null;avatar.position.set(S.p.at[0],.06,S.p.at[1])}}
-function intro(i){const p=S.p;if(!p)return;clearB();S.scene='site';
-  if(i===0&&intro.c!==p.id){intro.c=p.id;S.ctx='Caso: '+p.s;resetChat();el({tag:'El caso',t:p.n,p:'Tres personas lo viven distinto. Escúchalas antes de decidir.',eko:1,body:'<div class="row act"><button class="main" id="n">Escuchar</button><button class="chip" id="s">Saltar</button></div>'});on('#n',()=>{llega();intro(0)});on('#s',()=>{llega();intro(3)});return}
-  if(i>2){S.client=0;intro.c='';el({tag:'Tu misión',t:'Lograr '+p.mi+'.',p:'Harás tres cosas: entender el problema, hacer una tarea de '+ISLAS[islaActiva].carrera+' y llegar a un acuerdo.',eko:1,body:'<div class="row act"><button class="main" id="n">Aceptar el caso</button></div>'});on('#n',client);return}
-  const b=p.it[i];S.client=b[0];if(ok){rings.visible=true;ringAt();aim();const n=cast()[b[0]];n.userData.talk=tnow+2.2;bub(n,b[1]);sfx('pop')}
-  S.ctx='Se presenta el caso: '+p.s;el({tag:p.n+' · qué pasa',t:p.c[b[0]]+': «'+b[1]+'»',eko:1,body:'<div class="row act"><button class="main" id="n">Siguiente</button><button class="chip" id="s">Saltar</button></div>'});on('#n',()=>intro(i+1));on('#s',()=>intro(3))}
-function client(){const p=S.p;S.scene='site';S.ctx='Problema: '+p.s+' El joven elige a quién atender.';resetChat();if(ok){rings.visible=true;ringAt();aim()}
-  el({tag:p.n,t:'¿A quién quieres ayudar?',eko:1,body:optH(p.c.map(esc),S.client)+'<div class="row act"><button class="main" id="n">Ayudar</button></div>',read:p.c.join(', ')});
-  on('.opt',b=>{S.client=+b.dataset.i;Q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));ringAt();aim();hi()});on('#n',suit)}
+function intro(){const p=S.p;if(!p)return;clearB();S.scene='site';S.client=0;intro.c=p.id;S.ctx='Caso: '+p.s+' Misión: '+p.mi+'.';resetChat();
+  /* una sola pantalla: el caso, lo que dice cada persona (se dicen solos en burbujas) y la misión */
+  el({tag:'El caso',t:p.n,eko:1,body:'<ul class="voces">'+p.it.map(b=>'<li><b>'+esc(p.c[b[0]])+'</b><span>«'+esc(b[1])+'»</span></li>').join('')+'</ul><p class="mision"><small>Tu misión</small>Lograr '+esc(p.mi)+'.</p><div class="row act"><button class="main" id="n">Aceptar el caso</button></div>',read:p.n+'. '+p.it.map(b=>p.c[b[0]]+' dice: '+b[1]).join('. ')+'. Tu misión: lograr '+p.mi+'.'});
+  if(ok)p.it.forEach((b,k)=>later(()=>{if(S.p!==p||S.scene!=='site')return;clearB();S.client=b[0];rings.visible=true;ringAt();aim();const n=cast()[b[0]];n.userData.talk=tnow+2.2;bub(n,b[1]);sfx('pop')},400+k*2600));
+  on('#n',()=>{llega();S.client=0;suit()})}
 function aim(){if(!ok)return;const n=npcs[S.p.id][S.client],A=avatar.position;npcs[S.p.id].forEach(m=>{m.userData.look=m===n?cp.p:A});orbit=bestView([A,n.position],(A.x+n.position.x)/2,(A.z+n.position.z)/2,S.p.cam,small()?10.2:7.6,[3.7,4.9,6.2,7.6],[n])}
 function hi(){if(!ok)return;const n=npcs[S.p.id][S.client];n.userData.talk=tnow+1.2;sfx('pop');emote(n,'!')}
 function ringAt(){if(!ok)return;const n=npcs[S.p.id][S.client].position;rings.position.set(n.x,.16,n.z)}

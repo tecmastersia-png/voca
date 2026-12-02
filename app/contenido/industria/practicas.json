@@ -145,12 +145,12 @@
    },
    "guia": {
     "pasos": [
-     "Arrastra el medidor a los puntos del freno.",
-     "Pulsa «Preparar reparación» y arrastra los repuestos.",
-     "Ajusta, purga y pulsa «Montar y probar»."
+     "Arrastra la manguera y elige una pastilla para el freno.",
+     "Pulsa «Ajustar la conexión» y gira hasta 20; pulsa «Listo».",
+     "Bombea la palanca y pulsa «Montar y probar»."
     ],
     "gana": "frena en hasta 11,5 m en las 3 pruebas, gastando hasta S/ 90.",
-    "atasco": "Compara la bomba y la rueda; después lleva la manguera y una pastilla al freno."
+    "atasco": "Lleva cada repuesto a la pinza de la rueda; si pierde, pulsa «Reajustar»."
    }
   }
  },
@@ -226,9 +226,9 @@
    },
    "guia": {
     "pasos": [
-     "Mide los puntos del bus.",
-     "Arrastra un cambio y pulsa «Probar en rodillos»; repite.",
-     "Pulsa «Entregar diagnóstico»."
+     "Arrastra un cambio hasta el bus.",
+     "Pulsa «Probar en rodillos» y compara con el bus anterior.",
+     "Repite con otro cambio y pulsa «Entregar diagnóstico»."
     ],
     "gana": "baja el consumo 25 %, gastas hasta S/ 450 y pruebas 2 cambios por separado.",
     "atasco": "Si juntaste cambios, pulsa «Deshacer último» y prueba uno a la vez."

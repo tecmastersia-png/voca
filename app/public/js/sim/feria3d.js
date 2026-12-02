@@ -4,7 +4,7 @@
    Coche y silla solo usan celdas con 2 m libres. */
 registrarSim('feria',(X,D)=>{
   const es=X.escena,V=(x,y,z)=>new THREE.Vector3(x,y,z),TX=D.textos,REQ=D.requisitos,NX=10,NZ=14,x0=-NX/2+.5,z0=-NZ/2+.5,CE=(x,z)=>x+z*NX;
-  let fase='mirar',corre=null,T=0,sel=null,ult=0,lluvia=0,campos={},salida=null,ancho=null,ocup=new Uint8Array(NX*NZ),dens=new Float32Array(NX*NZ),calor=new Float32Array(NX*NZ),tot=null;
+  let fase='diseno',corre=null,T=0,sel=null,ult=0,lluvia=0,campos={},salida=null,ancho=null,ocup=new Uint8Array(NX*NZ),dens=new Float32Array(NX*NZ),calor=new Float32Array(NX*NZ),tot=null;
   X.exposicion(1.0);es.fog=new THREE.Fog(C(0xe2c9a8),34,110);const cie=X.cielo(0x55749a,0xd3b79a,0xf0cfa0);const sol=X.sol(0xffd6a0,2.1,[-9,11,7],0xd5def0,0x6b5540,.62);
   const adq=X.malla(new THREE.PlaneGeometry(NX+2.4,60),new THREE.MeshStandardMaterial({color:C(0xa39786),map:textura('adoquin',256,1,(g,n)=>{g.fillStyle='#8d8578';g.fillRect(0,0,n,n);let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let j=0;j<8;j++)for(let i=0;i<5;i++){const q=170+r()*50;g.fillStyle='rgb('+q+','+(q-8)+','+(q-22)+')';g.fillRect(i*52+(j%2)*26-24,j*32+2,48,28)}}),roughness:.95}));adq.material.map.repeat.set(6,28);adq.rotation.x=-Math.PI/2;adq.castShadow=false;es.add(adq);
   const sue=X.malla(new THREE.PlaneGeometry(160,160),MATS.tierra(),0,-.05);sue.rotation.x=-Math.PI/2;es.add(sue);
@@ -21,7 +21,8 @@ registrarSim('feria',(X,D)=>{
     const t=X.malla(new THREE.BoxGeometry(2.1,.05,1.5),new THREE.MeshStandardMaterial({map:textura('toldo'+i,64,1,(c,n)=>{for(let k=0;k<8;k++){c.fillStyle=k%2?'#e8dfcb':d.color;c.fillRect(k*8,0,8,n)}}),roughness:.9}),0,2.25,.12);t.rotation.x=.14;g.add(t);const fal=X.malla(new THREE.BoxGeometry(2.1,.22,.03),t.material,0,2.06,.86);g.add(fal);
     for(let k=0;k<14;k++){const x=-.78+(k%7)*.26,z=k<7?-.16:.2;h.add(d.tipo==='ropa'?X.caja(.2,.08,.26,[0x8a3a3a,0x2f4f6b,0xc9b48c,0x4f6b4a][k%4],x,.9,z,.02):d.tipo==='jugos'?X.cil(.06,.05,.2,[0xd98a2c,0xb5382f,0x8fae4a][k%3],x,.96,z,12):X.malla(new THREE.SphereGeometry(d.tipo==='pan'?.11:.1,12,10),new THREE.MeshStandardMaterial({color:C(d.tipo==='pan'?0xb9803f:d.tipo==='artesania'?[0x9c4a36,0x3f6b72,0xd9b56a][k%3]:[0xb5382f,0xd98a2c,0x8fae4a,0xd9c04a][k%4]),roughness:.7}),x,.94,z))}g.add(bake(h));
     const v=figura({ropa:[0x4a5c6b,0x7a4a38,0x5c6b48,0x6b5a7a,0x8a6a3f,0x3f5a56][i],delantal:0xd8d2c2,cabello:i%2?'mono':'corto',piel:[0xb98260,0x9c6a48,0xc08a63][i%3]});v.position.set(0,0,-.75);g.add(v);
-    const e=X.etiqueta(V(0,0,0),d.n,'');const p={g,d,v,e,cx:d.x,cz:d.z,r:d.r||0,ventas:0,cola:0,ix:d.x,iz:d.z,ir:d.r||0};return p});
+    const moneda=X.cil(.16,.16,.045,0xe9b940,0,2.7,0,12);moneda.visible=false;g.add(moneda);
+    const e=X.etiqueta(V(0,0,0),d.n,'');const p={g,d,v,e,moneda,cx:d.x,cz:d.z,r:d.r||0,ventas:0,cola:0,ix:d.x,iz:d.z,ir:d.r||0};return p});
   const celdas=(p,cx,cz,r)=>{cx=cx==null? p.cx:cx;cz=cz==null? p.cz:cz;r=r==null? p.r:r;return r%2?[[cx,cz],[cx,cz+1]]:[[cx,cz],[cx+1,cz]]},dir=r=>[[0,1],[1,0],[0,-1],[-1,0]][r],frente=p=>{const d=dir(p.r);return celdas(p).map(c=>[c[0]+d[0],c[1]+d[1]])};
   const cabe=(p,cx,cz,r)=>celdas(p,cx,cz,r).every(c=>c[0]>=0&&c[1]>=0&&c[0]<NX&&c[1]<NZ&&!PU.some(q=>q!==p&&celdas(q).some(k=>k[0]===c[0]&&k[1]===c[1])));
   function coloca(p){const c=celdas(p),mx=(c[0][0]+c[1][0])/2,mz=(c[0][1]+c[1][1])/2;p.g.position.set(x0+mx,0,z0+mz);p.g.rotation.y=[0,Math.PI/2,Math.PI,-Math.PI/2][p.r];p.e.v.set(x0+mx,2.75,z0+mz)}
@@ -41,15 +42,16 @@ registrarSim('feria',(X,D)=>{
   function dia(){X.sinMedidas();fase='ensayo';fi=0;ventas=acc=accT=at=att=0;PU.forEach(p=>{p.ventas=0});calor.fill(0);planea();sel=null;X.objetivo(FR[0].nom);X.camara({tx:0,ty:.4,tz:0,az:.16,el:.72,d:18,an:13});X.controles([]);arranca(FR[0])}
   function acaba(){const prom=ventas/PU.length,menor=Math.min(...PU.map(p=>p.ventas)),eq=prom? menor/prom:0,ata=att? at/att:0,ac=accT? acc/accT:0,ok=ventas>=REQ.ventas&&eq>=REQ.equidad&&ac>=1&&ata<=REQ.atasco;
     if(fase==='primera'){fase='diseno';corre=null;coche.visible=silla.visible=false;X.avisar(TX.visto);X.objetivo(TX.diseno);X.camara({tx:0,ty:.3,tz:.2,az:.02,el:.95,d:19,an:13.4});mul.vacia();cv.pinta();ctl();return}
-    X.informe({titulo:ok? TX.cumple:TX.observado,filas:[['Ventas de toda la feria','S/ '+ventas,'S/ '+REQ.ventas+' o más',ventas>=REQ.ventas?'ok':'ojo'],['Puesto que menos vendió',Math.round(eq*100)+' % del promedio',Math.round(REQ.equidad*100)+' % o más',eq>=REQ.equidad?'ok':'mal'],['Coche y silla de ruedas',acc+' de '+accT+' cruzaron','todos',ac>=1?'ok':'mal'],['Tiempo en atascos',Math.round(ata*100)+' %','hasta '+Math.round(REQ.atasco*100)+' %',ata<=REQ.atasco?'ok':'ojo']],lectura:eq>=.85?TX.leeJusta:ventas>=REQ.ventas? TX.leeVende:TX.leeFalta,resumen:D.resultado,otra:()=>{fase='diseno';corre=null;lluvia=0;coche.visible=silla.visible=false;mul.vacia();X.sinMedidas();X.objetivo(TX.diseno);X.camara({tx:0,ty:.3,tz:.2,az:.02,el:.95,d:19,an:13.4});cv.pinta();ctl()}})}
+    if(ok){sfx('win');X.avisar('La feria funciona y todas las personas pueden pasar.','ok')}
+    X.informe({titulo:ok? TX.cumple:TX.observado,filas:[['Ventas de toda la feria','S/ '+ventas,'S/ '+REQ.ventas+' o más',ventas>=REQ.ventas?'ok':'mal'],['Puesto que menos vendió',Math.round(eq*100)+' % del promedio',Math.round(REQ.equidad*100)+' % o más',eq>=REQ.equidad?'ok':'mal'],['Coche y silla de ruedas',acc+' de '+accT+' cruzaron','todos',ac>=1?'ok':'mal'],['Tiempo en atascos',Math.round(ata*100)+' %','hasta '+Math.round(REQ.atasco*100)+' %',ata<=REQ.atasco?'ok':'mal']],lectura:eq>=.85?TX.leeJusta:ventas>=REQ.ventas? TX.leeVende:TX.leeFalta,resumen:D.resultado,otra:()=>{fase='diseno';corre=null;lluvia=0;coche.visible=silla.visible=false;mul.vacia();X.sinMedidas();X.objetivo(TX.diseno);X.camara({tx:0,ty:.3,tz:.2,az:.02,el:.95,d:19,an:13.4});cv.pinta();ctl()}})}
   function ctl(){X.sinMedidas();planea();X.medida('a','Paso para silla y coche',tot.acceso?'libre':'cerrado',tot.acceso?'ok':'mal');const ll=PU.filter(p=>frente(p).every(c=>c[0]<0||c[1]<0||c[0]>=NX||c[1]>=NZ||ocup[CE(c[0],c[1])]));X.medida('f','Puestos sin frente libre',ll.length+'',ll.length?'mal':'ok');X.controles([sel?{n:'Girar '+sel.d.n.toLowerCase(),f:gira}:null,{n:'Abrir la feria',main:true,f:dia}])}
   function gira(){const r=(sel.r+1)%4;if(cabe(sel,sel.cx,sel.cz,r)){sel.r=r;coloca(sel);ctl()}else{X.avisar(TX.ocupado,'mal');sfx('tense')}}
   PU.forEach(p=>{coloca(p);X.tomable(p.g,{alt:0,alza:.3,dy:1,radio:44,si:()=>fase==='diseno',toma:()=>{sel=p;p.va=[p.cx,p.cz]},suelta:q=>{const cx=Math.round(q.x-x0-(p.r%2?0:.5)),cz=Math.round(q.z-z0-(p.r%2?.5:0));if(cabe(p,cx,cz,p.r)){p.cx=cx;p.cz=cz;sfx('stamp')}else{X.avisar(TX.ocupado);sfx('tense')}coloca(p);ctl()}})});
-  planea();X.camara({tx:0,ty:.6,tz:0,az:.34,el:.5,d:19,an:11.5,min:8,max:34,elMin:.2},true);X.objetivo(TX.mirar);X.controles([{n:'Ver un día de feria',main:true,f:()=>{fase='primera';X.controles([]);FRp()}}]);
+  planea();X.camara({tx:0,ty:.3,tz:.2,az:.02,el:.95,d:19,an:13.4,min:8,max:34,elMin:.2},true);X.objetivo(TX.diseno);ctl();
   function FRp(){fi=0;ventas=acc=accT=at=att=0;calor.fill(0);arranca({seg:13,n:D.primera})}
   function mueve(a,dt){
     let campo=null;const esp=a.esp;let cx=Math.round(a.x-x0),cz=Math.round(a.z-z0);const den=cz>=0&&cz<NZ&&cx>=0&&cx<NX;
-    if(a.esper>0){a.esper-=dt;if(a.esper<=0){const p=PU[a.q];p.cola--;p.ventas+=p.d.precio;ventas+=p.d.precio;a.quiere=a.quiere.filter(k=>k!==a.q);p.sal=1}return}
+    if(a.esper>0){a.esper-=dt;if(a.esper<=0){const p=PU[a.q];p.cola--;p.ventas+=p.d.precio;ventas+=p.d.precio;a.quiere=a.quiere.filter(k=>k!==a.q);p.sal=1;sfx('pop')}return}
     if(!den){a.z+=(a.n?-1:1)*1.2*dt;a.fase+=dt*6;a.x=Math.max(x0,Math.min(x0+NX-1,a.x));if(a.n&&a.z<z0-5||!a.n&&a.z>z0+NZ+4){a.vivo=false}if(esp&&a.z<z0-.6&&!a.ok){a.ok=true;acc++}return}
     const obj=a.quiere[0];campo=esp? salida.norteA:obj!=null? campos[obj]:a.n? salida.norte:salida.sur;
     if(obj!=null&&campo[CE(cx,cz)]===0){const p=PU[obj];if(p.cola<3){p.cola++;a.q=obj;a.esper=1.1+(lluvia&&D.charco.some(c=>Math.abs(c[0]-p.cx)<2&&Math.abs(c[1]-p.cz)<2)?1.4:0);a.ang=Math.atan2(p.g.position.x-a.x,p.g.position.z-a.z);return}a.quiere.shift();return}
@@ -64,7 +66,7 @@ registrarSim('feria',(X,D)=>{
   }
   return {
     paso(dt,t){
-      PU.forEach((p,i)=>{p.v.userData.quieto(t+i);p.v.userData.mira(Math.sin(t*.6+i)*.5,0);p.sal=Math.max(0,(p.sal||0)-dt*1.6);p.v.userData.brazo('D',-.5-p.sal*1.1,.1,-.6);const k=fase==='ensayo'||fase==='primera'?p.d.n+' · S/ '+p.ventas:p.d.n;p.e.texto(k,sel===p&&fase==='diseno'?'ojo':'');if(X.enMano()&&X.enMano().o===p.g)p.e.v.set(p.g.position.x,3,p.g.position.z)});
+      PU.forEach((p,i)=>{p.v.userData.quieto(t+i);p.v.userData.mira(Math.sin(t*.6+i)*.5,0);p.sal=Math.max(0,(p.sal||0)-dt*1.6);p.v.userData.brazo('D',-.5-p.sal*1.1,.1,-.6);p.moneda.visible=p.sal>0;p.moneda.position.y=2.7+(1-p.sal)*.65;p.moneda.rotation.z=t*7;const k=fase==='ensayo'||fase==='primera'?p.d.n+' · S/ '+p.ventas:p.d.n;p.e.texto(k,sel===p&&fase==='diseno'?'ojo':'');if(X.enMano()&&X.enMano().o===p.g)p.e.v.set(p.g.position.x,3,p.g.position.z)});
       if(!corre)return;const dr=dt;corre.t+=dr;dt*=1.8;dens.fill(0);A.forEach(a=>{if(!a.vivo)return;const cx=Math.round(a.x-x0),cz=Math.round(a.z-z0);if(cx>=0&&cz>=0&&cx<NX&&cz<NZ)dens[CE(cx,cz)]+=a.esp?1.6:1});
       corre.sale+=dr;const cad=corre.fr.seg*.5/corre.cupo;while(corre.sale>cad&&A.length-2<corre.cupo&&A.length-2<N){corre.sale-=cad;A.push(nuevo(A.length-2,null))}
       A.forEach(a=>{if(a.vivo)mueve(a,dt)});

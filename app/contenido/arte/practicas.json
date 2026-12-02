@@ -272,12 +272,12 @@
    },
    "guia": {
     "pasos": [
-     "Pulsa «Ver el simulacro» y mira dónde dudan.",
-     "Arrastra señales; toca una y pulsa «Girar flecha».",
-     "Pulsa «Hacer el simulacro» y revisa con ambas luces."
+     "Arrastra señales a los cruces.",
+     "Toca una señal y pulsa «Girar flecha».",
+     "Elige «Colores» y pulsa «Hacer el simulacro»."
     ],
     "gana": "todos salen en 55 s, con hasta 3 entradas erradas y S/ 300 de costo.",
-    "atasco": "Pon una señal donde la gente dudó y gira la flecha hacia la salida."
+    "atasco": "Pon una señal antes del cruce y gira la flecha hacia la salida."
    }
   }
  },

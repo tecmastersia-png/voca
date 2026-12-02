@@ -407,7 +407,7 @@
     "oir": "Toca a cada persona para escucharla. Reparte bien los turnos.",
     "sinTurnos": "La jueza indica que ya no quedan turnos.",
     "yaDijo": "Ya dijo todo lo que sabe.",
-    "armar": "Lleva cada prueba al momento que demuestra.",
+    "armar": "Escucha y lleva la prueba al momento iluminado.",
     "marcar": "Toca cada momento: ¿lo afirmas o dices que falta prueba?",
     "sinDecir": "toca",
     "probado": "probado",
@@ -423,16 +423,23 @@
     "leeBien": "Quedó claro que la caja ya tenía un golpe al empacar, pero no cuándo se rompió la pantalla. Con eso pueden acordar una solución sin culpar a nadie a ciegas.",
     "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
     "leeOmitida": "Hay pruebas suficientes que no incluiste en tu presentación. Revisa los momentos y vuelve a presentarlos.",
-    "leeDesigual": "La escucha fue desigual. Revisa cuánto escuchaste a cada parte y considera sus versiones."
+    "leeDesigual": "La escucha fue desigual. Revisa cuánto escuchaste a cada parte y considera sus versiones.",
+    "testimonios": [
+     "Tienda: «De mi tienda salió bien».",
+     "Repartidor: «Recogí la caja cerrada».",
+     "Repartidor: «Llovió durante el traslado».",
+     "Portería: «La caja llegó cerrada».",
+     "Compradora: «Al abrirla, la pantalla estaba rota»."
+    ]
    },
    "guia": {
     "pasos": [
-     "Escucha la versión de cada persona; pulsa «Empezar».",
-     "Arrastra las pruebas a los momentos que demuestran.",
-     "Marca cada momento y presenta ante la jueza."
+     "Toca a cada persona para escuchar su versión.",
+     "Escucha cada declaración y arrastra su prueba al momento iluminado.",
+     "Toca los momentos y pulsa «Presentar ante la jueza»."
     ],
-    "gana": "pruebas los 4 momentos, escuchas parejo y no afirmas nada sin prueba.",
-    "atasco": "Cada prueba va al momento que muestra: arrástrala a ese casillero."
+    "gana": "escuchas a todas las partes y sostienes cuatro momentos sin afirmar lo que no tiene prueba.",
+    "atasco": "Si la jueza objeta, lee qué muestra la prueba y arrástrala al momento correcto."
    }
   }
  },
@@ -522,8 +529,8 @@
     "comparando": "Comparando muestras",
     "conclusionIncierta": "La conclusión necesita revisión",
     "diferenciaObservada": "Diferencia observada; causa por investigar",
-    "mirar": "Observa los tres puntos de la quebrada.",
-    "hacer": "Ordena las muestras: primero aguas arriba y luego aguas abajo.",
+    "mirar": "Mueve la lupa por la quebrada y encuentra tres pistas.",
+    "hacer": "Conecta las muestras en orden: arriba y después abajo.",
     "segunda": "Separa cada afirmación: ¿observada o por investigar?",
     "ensayo": "Elige una revisión y comprueba tu propuesta.",
     "durante": "La revisión recorre la quebrada y comprueba lo que se puede afirmar.",
@@ -619,12 +626,12 @@
    ],
    "guia": {
     "pasos": [
-     "Mira los tres puntos de la quebrada; pulsa «Empezar».",
-     "Ordena las muestras: primero aguas arriba, luego aguas abajo.",
-     "Separa lo observado de lo que falta investigar y elige una revisión."
+     "Arrastra la lupa por la quebrada para encontrar tres pistas.",
+     "Pulsa «Abrir tablero» y conecta las muestras en orden.",
+     "Separa lo observado de lo que falta investigar y comprueba tu propuesta."
     ],
-    "gana": "no acusas sin pruebas y propones cómo comprobarlo.",
-    "atasco": "Ver gotear un tubo no prueba que sea la causa: eso va en «por investigar»."
+    "gana": "comparas las muestras, evitas acusar sin pruebas y propones una revisión.",
+    "atasco": "Si sube el rumor, mueve «Quién lo hizo» a «Por investigar»."
    }
   }
  }

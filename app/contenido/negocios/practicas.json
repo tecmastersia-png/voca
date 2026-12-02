@@ -179,7 +179,7 @@
    "textos": {
     "mirar": "Los puestos ocupan el centro. Mira qué pasa en un día normal.",
     "visto": "En rojo, donde la gente se atasca.",
-    "diseno": "Arrastra los puestos y gíralos. Deja libre el paso de 2 metros.",
+    "diseno": "Arrastra los puestos: deja pasar a la gente y ayuda a todos a vender.",
     "ocupado": "Ahí no cabe: está ocupado o fuera del pasaje.",
     "noPasa": "El coche o la silla no encuentra por dónde pasar.",
     "cumple": "La feria vende y todos pueden pasar",
@@ -190,12 +190,12 @@
    },
    "guia": {
     "pasos": [
-     "Pulsa «Ver un día de feria» y mira los atascos.",
-     "Arrastra los puestos; selecciónalos y usa «Girar».",
-     "Pulsa «Abrir la feria» y mira tres momentos."
+     "Arrastra los puestos para despejar el pasillo.",
+     "Selecciona un puesto y pulsa «Girar» para orientar su frente.",
+     "Pulsa «Abrir la feria» y observa ventas y atascos."
     ],
-    "gana": "vendes S/ 1150, todos pueden pasar y los atascos no pasan del 20 %.",
-    "atasco": "Deja un pasillo libre: separa los puestos que tienen cola."
+    "gana": "vendes S/ 1150, repartes las ventas y mantienes libre el paso con atascos de hasta 20 %.",
+    "atasco": "Separa los puestos hacia los lados y deja sus frentes libres."
    }
   }
  },

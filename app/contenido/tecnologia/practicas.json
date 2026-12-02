@@ -233,12 +233,12 @@
    },
    "guia": {
     "pasos": [
-     "Pulsa «Ejecutar el programa actual» y mira la falla.",
+     "Corrige con las flechas o «Quitar» y prueba el programa.",
      "Toca una línea y agrega órdenes con los botones.",
-     "Pulsa «Ejecutar las pruebas» y corrige lo que falle."
+     "Pulsa «Ejecutar las pruebas» y mira al robot."
     ],
     "gana": "pasas las 4 pruebas y el robot avisa cuando no hay libro.",
-    "atasco": "Pulsa «Ejecutar el programa actual» para ver dónde falla el robot."
+    "atasco": "Usa las flechas para ubicar las órdenes dentro de cada bloque."
    }
   }
  },
@@ -347,7 +347,7 @@
    "titulo": "Conecta el camino de una compra",
    "resultado": "Ordenaste el camino de una compra y lo protegiste de los cobros dobles.",
    "requisitos": {
-    "seg": 2.0
+    "seg": 2
    },
    "maquinas": [
     {
@@ -426,7 +426,7 @@
     "o2": "Dueña: «Desde ayer el sistema hace cosas raras y hoy necesito vender».",
     "o3": "Practicante: «Ayer desconecté las máquinas para limpiar y no recuerdo el orden».",
     "o4": "El lector a veces pita dos veces con una sola pasada.",
-    "conecta": "Arrastra cada máquina a un número, en el orden en que viaja una compra: del producto a la boleta.",
+    "conecta": "Toca los tramos para girarlos y conectar la compra.",
     "viaje": "Mira cómo viaja la compra de máquina en máquina.",
     "paro": "La compra se detuvo en el {n}.",
     "bienOrden": "¡Funciona! Así viaja una compra: leer, sumar, cobrar, guardar y dar la boleta. Ahora llega la hora punta.",
@@ -438,7 +438,7 @@
     "protege": "Pon una o dos protecciones en los tramos amarillos. Piensa dónde nace cada copia.",
     "prueba": "Pasan 30 ventas. Verde: bien. Rojo: cobrada dos veces.",
     "cumple": "Cada venta se cobra una sola vez",
-    "observado": "Todavía se cobra doble",
+    "observado": "Todavía no cumple la meta",
     "leeNumLugar": "Revisar el número sirve, pero no ahí: antes de la caja la compra aún no tiene número, y después del cobro ya es tarde. Ponlo justo antes de cobrar.",
     "leeToque": "Ya no hay pitidos dobles, pero quien toca «Pagar» dos veces sigue pagando doble.",
     "leePitido": "Ya nadie paga doble por tocar dos veces, pero el pitido repetido sigue cobrando el producto dos veces.",
@@ -448,12 +448,12 @@
    },
    "guia": {
     "pasos": [
-     "Escucha qué pasó en la bodega.",
-     "Arrastra cada máquina a su número, del 1 al 5.",
-     "Pulsa «Probar una compra» y coloca las protecciones."
+     "Toca los tramos para girarlos y conectar el camino.",
+     "Pulsa «Probar una compra» y observa el recorrido.",
+     "Arrastra una o dos protecciones y pulsa «Probar 30 ventas»."
     ],
-    "gana": "las 30 ventas pasan sin ningún cobro doble.",
-    "atasco": "Arrastra el Lector al número 1: ahí empieza toda compra."
+    "gana": "las 30 ventas pasan sin cobro doble y con espera de hasta 2 segundos.",
+    "atasco": "Gira los tramos hasta que queden horizontales."
    }
   }
  },
@@ -564,9 +564,9 @@
    },
    "guia": {
     "pasos": [
-     "Escucha a las personas y pulsa ?Empezar?.",
-     "Arrastra una forma distinta a cada botón y ajusta el tamaño.",
-     "Pulsa ?Probar con personas? y observa el resultado."
+     "Toca el símbolo igual al de arriba antes de que termine el tiempo.",
+     "Pulsa «Diseñar botones» o completa la ronda; cambia formas y tamaño.",
+     "Pulsa «Probar con personas» y observa el resultado."
     ],
     "gana": "los botones se distinguen con los 4 lentes y el error es de 5 % o menos.",
     "atasco": "Arrastra el círculo, cuadrado, triángulo y estrella a botones diferentes."

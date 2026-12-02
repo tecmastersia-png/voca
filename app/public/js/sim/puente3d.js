@@ -74,7 +74,7 @@ registrarSim('puente',(X,D)=>{
     const e=X.etiqueta(p,q.n,'',()=>{X.camara(cm2);X.avisar(q.dato);if(!e.v2){e.v2=1;vistos++;e.b.classList.add('visto');sfx('clue');tablero();if(vistos===3)X.controles([{n:'Diseñar el refuerzo',main:true,f:diseno}])}});return e});
   function diseno(){fase='diseno';X.sinMedidas();puntos.forEach(e=>{e.ver=false});X.objetivo(D.textos.diseno);X.camara({tx:0,ty:-1.2,tz:0,az:.16,el:.1,d:17.5,an:17.6});nm.forEach(m=>{m.visible=true});evalua();controles()}
   function ensayar(){
-    if(!res.estable){X.avisar(D.textos.inestable,'mal');return}
+    if(!res.estable){X.avisar(D.textos.inestable,'mal');sfx('tense');return}
     fase='ensayo';crecidaSuperada=false;mirada=null;controles();X.objetivo(D.textos.ensayo);X.camara({tx:0,ty:-1.4,tz:0,az:.45,el:.16,d:19,an:17});ens={t:0,paso:'sube',n:0,falla:null};X.sinMedidas();nm.forEach(m=>{m.visible=false});sfx('stamp');
     if(!gente.length){
       const cuerpoGeo=new THREE.BoxGeometry(.34,.62,.19), cabezaGeo=new THREE.SphereGeometry(.13,8,6), piernaGeo=new THREE.BoxGeometry(.12,.62,.14);
@@ -86,20 +86,20 @@ registrarSim('puente',(X,D)=>{
   function detiene(txt){ens.paso='falla';ens.tf=0;X.avisar(txt,'mal')}
   function vuelve(){X.sinMedidas();fase='diseno';ens=null;metaRio=-5.3;hundido=0;gente.forEach(p=>{p.g.visible=false});nm.forEach(m=>{m.visible=true});X.objetivo(D.textos.diseno);X.camara({tx:0,ty:-1.2,tz:0,az:.16,el:.1,d:17.5,an:17.6});evalua();controles()}
   function termina(){const A=res,ok2=A.costo<=REQ.presupuesto&&A.fs>=REQ.factor&&A.flecha*1000<=REQ.flecha&&crecidaSuperada;
-    X.informe({titulo:ok2?D.textos.cumple:D.textos.observado,filas:[['Factor de seguridad',A.fs.toFixed(2),REQ.factor.toFixed(2)+' o más',A.fs>=REQ.factor?'ok':'mal'],['Costo',soles(A.costo),'hasta '+soles(REQ.presupuesto),A.costo<=REQ.presupuesto?'ok':'mal'],['Deformación',(A.flecha*1000).toFixed(0)+' mm','hasta '+REQ.flecha+' mm',A.flecha*1000<=REQ.flecha?'ok':'mal'],['Crecida del río',CI[cim].crecida,'que no mueva la base',cim===2?'ok':'ojo']],lectura:CI[cim].lectura+' Los valores son del simulador y no sustituyen un diseño profesional.',resumen:D.resultado,otra:vuelve})}
+    X.informe({titulo:ok2?D.textos.cumple:D.textos.observado,filas:[['Factor de seguridad',A.fs.toFixed(2),REQ.factor.toFixed(2)+' o más',A.fs>=REQ.factor?'ok':'mal'],['Costo',soles(A.costo),'hasta '+soles(REQ.presupuesto),A.costo<=REQ.presupuesto?'ok':'mal'],['Deformación',(A.flecha*1000).toFixed(0)+' mm','hasta '+REQ.flecha+' mm',A.flecha*1000<=REQ.flecha?'ok':'mal'],['Crecida del río',CI[cim].crecida,'que no mueva la base',crecidaSuperada?'ok':'mal']],lectura:CI[cim].lectura+' Los valores son del simulador y no sustituyen un diseño profesional.',resumen:D.resultado,otra:vuelve})}
   /* ---- dibujo del modelo ---- */
-  const AMP=14,pos=(i,s)=>{const n=N[i],h=n.x>L/2-.1?-hundido:n.x>0?-hundido*n.x/(L/2):0;return V(n.x+n.su*AMP*.5,n.y+n.sv*AMP+h,ZP*s)};
+  const AMP=14,pos=(i,s)=>{const n=N[i],h=n.x>L/2-.1?-hundido:n.x>0?-hundido*n.x/(L/2):0,fallo=ens&&ens.paso==='falla'?Math.min(1,ens.tf)*.7*Math.max(0,1-Math.abs(n.x)/(L/2)):0;return V(n.x+n.su*AMP*.5,n.y+n.sv*AMP+h-fallo,ZP*s)};
   const nodoEn=(x,y)=>{let k=-1,d=34;N.forEach((n,i)=>{[1,-1].forEach(s=>{const p=X.pantalla(pos(i,s)),q=Math.hypot(p.x-x,p.y-y)+(s<0?6:0);if(q<d){d=q;k=i}})});return k};
   const barraEn=(x,y)=>{let k=null,d=20;B.filter(q=>!q.tab).forEach(q=>{[1,-1].forEach(s=>{const a=X.pantalla(pos(q.a,s)),b=X.pantalla(pos(q.b,s)),l=(b.x-a.x)**2+(b.y-a.y)**2,t=Math.max(.15,Math.min(.85,((x-a.x)*(b.x-a.x)+(y-a.y)*(b.y-a.y))/(l||1))),w=Math.hypot(a.x+(b.x-a.x)*t-x,a.y+(b.y-a.y)*t-y);if(w<d){d=w;k=q}})});return k};
-  const gris=C(0x8d99a8),trac=C(0x3f8fd6),comp=C(0xd9733a),roto=C(0xd02f1c),selc=C(0xffd9a0);
+  const gris=C(0x8d99a8),seguro=C(0x36b979),alerta=C(0xf2b83e),roto=C(0xe04431),selc=C(0xffd9a0);
   function pintaModelo(dt){
     const s=Math.min(1,dt*9);N.forEach((n,i)=>{const u=res.estable||ens? n.u:0,v=res.estable||ens? n.v:0;n.su+=(u-n.su)*s;n.sv+=(v-n.sv)*s;nm[i].position.copy(pos(i,1));const k=trazo&&trazo.a===i?1.5:trazo&&puede(trazo.a,i)?1.25+Math.sin(X.t*8)*.1:1;nm[i].scale.setScalar(k);nm[i].material.emissiveIntensity=trazo&&puede(trazo.a,i)?1.2:.4});
-    B.forEach(q=>{if(q.tab)return;const r=[.055,.075,.1][q.k];q.m.forEach((m,j)=>{X.barra(m,pos(q.a,j?1:-1),pos(q.b,j?1:-1),r);const u=Math.min(1,q.uso||0);m.material.color.copy(q===mirada? selc:fase==='ensayo'?gris.clone().lerp(q.roto? roto:q.f>0?trac:comp,Math.min(1,u*1.15)):gris)});
+    B.forEach(q=>{if(q.tab)return;const r=[.055,.075,.1][q.k];q.m.forEach((m,j)=>{X.barra(m,pos(q.a,j?1:-1),pos(q.b,j?1:-1),r);const u=Math.min(1,q.uso||0);m.material.color.copy(q===mirada ? selc : fase==='ensayo' ? (q.roto ? roto : u<.55 ? seguro : alerta).clone().lerp(roto,Math.max(0,(u-.7)/.3)) : gris)});
       if(fase==='ensayo'&&!q.e)q.e=X.etiqueta(V(0,0,0),'','');if(q.e){q.e.ver=fase==='ensayo'&&u2(q)>.28;const a=pos(q.a,1),b=pos(q.b,1);q.e.v.copy(a).add(b).multiplyScalar(.5);q.e.texto(Math.round(u2(q)*100)+' %',u2(q)>1?'mal':u2(q)>1/REQ.factor?'ojo':'ok')}});
-    const yT=x=>{const t=Math.max(0,Math.min(P-.001,(x+L/2)/(L/P))),i=Math.floor(t),f=t-i;return (N[i].sv*(1-f)+N[i+1].sv*f)*AMP-hundido*Math.max(0,x/(L/2))};
+    const yT=x=>{const t=Math.max(0,Math.min(P-.001,(x+L/2)/(L/P))),i=Math.floor(t),f=t-i,fallo=ens&&ens.paso==='falla'?Math.min(1,ens.tf)*.7*Math.max(0,1-Math.abs(x)/(L/2)):0;return (N[i].sv*(1-f)+N[i+1].sv*f)*AMP-hundido*Math.max(0,x/(L/2))-fallo};
     tab.forEach(m=>{m.position.y=.02+yT(m.position.x)});largueros.forEach(q=>X.barra(q.m,pos(q.i,q.s),pos(q.i+1,q.s),.1));pasam.forEach(q=>{const a=pos(q.i,q.s),b=pos(q.i+1,q.s);a.y+=1.16;b.y+=1.16;X.barra(q.m,a,b,.035)});postes.forEach(q=>{q.m.position.set(q.x,.5+yT(q.x),ZP*q.s)});return yT}
   const u2=q=>q.uso||0;
-  X.camara({tx:0,ty:-1.6,tz:0,az:.5,el:.22,d:25,an:22,min:6,max:40,elMin:.02},true);X.objetivo(D.textos.inspeccion);tablero();controles();evalua;
+  X.camara({tx:0,ty:-1.6,tz:0,az:.5,el:.22,d:25,an:22,min:6,max:40,elMin:.02},true);diseno();
   return {
     paso(dt,t){
       nivelRio+=(metaRio-nivelRio)*Math.min(1,dt*.7);agua.position.y=nivelRio;const p=ag.attributes.position;if(!X.calm){for(let i=0;i<p.count;i++)p.setY(i,Math.sin(p.getX(i)*.9+t*1.3)*.05+Math.sin(p.getZ(i)*.7+t*2.1)*.06);p.needsUpdate=true;ag.computeVertexNormals()}
@@ -112,10 +112,10 @@ registrarSim('puente',(X,D)=>{
       if(ens.paso!=='falla'){const r=resuelve(cargaTotal(n));res.estable=true;res.flechaV=r.flecha;X.medida('n','Personas en el puente',String(n),'');X.medida('f','Factor de seguridad',r.fs>9?'9+':r.fs.toFixed(2),r.fs>=REQ.factor?'ok':r.fs>=1?'ojo':'mal');X.medida('d','Deformación',(r.flecha*1000).toFixed(0)+' mm',r.flecha*1000<=REQ.flecha?'ok':'ojo');
         if(r.fs<1){r.peor.roto=1;r.peor.uso=1.2;detiene(r.peor.tab?D.textos.fallaTab:D.textos.fallaBarra)}}
       if(ens.paso==='sube'&&en===gente.length){ens.paso='carga';ens.tc=0;X.avisar(D.textos.lleno)}
-      else if(ens.paso==='carga'&&(ens.tc+=dt)>2.6){ens.paso='rio';ens.tc=0;metaRio=-3.1;X.avisar(D.textos.crecida);X.camara({tx:L/2-3,ty:-2.4,az:-.35,el:.12,d:15})}
+      else if(ens.paso==='carga'&&(ens.tc+=dt)>6.6){ens.paso='rio';ens.tc=0;metaRio=-3.1;X.avisar(D.textos.crecida);X.camara({tx:L/2-3,ty:-2.4,az:-.35,el:.12,d:15})}
       else if(ens.paso==='rio'&&(ens.tc+=dt)>3.4){if(cim===0){hundido=Math.min(.55,hundido+dt*.3);if(hundido>.5)detiene(D.textos.fallaBase)}else if(ens.tc>4.6){crecidaSuperada=true;ens.paso='sale';ens.tc=0;metaRio=-5.3;X.camara({tx:0,ty:-1.4,az:.45,el:.2,d:21,an:17})}}
       else if(ens.paso==='sale'&&(ens.tc+=dt)>3.6){B.forEach(q=>{q.roto=0});evalua();termina();ens.paso='fin'}
-      else if(ens.paso==='falla'&&(ens.tf+=dt)>4.6){B.forEach(q=>{q.roto=0});vuelve()}
+      else if(ens.paso==='falla'&&(ens.tf+=dt)>4.6){B.forEach(q=>{q.roto=0});evalua();termina();ens.paso='fin'}
     },
     baja(x,y){if(fase!=='diseno')return false;const k=nodoEn(x,y);if(k<0)return false;trazo={a:k,s:-1,p:pos(k,1)};sfx('pop');return true},
     arrastra(x,y){if(!trazo)return;const k=nodoEn(x,y);trazo.s=k>=0&&puede(trazo.a,k)?k:-1;const r=X.rayo(x,y).ray,t=(ZP-r.origin.z)/r.direction.z;if(t>0)trazo.p=r.at(t,V(0,0,0))},

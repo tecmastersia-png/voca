@@ -82,7 +82,7 @@
     "tarde": "En la tarde pueden venir después del colegio.",
     "manana": "En la mañana muchos están en clases o trabajando.",
     "arma": "Arrastra personal a las carpas y la caja a la sombra; abre la campaña.",
-    "corre": "Observa las colas y la caja fría durante la simulación.",
+    "corre": "Simulación: arrastra personal a las filas y la caja a la sombra.",
     "cumple": "El barrio decidió informado y se atendió bien",
     "observado": "La campaña todavía no cumple la meta",
     "leeCaja": "La caja se calentó. Un descuido así obliga a detener la campaña.",
@@ -97,12 +97,12 @@
    },
    "guia": {
     "pasos": [
-     "Escucha al barrio y pulsa «Empezar».",
-     "Arrastra personal a las carpas y la caja a la sombra.",
-     "Ajusta «Horario» y «Conversar»; pulsa «Abrir la campaña»."
+     "Arrastra la caja fría bajo la carpa.",
+     "Arrastra personal a la carpa donde crece la fila.",
+     "Vigila la paciencia y la temperatura hasta el informe."
     ],
     "gana": "atiendes al menos a 22, informas al 90 %, mantienes la espera promedio hasta 12 min y cuidas la caja.",
-    "atasco": "Pon la caja bajo la carpa y mueve más personal a Conversar."
+    "atasco": "Lleva la caja a la sombra y refuerza la carpa Conversar."
    }
   }
  },
@@ -212,13 +212,19 @@
      "dice": "Los turnos incluyen pausas; se juega menos tiempo seguido."
     }
    ],
+   "pistas": [
+    "Tengo mucha sed",
+    "No sé dónde estoy",
+    "Me siento mareada"
+   ],
    "textos": {
     "mirar": "Simulación: escucha a las tres personas del patio.",
-    "decidir": "Ordena tres acciones del 1 al 3, empezando por la más urgente.",
+    "decidir": "Simulación: ordena tres acciones, empezando por quien necesita ayuda.",
+    "tiempo": "El tiempo terminó. Prioriza el aviso; aún puedes ordenar las tarjetas.",
     "ensayo": "La simulación reproduce tu orden de acciones.",
     "mal": "El aviso aún no llega: la persona sigue esperando ayuda.",
     "cumple": "Aviso y prevención organizados",
-    "observado": "Hay acciones por reorganizar",
+    "observado": "El orden todavía no cumple la meta",
     "leeBien": "Reconociste una señal preocupante y avisaste antes de organizar el patio. La prevención se planifica después del aviso. Los tiempos son valores de la simulación.",
     "leeMal": "Una respuesta confusa es una señal preocupante. Prioriza pedir ayuda antes de organizar la prevención. Los tiempos son valores de la simulación.",
     "espera": "Esperando ayuda",
@@ -227,8 +233,8 @@
    },
    "guia": {
     "pasos": [
-     "Escucha a las tres personas del patio; pulsa «Empezar».",
-     "Ordena las tres acciones del 1 al 3: primero lo más urgente.",
+     "Mira quién necesita ayuda primero mientras sube el calor.",
+     "Arrastra tres acciones a los puestos del 1 al 3.",
      "Pulsa «Ensayar el orden» y mira si llega la ayuda."
     ],
     "gana": "avisas y acompañas antes de organizar la prevención.",
@@ -403,14 +409,15 @@
     }
    ],
    "textos": {
-    "ronda": "Simulación: lleva el carrito a las cuatro camas y observa cada cambio.",
+    "ronda": "Simulación: toca las camas y busca qué cambió desde el turno anterior.",
+    "compara": "Oxígeno: antes {a} %, ahora {b} %",
     "ayudaSi": "El equipo médico va a la cama. Bien visto.",
     "ayudaNo": "Revisan esa cama: está estable. Mira quién cambió.",
     "entrega": "Ordena por fila los datos de cada cama. Incluye lo que falta.",
     "bien": "Va en esa fila.",
     "otra": "Ese dato se entiende mejor en: {f}.",
     "cumple": "Entrega organizada",
-    "observado": "La entrega dejó pendientes",
+    "observado": "La entrega todavía no cumple la meta",
     "leeAlerta": "En esta simulación el aviso por el cambio quedó pendiente. Comunicar lo observado no sustituye avisar al equipo.",
     "leeFalta": "Una entrega por paciente identifica a la persona, lo observado, lo hecho y lo pendiente. Revisa las tarjetas que faltan o están en otra fila.",
     "leeRuido": "Los datos ajenos a la atención alargan la entrega y pueden distraer. El caso y sus tiempos son simulados.",
@@ -425,9 +432,9 @@
    },
    "guia": {
     "pasos": [
-     "Lleva el carrito a las cuatro camas y mira qué cambió.",
-     "Lleva la tarjeta de aviso a la cama que empeoró.",
-     "Ordena los datos de cada cama en su fila y entrega el turno."
+     "Toca las camas y compara el antes con el ahora.",
+     "Arrastra «Pedir ayuda» a la cama que cambió.",
+     "Pulsa «Preparar la entrega» y ordena los datos."
     ],
     "gana": "avisas a tiempo y cada cama dice qué se vio, qué se hizo y qué falta.",
     "atasco": "Compara las camas: una cambió desde la última ronda. Esa necesita aviso."

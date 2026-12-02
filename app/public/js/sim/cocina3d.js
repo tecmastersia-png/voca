@@ -9,6 +9,11 @@ registrarSim('cocina',(X,D)=>{
   const caja=(w,h,d,m,x,y,z,r,p)=>{const o=X.caja(w,h,d,m,x,y,z,r);(p||es).add(o);return o},cil=(a,b,h,m,x,y,z,n,p)=>{const o=X.cil(a,b,h,m,x,y,z,n);(p||es).add(o);return o};
   es.add(X.sala({w:9,d:6.5,h:3.4,muro:0xd9dcd8,zocalo:0x6d767a}));
   const azu=X.malla(new THREE.PlaneGeometry(8.8,1.3),new THREE.MeshStandardMaterial({color:C(0xeceeea),map:textura('azulejo',128,1,(g,n)=>{g.fillStyle='#f3f4f0';g.fillRect(0,0,n,n);g.strokeStyle='#c4c9c6';g.lineWidth=4;g.strokeRect(0,0,n,n)}),roughness:.18}),0,1.6,-3.17);azu.material.map.repeat.set(30,5);es.add(azu);
+  // Acentos cálidos y utensilios hacen legible el fondo sin competir con el pase.
+  caja(8.8,.16,.06,0xb45d3f,0,2.72,-3.1,.01);
+  caja(1.35,.5,.05,0x315b55,2.95,2.35,-3.08,.02);
+  const mural=X.lamina(1.15,.32,256,(g,w,h)=>{g.fillStyle='#315b55';g.fillRect(0,0,w,h);g.fillStyle='#fff2d8';g.textAlign='center';g.font='700 38px sans-serif';g.fillText('COCINA EN EQUIPO',w/2,h*.62)},2.95,2.35,-3.03);
+  for(let i=0;i<5;i++){const x=-2.7+i*.24;cil(.055,.055,.18,ino,x,2.35,-3.04,12);caja(.018,.25,.018,neg,x,2.57,-3.04,.004)}
   /* mesada principal */
   caja(3.7,.08,1.35,ino,0,Y-.04,0,.01);caja(3.6,.76,1.2,new THREE.MeshStandardMaterial({color:C(0x7d868a),roughness:.4,metalness:.4}),0,.46,0,.01);for(let i=0;i<4;i++)caja(.82,.6,.02,ino,-1.32+i*.88,.46,.61,.01);[[-1.7,.5],[1.7,.5],[-1.7,-.5],[1.7,-.5]].forEach(q=>cil(.03,.03,.1,neg,q[0],.05,q[1],10));
   /* fondo: refrigerador, repisa, campana, pase */
@@ -41,7 +46,7 @@ registrarSim('cocina',(X,D)=>{
   const agua=X.malla(new THREE.CircleGeometry(.34,30),new THREE.MeshStandardMaterial({color:C(0x9fb6c2),roughness:.04,metalness:.3,transparent:true,opacity:.75}),.6,.015,1.25);agua.rotation.x=-Math.PI/2;agua.scale.y=.6;agua.castShadow=false;es.add(agua);const trap=caja(.3,.05,.22,0x4f7a9c,-.5,Y+.03,.5,.015);
   const com=X.lamina(.2,.28,160,(g,w,h)=>{g.fillStyle='#f4f1e6';g.fillRect(0,0,w,h);g.fillStyle='#2a3038';g.font='700 30px sans-serif';g.textAlign='center';g.fillText('Mesa 4',w/2,44);g.fillStyle='#8b8f96';for(let i=0;i<4;i++)g.fillRect(24,66+i*28,w-48-i*8,9)},.28,1.42,-1.02);const com2=X.lamina(.2,.28,160,(g,w,h)=>{g.fillStyle='#f4f1e6';g.fillRect(0,0,w,h);g.fillStyle='#2a3038';g.font='700 30px sans-serif';g.textAlign='center';g.fillText('Mesa 4',w/2,44);g.fillStyle='#8b8f96';for(let i=0;i<4;i++)g.fillRect(24,66+i*28,w-48-i*8,9)},.0,1.42,-1.02);const tacho=cil(.16,.13,.4,new THREE.MeshStandardMaterial({color:C(0x4a5560),roughness:.6}),1.62,.2,.95,22);
   const AR=[{o:cru,dest:()=>V(-1.5,Y+.04,.36),n:TX.aCrudo,ok:TX.okCrudo,fin:()=>{cru.visible=false}},{o:trap,dest:()=>V(.6,.05,1.25),n:TX.aAgua,ok:TX.okAgua,fin:()=>{agua.visible=trap.visible=false}},{o:com.malla,dest:()=>V(1.62,.42,.95),n:TX.aCom,ok:TX.okCom,fin:()=>{com.malla.visible=false}}];
-  AR.forEach(a=>{a.casa=a.o.position.clone();a.e=X.etiqueta(a.casa.clone().add(V(0,.2,0)),a.n,'');X.tomable(a.o,{frente:true,radio:42,si:()=>fase==='orden'&&!a.hecho,suelta:p=>{const s=X.pantalla(p),b=X.pantalla(a.dest());if(Math.hypot(s.x-b.x,s.y-b.y)<70)hazAr(a);else{a.o.position.copy(a.casa);X.avisar(TX.llevalo)}}})});
+  AR.forEach(a=>{a.casa=a.o.position.clone();a.e=X.etiqueta(a.casa.clone().add(V(0,.2,0)),a.n,'');X.tomable(a.o,{frente:true,radio:42,si:()=>!X.terminado&&!a.hecho,suelta:p=>{const s=X.pantalla(p),b=X.pantalla(a.dest());if(Math.hypot(s.x-b.x,s.y-b.y)<70)hazAr(a);else{a.o.position.copy(a.casa);X.avisar(TX.llevalo)}}})});
   function hazAr(a){a.hecho=true;a.e.quita();a.fin();arreglos++;sfx('stamp');X.avisar(a.ok,'ok');ctl()}
   /* toma de piezas */
   const cerca3=(p,q,r)=>{const a=X.pantalla(p),b=X.pantalla(q);return Math.hypot(a.x-b.x,a.y-b.y)<(r||58)};
@@ -59,11 +64,11 @@ registrarSim('cocina',(X,D)=>{
   PL.forEach(pl=>X.tomable(pl.g,{frente:true,radio:34,si:()=>fase==='servicio'&&!pl.ser&&pl.c.p&&pl.c.e&&pl.c.f,mueve:p=>{pl.c.p.m.position.copy(p).add(V(-.05,.05,-.02))},suelta:p=>{if(cerca3(p,V(p.x,1.25,-1.25),95)||X.pantalla(p).y<X.pantalla(V(0,1.05,-1.25)).y+20)sirve(pl);else{pl.g.position.copy(pl.casa);pl.c.p.m.position.copy(pl.casa).add(V(-.05,.05,-.02))}}}));
   function sirve(pl){pl.ser=true;pl.g.position.set(-.8+pl.i*.8,1.26,-1.25);pl.c.p.m.position.copy(pl.g.position).add(V(-.05,.05,-.02));pl.t=T;hechos.push(pl);sfx('warm');X.avisar(TX.sale+' '+OR[pl.i].n+'.','ok');if(hechos.length===3)ap.push([1.6,termina])}
   function termina(){const tarde=PL.filter(p=>!p.ser||p.t>OR[p.i].limite).length,bien=PL.filter(p=>p.ser&&p.c.p.Ti>=REQ.temp).length,jug=PL.filter(p=>p.ser&&p.c.p.Ti<=REQ.tope&&Math.max(...p.c.p.b)<=1.15&&Math.min(...p.c.p.b)>=.3).length,ok=!tarde&&bien===3&&arreglos===3&&!merma&&jug>=2;
-    X.informe({titulo:ok?TX.cumple:TX.observado,filas:[['Platos a tiempo',(3-tarde)+' de 3','3',tarde?'ojo':'ok'],['Pollo a temperatura segura',bien+' de 3','3 (desde '+REQ.temp+' °C)',bien===3?'ok':'mal'],['Pollo jugoso y dorado',jug+' de 3','2 o más',jug>=2?'ok':'ojo'],['Comida desperdiciada',merma+'','0',merma?'mal':'ok'],['Cocina en orden',arreglos+' de 3','3',arreglos===3?'ok':'mal']],lectura:tarde?TX.leeTarde:jug<3?TX.leeSeco:TX.leeBien,resumen:D.resultado,otra:reinicia})}
+    X.informe({titulo:ok?TX.cumple:TX.observado,filas:[['Platos a tiempo',(3-tarde)+' de 3','3',tarde?'mal':'ok'],['Pollo a temperatura segura',bien+' de 3','3 (desde '+REQ.temp+' °C)',bien===3?'ok':'mal'],['Pollo jugoso y dorado',jug+' de 3','2 o más',jug>=2?'ok':'mal'],['Comida desperdiciada',merma+'','0',merma?'mal':'ok'],['Cocina en orden',arreglos+' de 3','3',arreglos===3?'ok':'mal']],lectura:arreglos<3?'Quedó un riesgo sin corregir. Arrástralo a su lugar antes o durante el servicio.':tarde?TX.leeTarde:jug<3?TX.leeSeco:TX.leeBien,resumen:D.resultado,otra:reinicia})}
   function reinicia(){T=0;hechos=[];merma=0;panelUlt=-1;cortes=porc=papas=0;cest={b:0,en:false};can.position.set(.1,Y+.22,-.22);SA.forEach(s=>{s.f=0;s.Ts=25;s.pz=null});PO.forEach(q=>{Object.assign(q,{Ti:8,b:[0,0],lado:0,en:null,uso:false,av:0});q.m.position.copy(q.casa)});PL.forEach(p=>{p.ser=false;p.c={};p.g.position.copy(p.casa);while(p.g.children.length>2)p.g.remove(p.g.children[2])});nuevoT();X.sinMedidas();ctl()}
   const nuevoT=()=>{cortes=0;tomR.visible=true;roda.forEach(r=>{r.visible=false})};
-  function empieza(){fase='servicio';espera.malla.visible=true;X.sinMedidas();AR.forEach(a=>{a.e.ver=false;if(!a.hecho)a.fin()});X.objetivo(TX.servicio);X.camara({tx:0,ty:Y,tz:-.12,az:0,el:.78,d:3.55,an:3.8,min:2,max:6,elMin:.3});ctl()}
-  function ctl(){if(fase==='orden'){X.medida('a','Riesgos corregidos',arreglos+' de 3',arreglos===3?'ok':'ojo');return X.controles([{n:'Abrir el servicio',main:true,off:arreglos<3,f:empieza}])}X.controles([])}
+  function empieza(){fase='servicio';espera.malla.visible=true;X.sinMedidas();X.objetivo(TX.servicio);if(arreglos<3)X.avisar('Quedan riesgos en la cocina. Puedes corregirlos durante el servicio.','mal');X.camara({tx:0,ty:1.12,tz:-.12,az:0,el:.68,d:4.5,an:3.8,min:2,max:6,elMin:.3});ctl()}
+  function ctl(){if(fase==='orden'){X.medida('a','Riesgos corregidos',arreglos+' de 3',arreglos===3?'ok':'ojo');return X.controles([{n:'Abrir el servicio',main:true,f:empieza}])}X.controles([])}
   X.camara({tx:0,ty:.85,tz:0,az:0,el:.53,d:4.2,an:3.9,min:2,max:7,elMin:.2},true);X.objetivo(TX.orden);ctl();
   const col=q=>{const b=q.b[1-q.lado]>q.b[q.lado]?q.b[1-q.lado]:q.b[0]*.5+q.b[1]*.5;return b};
   return {
@@ -92,6 +97,7 @@ registrarSim('cocina',(X,D)=>{
     auto(){
       if(fase==='orden'){const a=AR.find(q=>!q.hecho);return a?()=>hazAr(a):empieza}
       if(ap.length||hechos.length===3)return null;
+      const riesgo=AR.find(a=>!a.hecho);if(riesgo)return ()=>hazAr(riesgo);
       const s0=SA.find(s=>Math.abs(s.f-.78)>.05);if(s0)return ()=>{s0.f=.78};
       const q=PO.find(p=>p.en&&p.Ti>=REQ.temp+1);if(q){const pl=PL.find(k=>!k.c.p);if(pl)return ()=>aPlato(q,pl)}
       const v=PO.find(p=>p.en&&p.lado===0&&p.b[0]>.5);if(v)return ()=>voltea(v);

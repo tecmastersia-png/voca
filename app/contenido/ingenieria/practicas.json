@@ -118,7 +118,7 @@
    "textos": {
     "inspeccion": "Revisa los tres puntos. Arrastra para mirar alrededor.",
     "diseno": "Une los puntos con barras de acero para 120 personas. Toca una barra para cambiarla.",
-    "ensayo": "Ensayo: la gente entra y el río sube. Azul estira, naranja aprieta.",
+    "ensayo": "La gente cruza y el río sube. Verde: bien; amarillo: atención; rojo: límite.",
     "inestable": "Así la estructura se mueve sola. Los triángulos la vuelven rígida.",
     "fallaTab": "El piso se flexionó demasiado. Le falta apoyo por debajo.",
     "fallaBarra": "Una barra llegó a su límite. Usa un perfil mayor o reparte la fuerza.",
@@ -132,8 +132,8 @@
    },
    "guia": {
     "pasos": [
-     "Revisa los tres puntos y pulsa «Diseñar el refuerzo».",
-     "Arrastra entre puntos vecinos y elige la base.",
+     "Arrastra entre puntos vecinos para formar triángulos.",
+     "Elige un perfil y pulsa «Base» para proteger el puente.",
      "Pulsa «Ensayar» y observa la crecida."
     ],
     "gana": "soporta 120 personas y la crecida, gastando hasta S/ 24 000.",
@@ -365,8 +365,8 @@
    "titulo": "Un camino para el agua",
    "resultado": "Cavaste un drenaje y lo probaste con dos lluvias.",
    "requisitos": {
-    "casa": 2.0,
-    "cancha": 2.0,
+    "casa": 2,
+    "cancha": 2,
     "tierra": 12,
     "costo": 700,
     "lluvias": [
@@ -380,7 +380,7 @@
     "o2": "La casa está más abajo. Si abres mal, el agua entra aquí.",
     "o3": "El biohuerto está bajo y necesita agua.",
     "o4": "Por aquí pasaba un canal. Ahora está lleno de tierra.",
-    "obra": "Pasa el dedo para cavar o levantar bordes. Coloca el jardín o el pozo.",
+    "obra": "Cava un canal hacia el biohuerto y protege la casa de la lluvia.",
     "noAhi": "Ahí no se puede construir.",
     "lluvia": "Lluvia de {n} milímetros por hora. Mira a dónde va.",
     "cumple": "La cancha drena y la casa queda a salvo",
@@ -395,8 +395,8 @@
    },
    "guia": {
     "pasos": [
-     "Mira la cancha, la casa, el biohuerto y el canal; pulsa «Empezar».",
      "Elige «Cavar» y desliza para abrir un canal.",
+     "Usa «Levantar borde» para apartar el agua de la casa.",
      "Pulsa «Que llueva» y mira las dos lluvias."
     ],
     "gana": "quedan hasta 2 cm de agua en casa y cancha, gastando hasta S/ 700.",

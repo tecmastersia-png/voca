@@ -100,3 +100,9 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
   - **Escena final con la solución:** al cerrar un simulador con la meta cumplida se guarda una foto de lo que armó el jugador; en el cierre aparece en el mundo 3D como un cartel «Tu solución, aplicada» (por ejemplo, el letrero de la panadería). Si falló o saltó, no aparece.
   - **Fuente y fecha en cada ficha:** junto a duración, requisitos y pensión se ve de dónde sale el dato (base de Manantial para HACK[CIS] UNI 2026, fila de la carrera, revisada el 28-nov-2026), que requisitos y costos dependen de cada institución y un enlace a Ponte en Carrera (Minedu) para comparar.
   - **Preguntas antes de las carreras:** la pantalla «De lo que jugaste» avisa cuántas pantallas vienen; las preguntas extra dicen «pregunta 1 de 2» y todas las pantallas opcionales tienen «Ver mis carreras ya».
+
+## 2-dic (mediodía): ronda final de juegos
+- Mezcla con mecánicas de juegos conocidos (solo la mecánica; sin nombres ni arte): 16 simuladores rehechos por Codex y unidos tras pasar el robot en sus 4 modos: agua, audiencia (cel), bus, mototaxi, campaña, recreo, turno, biblioteca, bodega (tuberías), colores, cartel, cancha (cavar canales), puente (barras que cambian de color con la carga), feria, cocina y sobras. Se quitaron las fases de solo mirar antes de jugar.
+- Para todos: estrellas al terminar (3 si cumple todo, 2 si hay algo por mirar, 0 si no cumple), viñeta de imagen, respuesta visual a cada acierto y error, voz en «Cómo se juega» y en lo que dicen las personas.
+- Sin cambios en esta ronda: losa, carga, panadería, mural, rampa, pedidos, socios y carta.
+- Robot: 24 de 24 terminan en sus 4 modos. Pruebas: 87 de 87.

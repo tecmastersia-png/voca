@@ -49,3 +49,16 @@ body.en-sim #chat{z-index:12}
 @media(max-width:560px){.sim-acc{display:grid;grid-template-columns:auto auto;gap:6px}.sim-acc button.ico{min-height:40px}}
 
 .sim-guia-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}.sim .sim-voz{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:0;border-radius:999px;background:#eef1ff;color:#2f4fd0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.sim .sim-voz svg{width:18px;height:18px}.sim .sim-voz.on{background:#2f5fe0;color:#fff}
+
+.sim-vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#0a1420 140%);mix-blend-mode:multiply;opacity:.75}
+.sim-aviso.pum[data-tipo=mal]{animation:sim-sacude .42s}
+.sim-aviso.pum[data-tipo=ok]{animation:sim-pulso .38s}
+@keyframes sim-sacude{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
+@keyframes sim-pulso{0%{scale:1}45%{scale:1.07}100%{scale:1}}
+.sim-inf .sim-est{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;flex-wrap:nowrap}
+.sim-est i{width:34px;height:34px;display:block;animation:sim-estrella .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+.sim-est svg{width:100%;height:100%;fill:#d9d4c8;stroke:#b9b2a3;stroke-width:1}
+.sim-est i.si svg{fill:#ffc53d;stroke:#d99a00;filter:drop-shadow(0 2px 4px #e0a10066)}
+.sim-est b{margin-left:6px;font-size:16px;color:#16212c}
+@keyframes sim-estrella{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sim-est i,.sim-aviso.pum{animation:none!important}}

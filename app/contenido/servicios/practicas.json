@@ -94,7 +94,7 @@
    },
    "guia": {
     "pasos": [
-     "Arrastra los tres riesgos a su destino y pulsa «Abrir el servicio».",
+     "Ordena los riesgos o pulsa «Abrir el servicio» para empezar.",
      "Desliza las perillas, cocina el pollo y prepara papas y ensalada.",
      "Arrastra los ingredientes a los platos y súbelos al pase."
     ],
@@ -387,7 +387,7 @@
    ],
    "textos": {
     "mirar": "Revisa las tres fichas de las bandejas.",
-    "clasifica": "Arrastra cada bandeja al destino indicado por su historial.",
+    "clasifica": "Toca cada nombre para revisar su ficha y arrastra la bandeja a su destino.",
     "plan": "Ajusta las raciones y compara con los 50 pedidos.",
     "ensayo": "Mira cómo avanzan los pedidos y qué queda sin cubrir.",
     "consulta": "Consultar",
@@ -399,14 +399,14 @@
     "sobra": "Sobró comida: los platos rojizos se acumulan al final.",
     "justo": "Las raciones cubrieron los pedidos.",
     "tituloBien": "Una planificación revisada",
-    "tituloMal": "Hay decisiones por revisar",
+    "tituloMal": "Todavía no se cumple la meta",
     "lectura": "La trazabilidad reúne el historial de cada bandeja para decidir con información; si faltan datos, consulta al responsable. Comparar producción y pedidos ayuda a reducir pérdidas. Las cantidades son valores del simulador.",
     "obs": "Fichas revisadas"
    },
    "guia": {
     "pasos": [
-     "Revisa las fichas y pulsa «Empezar».",
-     "Arrastra cada bandeja al destino que corresponde a su historial.",
+     "Toca el nombre de cada bandeja para leer su ficha.",
+     "Arrastra cada bandeja al destino que corresponde a su ficha.",
      "Desliza la cantidad y pulsa «Probar el servicio»."
     ],
     "gana": "clasificas las bandejas y cubres los pedidos con hasta 5 raciones sobrantes.",

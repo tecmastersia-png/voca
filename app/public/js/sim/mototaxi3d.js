@@ -3,7 +3,7 @@
    Distancia d = v·.35 + v²/(2a), con v = 30 km/h. Valores del simulador. */
 registrarSim('mototaxi',(X,D)=>{
   const es=X.escena,V=(x,y,z)=>new THREE.Vector3(x,y,z),TX=D.textos,REQ=D.requisitos,PA=D.pastillas;
-  let fase='elevar',alto=0,medido={},tuercas=0,giro=null,aire=.5,fuga=.62,past=-1,mang=false,par=0,bombeo=0,costo=0,ens=null,burb=[],ult=0,desliza=0,sacando=0;
+  let reloj=0, fase='elevar',alto=0,medido={},tuercas=0,giro=null,aire=.5,fuga=.62,past=-1,mang=false,par=0,bombeo=0,costo=0,ens=null,burb=[],ult=0,desliza=0,sacando=0;
   X.exposicion(1.06);es.fog=new THREE.Fog(C(0x2b3036),26,90);es.background=C(0x39424a);
   const sol=X.sol(0xfff3df,1.5,[3.5,6,5],0xcfd8e0,0x3b342c,.62);sol.shadow.camera.left=sol.shadow.camera.bottom=-7;sol.shadow.camera.right=sol.shadow.camera.top=7;sol.shadow.camera.updateProjectionMatrix();
   const ac=MATS.acero(0x8e99a3),neg=new THREE.MeshStandardMaterial({color:C(0x1b1d20),roughness:.85}),rojo=new THREE.MeshStandardMaterial({color:C(0x9c2f26),roughness:.38,metalness:.15}),cro=new THREE.MeshStandardMaterial({color:C(0xc9d0d6),roughness:.22,metalness:.75});
@@ -50,7 +50,7 @@ registrarSim('mototaxi',(X,D)=>{
   const casas=new THREE.Group();pista.add(casas);for(let i=0;i<9;i++){const h=2.6+(i*37%5)*.6;m(new THREE.BoxGeometry(5.4,h,4),new THREE.MeshStandardMaterial({color:C([0xc9a27a,0xb7765a,0xd8d0be,0x9aa89a][i%4]),map:ruidoTex('muro','#efefef',['#dcdcdc','#ffffff','#e4e4e4'],2),roughness:.95}),-34+i*6.2,h/2,-8.5,casas);m(new THREE.BoxGeometry(1,1,.06),new THREE.MeshStandardMaterial({color:C(0x2f3d47),roughness:.25}),-35+i*6.2,h*.55,-6.47,casas);m(new THREE.BoxGeometry(.9,2,.06),new THREE.MeshStandardMaterial({color:C(0x5c4636),roughness:.8}),-33+i*6.2,1,-6.47,casas)}
   /* Límite de frenado visible desde la pista. */
   const limite=new THREE.Group();limite.position.set(-REQ.distancia,0,2.2);pista.add(limite);
-  caja(.08,1.3,.08,0xf4e8c6,0,.65,0,limite);caja(.75,.46,.07,0xb43828,0,1.2,0,limite,.03);
+  m(new THREE.ConeGeometry(.26,.65,16),new THREE.MeshStandardMaterial({color:C(0xe87524),roughness:.65}),0,.34,-1.4,limite); caja(.55,.04,.55,0x343b3c,0,.02,-1.4,limite,.01); caja(.08,1.3,.08,0xf4e8c6,0,.65,0,limite);caja(.75,.46,.07,0xb43828,0,1.2,0,limite,.03);
   const avisoLim=X.lamina(.65,.35,256,(g,w,h)=>{g.fillStyle='#b43828';g.fillRect(0,0,w,h);g.fillStyle='#ffffff';g.font='bold 52px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('LÍMITE',w/2,h/2)},0,1.2,.045,true);es.remove(avisoLim.malla);limite.add(avisoLim.malla);
   const cil=X.cil;
   const pres=()=>42*(1-.7*aire)*(1-fuga);
@@ -67,8 +67,8 @@ registrarSim('mototaxi',(X,D)=>{
   const suma=()=>{costo=(mang?REQ.manguera:0)+(past>=0?PA[past].precio:0)};
   function prueba(){va('montar');desliza=0;rd.position.z=0;rd.position.x=-.95;tu.forEach(t=>{t.fuera=false;t.g=0;t.o.position.z=.13});ens={k:-1,espera:1.6,r:[]};moto.position.y=0;X.controles([])}
   const PR=D.pruebas;
-  function corre(){ens.k++;if(ens.k>=PR.length)return cierre();const q=PR[ens.k],p=PA[past<0?0:past],mu=(past<0?.2:p.mu)*(1-(past<0?.3:p.calor)*ens.k),a=Math.max(.8,Math.min(7.2,mu*pres()*.42*q.carga-q.pend)),v=30/3.6;ens.a=a;ens.v=v;ens.x=-22;ens.frena=false;ens.t=0;ens.d=0;ens.vis=q;sala.visible=gata.visible=charco.visible=false;pista.visible=true;moto.position.set(22,0,.6);casas.visible=true;sol.position.set(8,14,10);es.background=C(0xaec4d2);es.fog.color.copy(C(0xc9d3d6));es.fog.near=30;es.fog.far=120;X.camara({tx:2,ty:.8,tz:.4,az:-.35,el:.14,d:11,an:9,min:5,max:30});X.objetivo(q.n);X.sinMedidas()}
-  function cierre(){const peor=Math.max(...ens.r),ok=peor<=REQ.distancia&&costo<=REQ.costo;X.informe({titulo:ok?TX.cumple:TX.observado,filas:ens.r.map((d,i)=>[PR[i].n,d.toFixed(1)+' m','hasta '+REQ.distancia+' m',d<=REQ.distancia?'ok':'mal']).concat([['Presión en la rueda',pres().toFixed(0)+' bar','37 bar o más',pres()>=37?'ok':'mal'],['Costo del arreglo','S/ '+costo,'hasta S/ '+REQ.costo,costo<=REQ.costo?'ok':'ojo']]),lectura:past<0||!mang?TX.leeSin:PA[past].lectura,resumen:D.resultado,otra:()=>{ens=null;sala.visible=gata.visible=true;pista.visible=false;moto.position.set(0,0,0);es.background=C(0x39424a);es.fog.color.copy(C(0x2b3036));es.fog.near=26;es.fog.far=90;sol.position.set(3.5,6,5);alto=.22;rd.position.z=.6;rd.position.x=-1.83;rd.rotation.z=0;X.sinMedidas();va('reparar')}})}
+  function corre(){ens.k++;if(ens.k>=PR.length)return cierre();const q=PR[ens.k],p=PA[past<0?0:past],mu=(past<0?.2:p.mu)*(1-(past<0?.3:p.calor)*ens.k),a=Math.max(.8,Math.min(7.2,mu*pres()*.42*q.carga-q.pend)),v=30/3.6;ens.a=a;ens.v=v;ens.x=-34;ens.frena=false;ens.t=0;ens.d=0;ens.vis=q;sala.visible=gata.visible=charco.visible=false;pista.visible=true;moto.position.set(34,0,.6);casas.visible=true;sol.position.set(8,14,10);es.background=C(0xaec4d2);es.fog.color.copy(C(0xc9d3d6));es.fog.near=30;es.fog.far=120;X.camara({tx:2,ty:.8,tz:.4,az:-.35,el:.14,d:11,an:9,min:5,max:30});X.objetivo(q.n);X.sinMedidas()}
+  function cierre(){const peor=Math.max(...ens.r),ok=peor<=REQ.distancia&&costo<=REQ.costo;X.informe({titulo:ok?TX.cumple:TX.observado,filas:ens.r.map((d,i)=>[PR[i].n,d.toFixed(1)+' m','hasta '+REQ.distancia+' m',d<=REQ.distancia?'ok':'mal']).concat([['Presión en la rueda',pres().toFixed(0)+' bar','37 bar o más',pres()>=37?'ok':'mal'],['Costo del arreglo','S/ '+costo,'hasta S/ '+REQ.costo,costo<=REQ.costo?'ok':'mal']]),lectura:past<0||!mang?TX.leeSin:PA[past].lectura,resumen:D.resultado,otra:()=>{ens=null;sala.visible=gata.visible=true;pista.visible=false;moto.position.set(0,0,0);es.background=C(0x39424a);es.fog.color.copy(C(0x2b3036));es.fog.near=26;es.fog.far=90;sol.position.set(3.5,6,5);alto=.22;rd.position.z=.6;rd.position.x=-1.83;rd.rotation.z=0;X.sinMedidas();va('reparar')}})}
   X.tomable(man,{frente:true,radio:46,si:()=>fase==='medir',suelta:p=>{const q=PT.map(z=>{const a=X.pantalla(z.p()),b=X.pantalla(p);return [Math.hypot(a.x-b.x,a.y-b.y),z]}).sort((a,b)=>a[0]-b[0])[0];if(q[0]<56)mide(q[1]);else{man.position.copy(casaM).setY(casaM.y+alto);X.avisar(TX.acerca)}}});
   function mide(z){man.position.copy(z.p()).add(V(0,.06,.12));medido[z.k]=1;man.userData.v=z.v();sfx('clue');const i=PT.indexOf(z);eP[i].texto(D.puntos[i]+': '+z.v().toFixed(0)+' bar',z.v()<30?'mal':'ok');X.avisar(D.lecturas[i]);ctl()}
   const aPinza=p=>{const a=X.pantalla(V(-.83,.4+alto,.18)),b=X.pantalla(p);return Math.hypot(a.x-b.x,a.y-b.y)<80};
@@ -76,10 +76,10 @@ registrarSim('mototaxi',(X,D)=>{
   function ponM(){mang=true;eN.ver=false;vieja.material.color.copy(C(0x16181b));vieja.material.roughness=.6;grieta.visible=false;gota.visible=false;nueva.visible=false;sfx('stamp');X.avisar(TX.mang,'ok');suma();ctl();tablero()}
   pz.forEach((g,i)=>X.tomable(g,{frente:true,radio:40,si:()=>fase==='reparar'&&past!==i,suelta:p=>{if(aPinza(p))ponP(i);else{g.position.copy(casaPz(i));X.avisar('Lleva la pastilla junto al freno de la rueda.','mal')}}}));
   function ponP(i){if(past>=0){pz[past].visible=true;pz[past].position.copy(casaPz(past))}past=i;pz[i].visible=false;eR.forEach((e,j)=>{e.ver=j!==i});sfx('stamp');X.avisar(PA[i].n+': '+PA[i].dice);suma();ctl();tablero()}
-  alto=.22; man.position.copy(casaM).setY(casaM.y+alto); va('medir');X.camara(CAM.medir,true);
+  alto=.22; rd.position.z=.6; rd.position.x=-1.83; va('reparar'); X.camara(CAM.reparar,true); X.avisar('La manguera pierde líquido. Cambia las piezas para probar el freno.');
   return {
     paso(dt,t){
-      mec.userData.quieto(t);mec.userData.gesto('neutro',t);mec.userData.mira(Math.sin(t*.5)*.3,.25);due.userData.quieto(t);due.userData.gesto(fase==='montar'?'alivio':'neutro',t);due.userData.mira(Math.sin(t*.37)*.2,.1);due.userData.brazo('D',-.9,.1,-1.4);
+      if(!ens){reloj+=dt; X.medida('tiempo','Tiempo de taller',Math.floor(reloj)+' s','');} mec.userData.quieto(t);mec.userData.gesto('neutro',t);mec.userData.mira(Math.sin(t*.5)*.3,.25);due.userData.quieto(t);due.userData.gesto(fase==='montar'?'alivio':'neutro',t);due.userData.mira(Math.sin(t*.37)*.2,.1);due.userData.brazo('D',-.9,.1,-1.4);
       if(!ens){moto.position.y=alto;emb.scale.y=1+alto*4;emb.position.y=.14+alto*.4}
       eH.v.copy(fase==='purgar'?V(-.95,1.16+alto,.4):V(-.15,.72,.62));eH.texto(fase==='purgar'?TX.palanca:TX.bombea+' '+Math.round(alto/.22*100)+' %');
       eMan.v.copy(man.position).add(V(0,.15,0));

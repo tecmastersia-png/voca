@@ -2,7 +2,11 @@
    rodadura = 9.4·(90/p)^1.1 ; aire 6.2 ; cuestas = 5.1 (ruta nueva) o 2.9 ; eficiencia = 1 − .13·polvo − .03·inyector.
    Aprender la causa exige cambiar UNA cosa entre dos pruebas. */
 registrarSim('bus',(X,D)=>{
-  const es=X.escena,K=kitSim(X,D),V=K.V,TX=D.textos,REQ=D.requisitos;let fase='medir',med={},psi=62,polvo=1,iny=1,cuesta=1,gasto=0,corre=0,prueba=[],cambios=[],aplicados=[],vel=0;
+  const es=X.escena,K=kitSim(X,D),V=K.V,TX=D.textos,REQ=D.requisitos;let fase='medir',med={},psi=62,polvo=1,iny=1,cuesta=1,gasto=0,corre=0,prueba=[],cambios=[],aplicados=[],vel=0,anterior=0;
+  const fantasma=new THREE.Group(); fantasma.visible=false; es.add(fantasma);
+  const fantMat=new THREE.MeshStandardMaterial({color:C(0x86cbd4),transparent:true,opacity:.3,depthWrite:false});
+  fantasma.add(X.caja(8.2,1.5,2.3,fantMat,0,1.35,0,.14), X.caja(8,.95,2.24,fantMat,0,2.5,0,.08));
+  [-2.6,2.2].forEach(x=>[-1.05,1.05].forEach(z=>{const r=X.cil(.52,.52,.3,fantMat,x,.52,z,18);r.rotation.x=Math.PI/2;fantasma.add(r)}));
   K.cuarto({w:17,d:11,h:5,muro:0xc9cdc8,zocalo:0x3e5566,piso:MATS.concreto(),ventanas:[{x:-5,y:3.4,w:2.4,h:1.2},{x:0,y:3.4,w:2.4,h:1.2},{x:5,y:3.4,w:2.4,h:1.2}]});
   /* bus */
   const B=K.grupo(0,0,-1),am=K.std(0xd9a12e,.45,.15),os=K.std(0x23303a,.15,.2),ng=K.std(0x1b1d20,.9);
@@ -19,7 +23,7 @@ registrarSim('bus',(X,D)=>{
   const mec=K.persona(-5.9,2.1,.9,{ropa:0x2f4a63,pant:0x27303a,chaleco:0xc98a2a,piel:0xb98260,cabello:'mono',detalle:true}),cho=K.persona(5.3,2,-.7,{ropa:0xe1ded4,pant:0x2a2f38,piel:0x8a5a3e,pelo:0x8b857c});
   const litros=(p,f,i,c)=>(9.4*Math.pow(90/p,1.1)+6.2+(c?5.1:2.9))/(1-.13*f-.03*i),hoy=()=>litros(psi,polvo,iny,cuesta),base0=litros(62,1,1,1);
   /* pantalla */
-  const pan=X.lamina(5.2,2.05,1040,(g,w,h)=>{const u=prueba[prueba.length-1],meta=base0*(1-REQ.baja/100);g.fillStyle='#0f1b25';g.fillRect(0,0,w,h);K.txt(g,TX.panel,38,65,49,'#b9d4e6');K.txt(g,corre>0?TX.midiendo:(u?K.num(u.l)+' L / 100 km':'—'),38,190,100,corre>0?'#f2b65e':u&&u.l<=meta?'#7fd6a4':'#ffffff');K.txt(g,TX.meta+' '+K.num(meta)+' L / 100 km',38,290,48,'#7fd6a4');g.fillStyle='#344653';g.fillRect(38,330,w-76,24);g.fillStyle=u&&u.l<=meta?'#7fd6a4':'#e9a23b';g.fillRect(38,330,(w-76)*Math.min(1,(corre>0?hoy():u ? u.l:base0)/base0),24)},0,3.8,-5.3,true);
+  const pan=X.lamina(5.2,2.05,1040,(g,w,h)=>{const u=prueba[prueba.length-1],meta=base0*(1-REQ.baja/100);g.fillStyle='#0f1b25';g.fillRect(0,0,w,h);K.txt(g,TX.panel,38,65,49,'#b9d4e6');K.txt(g,corre>0?K.num(anterior+(hoy()-anterior)*(1-corre/14))+' L / 100 km':(u?K.num(u.l)+' L / 100 km':'—'),38,190,100,corre>0?'#f2b65e':u&&u.l<=meta?'#7fd6a4':'#ffffff');K.txt(g,TX.meta+' '+K.num(meta)+' L / 100 km',38,290,48,'#7fd6a4');g.fillStyle='#344653';g.fillRect(38,330,w-76,24);g.fillStyle=u&&u.l<=meta?'#7fd6a4':'#e9a23b';g.fillRect(38,330,(w-76)*Math.min(1,(corre>0?hoy():u ? u.l:base0)/base0),24)},0,3.8,-5.3,true);
   /* El escape muestra el esfuerzo del motor durante cada ensayo. */
   const humo=Array.from({length:5},(_,i)=>{const m=X.malla(new THREE.SphereGeometry(.18+i*.045,10,8),K.std(0x666c6c,1));m.visible=false;es.add(m);return m});
   /* herramientas */
@@ -34,14 +38,14 @@ registrarSim('bus',(X,D)=>{
 
   function mide(){X.medida('g','Gastado','S/ '+gasto,gasto<=REQ.costo?'ok':'mal');const u=prueba[prueba.length-1];X.medida('l','Última prueba',u?K.num(u.l)+' l':'—','');X.medida('d','Baja',u?K.num((1-u.l/base0)*100,0)+' %':'—',u&&(1-u.l/base0)*100>=REQ.baja?'ok':'')}
   function ctl(){const botones=cambios.length?[{n:'Probar en rodillos',off:corre>0,f:rueda,main:true},{n:'Deshacer último',off:corre>0,f:deshacer}]:[{n:'Deshacer último',off:!aplicados.length||corre>0,f:deshacer},{n:'Entregar diagnóstico',off:prueba.length<2||corre>0,f:informe,main:prueba.length>=2}];X.controles(botones)}
-  function rueda(){if(corre>0)return;corre=12.5;ctl();pan.pinta();sfx('tense');X.avisar(TX.corre)}
-  function listo(){const n=prueba.length ? cambios.length>1?'varios':cambios[0]:'inicio';prueba.push({l:hoy(),n:n.toLowerCase(),una:cambios.length<=1,cs:cambios.slice(),estado:aplicados.map(h=>h.id)});cambios=[];pan.pinta();sfx('clue');const a=prueba[prueba.length-2];if(a)X.avisar(prueba[prueba.length-1].una?TX.una.replace('{n}',K.num(a.l-hoy())):TX.mezcla,prueba[prueba.length-1].una?'ok':'mal');mide();ctl()}
+  function rueda(){if(corre>0)return;anterior=prueba.length ? prueba[prueba.length-1].l:base0; corre=14;fantasma.visible=true;ctl();pan.pinta();sfx('tense');X.avisar(TX.corre)}
+  function listo(){fantasma.visible=false;const n=prueba.length ? cambios.length>1?'varios':cambios[0]:'inicio';prueba.push({l:hoy(),n:n.toLowerCase(),una:cambios.length<=1,cs:cambios.slice(),estado:aplicados.map(h=>h.id)});cambios=[];pan.pinta();sfx('clue');const a=prueba[prueba.length-2];if(a)X.avisar(prueba[prueba.length-1].una?TX.una.replace('{n}',K.num(a.l-hoy())):TX.mezcla,prueba[prueba.length-1].una?'ok':'mal');mide();ctl()}
   function informe(){const b=(1-hoy()/base0)*100,una=prueba.slice(1).filter(p=>p.una).length,ok=b>=REQ.baja&&gasto<=REQ.costo&&una>=2;fase='fin';
     const mj=prueba.slice(1).map((p,i)=>({n:p.cs.join(' y '),d:prueba[i].l-p.l,u:p.una})).filter(p=>p.u).sort((x,y)=>y.d-x.d)[0];
     X.informe({titulo:ok?TX.cumple:TX.observado,filas:[['Consumo',K.num(prueba[0].l)+' → '+K.num(hoy())+' l','bajar '+REQ.baja+' %',b>=REQ.baja?'ok':'mal'],['Pruebas de una sola cosa',una+'','desde 2',una>=2?'ok':'mal'],['Lo que más ayudó',mj ? mj.n.toLowerCase():'no se sabe','saber cuál fue',mj?'ok':'mal'],['Costo','S/ '+gasto,'hasta S/ '+REQ.costo,gasto<=REQ.costo?'ok':'mal']],lectura:una<2?TX.leeMezcla:!H[3].ya&&b>=REQ.baja?TX.leeTaller:H[3].ya?TX.leeRuta:TX.leePoco,resumen:D.resultado,otra:decide})}
   function decide(){fase='decide';X.sinMedidas();X.objetivo(TX.decide);X.camara({tx:-1,ty:1.5,tz:.2,az:.02,el:.3,d:12.5,an:11.5,pv:{az:-.4,el:.46,an:10.6},min:6,max:24,elMin:.08});H.forEach(h=>{h.e.ver=true});if(!prueba.length)listo();mide();ctl()}
-  const ob=K.observa([{p:V(-2.6,.6,.5),n:'Presión de llanta',dice:TX.o1,tipo:'mal'},{p:V(-4.6,1.75,-.4),n:'Filtro de aire',dice:TX.o2,tipo:'mal'},{p:V(-4.4,.8,.4),n:'Inyectores',dice:TX.o3},{p:V(3.2,2.4,.4),n:'Registro de ruta',dice:TX.o4}],decide,'Puntos medidos');
-  X.camara({tx:-.6,ty:1.5,tz:-.6,az:-.1,el:.22,d:12.5,an:11,pv:{az:-.62,el:.3,an:8.8},min:6,max:24,elMin:.05},true);X.objetivo(TX.mirar);
-  let pt=0;return {paso(dt,t){K.paso(dt,t);const v=corre>0?9:0;vel+=(v-vel)*Math.min(1,dt*2.5);ruedas.forEach(r=>{r.rotation.z-=vel*dt});B.position.y=corre>0&&!X.calm?Math.sin(t*38)*.012:0;humo.forEach((m,i)=>{const k=(t*.55+i/5)%1;m.visible=corre>0;m.position.set(-4.7-k*1.4,1.05+k*1.5,.45);m.scale.setScalar((.5+k)*(hoy()/base0));m.material.color.set(C(hoy()<=base0*(1-REQ.baja/100)?0xb4c1bc:0x666c6c))});H.forEach(h=>{h.e.v.set(h.o.position.x,h.o.position.y+1.45,h.o.position.z)});if(corre>0){corre-=dt;pt-=dt;if(pt<0){pt=.3;pan.pinta()}if(corre<=0){corre=0;listo()}}},
-    auto(){if(ob.activo)return ob.auto();if(fase!=='decide'||corre>0)return null;if(cambios.length)return rueda;const b=(1-hoy()/base0)*100,h=H.find(q=>!q.ya&&q.id!=='iny');if(h&&(b<REQ.baja||prueba.length<3))return ()=>usa(h);if(prueba.length<2)return ()=>usa(H[2]);return informe}};
+
+  decide();
+  let pt=0;return {paso(dt,t){K.paso(dt,t);const v=corre>0?9:0;vel+=(v-vel)*Math.min(1,dt*2.5);ruedas.forEach(r=>{r.rotation.z-=vel*dt});B.position.y=corre>0&&!X.calm?Math.sin(t*38)*.012:0; if(corre>0){fantasma.position.set(-1.2+(14-corre)*.12,0,-2.8);}humo.forEach((m,i)=>{const k=(t*.55+i/5)%1;m.visible=corre>0;m.position.set(-4.7-k*1.4,1.05+k*1.5,.45);m.scale.setScalar((.5+k)*(hoy()/base0));m.material.color.set(C(hoy()<=base0*(1-REQ.baja/100)?0xb4c1bc:0x666c6c))});H.forEach(h=>{h.e.v.set(h.o.position.x,h.o.position.y+1.45,h.o.position.z)});if(corre>0){corre-=dt;pt-=dt;if(pt<0){pt=.3;pan.pinta()}if(corre<=0){corre=0;listo()}}},
+    auto(){if(fase!=='decide'||corre>0)return null;if(cambios.length)return rueda;const b=(1-hoy()/base0)*100,h=H.find(q=>!q.ya&&q.id!=='iny');if(h&&(b<REQ.baja||prueba.length<3))return ()=>usa(h);if(prueba.length<2)return ()=>usa(H[2]);return informe}};
 });

@@ -72,8 +72,8 @@
     "o2": "El de enfrente también usa un pan y la misma letra. De lejos se confunden.",
     "o3": "Panadera: «Mi abuela marcaba cada pan con una estrella».",
     "o4": "Clienta: «Yo busco por el color. Me equivoqué dos veces».",
-    "disena": "Arrastra colores y un símbolo al letrero. Mueve el tamaño y míralo de lejos.",
-    "dia": "De día. Mira cuántas personas la reconocen.",
+    "disena": "Arrastra pintura y símbolo al letrero; ajusta el tamaño.",
+    "dia": "De día: observa hacia dónde va la clienta.",
     "noche": "Ahora de noche.",
     "cumple": "Se reconoce y no se confunde con nadie",
     "observado": "El letrero avanza, pero falta ajustar",
@@ -81,7 +81,11 @@
     "leeLee": "Es distinto, pero cuesta leerlo de lejos. Revisa el contraste y el tamaño.",
     "leeCosto": "Funciona, pero pasa el presupuesto. ¿Qué podría quedar para después?",
     "leeLuz": "La luz ayuda de noche y cuesta más. El símbolo propio hace el resto. Son valores del simulador.",
-    "leeSimple": "Sin luz cuesta menos, pero de noche se pierde. Es una decisión válida si vende de día. Son valores del simulador."
+    "leeSimple": "Sin luz cuesta menos, pero de noche se pierde. Es una decisión válida si vende de día. Son valores del simulador.",
+    "busca": "Busca la panadería",
+    "confusion": "Se confunde y va al local vecino.",
+    "reconoce": "Reconoce el letrero y se acerca.",
+    "noLee": "No distingue el letrero desde la calle."
    },
    "guia": {
     "pasos": [
@@ -90,7 +94,7 @@
      "Pulsa «Probar en la calle» y mira de día y de noche."
     ],
     "gana": "logras 75 % de reconocimiento de día y un costo de hasta S/ 480.",
-    "atasco": "Contraste fuerte y un símbolo grande se reconocen de lejos."
+    "atasco": "Arrastra un color oscuro al fondo y uno claro a la letra; prueba la estrella."
    }
   }
  },
@@ -255,7 +259,7 @@
     "viendo": "Mira dónde la gente duda o se equivoca.",
     "visto": "{n} personas no encontraron la salida a tiempo.",
     "visto2": "Salieron, pero muchos dieron vueltas.",
-    "diseno": "Arrastra señales a los cruces y gira su flecha. Cambia colores y letra.",
+    "diseno": "Arrastra señales a los cruces; selecciona una y gira su flecha.",
     "pared": "Ahí hay una pared o ya hay otra señal.",
     "luz": "Simulacro con luz normal.",
     "oscuro": "Ahora con poca luz: solo se lee lo que contrasta.",
@@ -263,7 +267,8 @@
     "observado": "La gente sale, con cosas por corregir",
     "leeGrande": "La letra grande se lee de lejos y permite usar menos señales, aunque cada una cuesta más. El contraste hizo la diferencia con poca luz.",
     "leeChica": "Con letra pequeña gastaste menos, pero hay que acercarse para leer. Funciona porque pusiste las señales justo en los cruces.",
-    "leeFalta": "Fíjate en el piso rojo: ahí la gente duda. Una señal sirve si se ve antes del cruce, no después."
+    "leeFalta": "Fíjate en el piso rojo: ahí la gente duda. Una señal sirve si se ve antes del cruce, no después.",
+    "desvio": "Entraron al depósito: gira la flecha hacia la salida."
    },
    "guia": {
     "pasos": [
@@ -393,9 +398,12 @@
    "textos": {
     "mirar": "Escucha a tres grupos y revisa la pared.",
     "o4": "Abajo hay manchas: la pared está húmeda.",
-    "prepara": "Lleva el medidor a la pared. Pasa el sellador donde haga falta.",
+    "prepara": "Mide y sella las manchas; tu diseño se conserva.",
     "disena": "Arrastra bocetos al muro. Los paños del centro se miran más.",
     "tiempo": "Pasan tres años de sol y lluvia.",
+    "rehacer": "Rehacer sellado",
+    "sePela": "La humedad desprende pintura. Regresa a preparar el muro.",
+    "resiste": "El muro resiste el paso del tiempo.",
     "cumple": "El mural cuenta algo de todos y dura",
     "observado": "El mural está, pero algo falta",
     "leeGrupo": "Alguien casi no aparece en el mural. No es solo cuánto espacio: el centro pesa más.",
@@ -406,12 +414,12 @@
    },
    "guia": {
     "pasos": [
-     "Escucha a los tres grupos y mira la pared; pulsa «Empezar».",
-     "Mide y sella el muro; arrastra bocetos a los paños.",
-     "Pulsa «Ver tres años» y revisa el resultado."
+     "Escucha al barrio y pulsa «Empezar».",
+     "Mide y sella las manchas; pulsa «Pasar al diseño».",
+     "Arrastra bocetos al muro y pulsa «Ver tres años»."
     ],
-    "gana": "cada grupo tiene 25 %, se pierde hasta 45 % de pintura y gastas S/ 560.",
-    "atasco": "Sella el muro antes de pintar: si no, la humedad lo pela."
+    "gana": "cada grupo ocupa al menos 25 %, se pierde hasta 45 % y gastas hasta S/ 560.",
+    "atasco": "Si el mural se pela, pulsa «Volver a preparar» y sella las manchas."
    }
   }
  }

@@ -209,7 +209,7 @@
     "o3": "Los inyectores están un poco sucios. No parece lo principal.",
     "o4": "Desde marzo la ruta pasa por tres cuestas.",
     "decide": "Lleva un solo cambio al bus y pruébalo en los rodillos. Compara.",
-    "dos": "Juntaste dos cambios: no sabrás cuál ayudó.",
+    "dos": "Hay dos cambios juntos: pulsa «Deshacer último» para aislar la causa.",
     "corre": "Los rodillos simulan el camino. Midiendo…",
     "una": "Con ese cambio baja {n} litros.",
     "mezcla": "Bajó, pero cambiaste varias cosas: no se sabe por cuál.",
@@ -218,16 +218,20 @@
     "leeMezcla": "Cambiaste varias cosas a la vez. Puede funcionar, pero no demuestra la causa. Prueba de a una.",
     "leeTaller": "Con dos arreglos baratos alcanzó y se conservó la ruta nueva. Cada prueba aisló una causa. Son valores del simulador.",
     "leeRuta": "Cambiar la ruta ahorra, pero algunos alumnos caminan más. Con los datos, el colegio puede decidir. Son valores del simulador.",
-    "leePoco": "El consumo bajó poco. Revisa qué medida estaba más lejos de lo normal."
+    "leePoco": "El consumo bajó poco. Revisa qué medida estaba más lejos de lo normal.",
+    "panel": "CONSUMO EN RODILLOS",
+    "midiendo": "MIDIENDO…",
+    "meta": "META MÁXIMA",
+    "deshizo": "Se deshizo {n}. Conservas las pruebas anteriores."
    },
    "guia": {
     "pasos": [
-     "Toca los cuatro puntos para medir el bus.",
-     "Arrastra un cambio al bus y pruébalo; repite.",
-     "Pulsa «Entregar diagnóstico» después de las pruebas."
+     "Mide los puntos del bus.",
+     "Arrastra un cambio y pulsa «Probar en rodillos»; repite.",
+     "Pulsa «Entregar diagnóstico»."
     ],
     "gana": "baja el consumo 25 %, gastas hasta S/ 450 y pruebas 2 cambios por separado.",
-    "atasco": "Toca «Presión de llanta» para empezar a medir."
+    "atasco": "Si juntaste cambios, pulsa «Deshacer último» y prueba uno a la vez."
    }
   }
  },
@@ -333,8 +337,8 @@
     "o2": "El letrero se prende a las 19:00, cuando empiezan los cortes.",
     "o3": "Debe salir a repartir a las 2:00 con la batería llena.",
     "o4": "Su refrigeradora está en la línea A y se apaga con cada corte.",
-    "turnos": "Arrastra los tres bloques a sus horas. Elige línea y prueba la noche.",
-    "noche": "La estación trabaja sola hasta las 6:00. Mira las líneas.",
+    "turnos": "Arrastra los turnos, elige las líneas y pulsa Pasar la noche.",
+    "noche": "Mira las líneas: si se sobrecargan, se corta la energía.",
     "corta": "Se cortó la línea {l}: pidió demasiada corriente.",
     "cumple": "Todos cargan y nadie se queda sin luz",
     "observado": "La noche tuvo problemas",
@@ -352,12 +356,12 @@
    },
    "guia": {
     "pasos": [
-     "Es de noche: toca los cuatro puntos de la estación.",
-     "Arrastra los tres bloques a sus horas y elige la línea A o B.",
-     "Prueba la noche y mira si alguna línea se corta."
+     "Toca los puntos para conocer el problema.",
+     "Arrastra los turnos y elige la línea con Reparto, Familia o Taxi.",
+     "Pulsa «Pasar la noche» y revisa el resultado."
     ],
     "gana": "todos cargan a tiempo y ninguna línea se corta.",
-    "atasco": "Dos equipos a la vez en la misma línea suman potencia: sepáralos en horas o líneas."
+    "atasco": "Si una línea se corta, cambia un turno o pulsa el nombre de un auto para cambiarlo de línea."
    }
   }
  }

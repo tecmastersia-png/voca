@@ -15,8 +15,7 @@ registrarSim('biblioteca',(X,D)=>{
   /* mostrador y personas */
   const mo=new THREE.Group();mo.position.set(4.1,0,1.6);mo.rotation.y=-Math.PI/2+.25;es.add(mo);mo.add(X.caja(2.4,1,.7,mad,0,.5,0,.03),X.caja(2.6,.07,.86,0x3a2a1e,0,1.03,0,.02),X.caja(2.2,.6,.03,0x5d4a3a,0,.5,.36,.01));
   const pant=X.lamina(.62,.4,256,(g,w,h)=>{g.fillStyle='#10222c';g.fillRect(0,0,w,h);g.fillStyle='#8fd0b4';g.font='600 22px sans-serif';g.fillText('Pedidos',14,30);g.fillStyle='#3d5b66';for(let i=0;i<4;i++)g.fillRect(14,48+i*26,150-i*22,12)},0,0,0,true);mo.add(pant.malla);pant.malla.position.set(-.6,1.36,.02);mo.add(X.caja(.68,.46,.03,0x1c2226,-.6,1.36,-.01,.01),X.caja(.06,.2,.06,0x1c2226,-.6,1.12,-.02,.01));
-  const bib=figura({ropa:0x4a5c55,pant:0x2d333a,cabello:'corto',lentes:true,piel:0xc08a63,detalle:true});bib.position.set(5.1,0,1.4);bib.rotation.y=-1.4;es.add(bib);const est=figura({ropa:0x7a4338,pant:0x2f3a4a,cabello:'largo',piel:0xb98260,detalle:true,alto:1.62});est.position.set(2.7,0,2.9);est.rotation.y=.9;es.add(est);
-  [[-1.8,2.4],[.4,3]].forEach(q=>{es.add(X.cil(.75,.75,.05,mad,q[0],.74,q[1],30),X.cil(.06,.22,.72,0x2f3439,q[0],.36,q[1]));es.add(X.caja(.28,.05,.2,0x2f4a5c,q[0]+.2,.79,q[1],.01),X.caja(.26,.04,.2,0x8c857a,q[0]+.18,.84,q[1]+.02,.01))});
+  const bib=figura({ropa:0x4a5c55,pant:0x2d333a,cabello:'corto',lentes:true,piel:0xc08a63,detalle:true});bib.position.set(3.1,0,.2);bib.rotation.y=-1.4;es.add(bib);const est=figura({ropa:0x7a4338,pant:0x2f3a4a,cabello:'largo',piel:0xb98260,detalle:true,alto:1.62});est.position.set(2.5,0,1.9);est.rotation.y=.9;es.add(est);
   /* robot */
   const rb=new THREE.Group();es.add(rb);const cue=new THREE.MeshStandardMaterial({color:C(0xd8dcdc),roughness:.35}),osc=new THREE.MeshStandardMaterial({color:C(0x23292e),roughness:.5});
   rb.add(X.caja(.62,.2,.78,cue,0,.22,0,.07),X.caja(.64,.06,.8,osc,0,.12,0,.02),X.caja(.08,.95,.12,osc,0,.78,-.28,.02),X.caja(.2,.12,.1,cue,0,1.3,-.26,.03));const ojo=X.malla(new THREE.BoxGeometry(.14,.03,.01),new THREE.MeshBasicMaterial({color:C(0x7fe0c0)}),0,1.3,-.205);rb.add(ojo);
@@ -24,11 +23,13 @@ registrarSim('biblioteca',(X,D)=>{
   const haz=new THREE.Mesh(new THREE.ConeGeometry(.42,1.1,24,1,true),new THREE.MeshBasicMaterial({color:C(0x7fe0c0),transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));haz.rotation.x=-Math.PI/2;haz.position.set(0,1.1,.5);rb.add(haz);const lib=X.caja(.22,.06,.3,0x8a3a2c,0,.05,.14,.01);lib.visible=false;bra.add(lib);
   const CASA=[0,1.1],ESTA=[-1.9,-2.75],MOST=[3.1,1.3],linea=(a,b)=>{const m=X.malla(new THREE.PlaneGeometry(.09,Math.hypot(b[0]-a[0],b[1]-a[1])),new THREE.MeshStandardMaterial({color:C(0x3f6b86),roughness:.6}),(a[0]+b[0])/2,.006,(a[1]+b[1])/2);m.rotation.set(-Math.PI/2,0,Math.atan2(b[0]-a[0],b[1]-a[1]));m.castShadow=false;es.add(m)};linea(CASA,ESTA);linea(CASA,MOST);linea(ESTA,MOST);
   rb.position.set(CASA[0],0,CASA[1]);const eR=X.etiqueta(V(0,0,0),'','');eR.ver=false;
+  const eBib=X.etiqueta(V(3.1,1.95,.2),'Personal',''),eEst=X.etiqueta(V(2.5,1.9,1.9),'Espera un libro','');
+  const alerta=X.caja(.28,.28,.04,new THREE.MeshBasicMaterial({color:C(0xff6a4d)}),0,1.54,-.26,.02);rb.add(alerta);alerta.visible=false;
   /* editor */
   const pan=document.createElement('div');pan.className='sim-cod';const lis=document.createElement('ol'),pal=document.createElement('div'),her=document.createElement('div');lis.className='sim-lin';pal.className='sim-pal';her.className='sim-her';pan.append(lis,her,pal);X.panel(pan);
   const boton=(t,f,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=()=>{sfx('pop');f()};return b};
   const toca=()=>{act=-1;mala=-1;pinta()};
-  function inserta(op){if(prog.length>=D.maximo){X.avisar(TX.lleno);return}const q=prog[sel],n=op==='sino'?Math.max(0,(q?q.n:0)-1):q?(BLOQ[q.op]?q.n+1:q.n):0;prog.splice(sel+1,0,{op,n:Math.min(4,n)});sel++;toca()}
+  function inserta(op){if(prog.length>=D.maximo){X.avisar(TX.lleno);return}const q=prog[sel],n=op==='sino'?Math.max(0,(q ? q.n : 0)-1):q ? (BLOQ[q.op] ? q.n+1 : q.n) : 0;prog.splice(sel+1,0,{op,n:Math.min(4,n)});sel++;toca()}
   function pinta(){
     lis.replaceChildren();prog.forEach((q,i)=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=OPS[q.op]+(BLOQ[q.op]?':':'');b.style.marginLeft=q.n*18+'px';b.className=(BLOQ[q.op]?'blo ':'')+(i===act?'act ':'')+(i===mala?'mala':'');b.setAttribute('aria-pressed',i===sel);b.onclick=()=>{sel=i;pinta()};l.append(b);lis.append(l);if(i===act&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
     her.replaceChildren();if(!run)her.append(boton('⇤',()=>{const q=prog[sel];if(q&&q.n>0){q.n--;toca()}}),boton('⇥',()=>{const q=prog[sel];if(q&&q.n<4){q.n++;toca()}}),boton('↑',()=>mueve(-1)),boton('↓',()=>mueve(1)),boton('Quitar',()=>{if(prog.length>1){prog.splice(sel,1);sel=Math.max(0,sel-1);toca()}}));
@@ -46,20 +47,20 @@ registrarSim('biblioteca',(X,D)=>{
       if(q.op==='entregar'){if(M.lugar!=='mostrador')throw {i:q.i,t:TX.eMost};if(!M.lleva)throw {i:q.i,t:TX.eNada};yield {i:q.i,op:'deja'};M.lleva=false;M.cola.shift();M.bien++}
       if(q.op==='avisar'){if(!M.cola.length)throw {i:q.i,t:TX.eSin};if(M.cola[0].hay)throw {i:q.i,t:TX.eAviso};yield {i:q.i,op:'avisa'};M.cola.shift();M.bien++}}}}
   const PRU=D.pruebas;
-  function prueba(k){fase='ensayo';rb.position.set(CASA[0],0,CASA[1]);lib.visible=false;const M={cola:PRU[k].pedidos.map(h=>({hay:h})),lugar:'casa',lleva:false,bien:0,total:PRU[k].pedidos.length};run={k,M,it:null,paso:null,t:0,esp:.8,dist:0};X.objetivo('Prueba '+(k+1)+' de '+PRU.length+': '+PRU[k].n);X.camara({tx:.2,ty:.9,tz:-.6,az:.12,el:.5,d:9.4,an:8.4,min:4,max:16,elMin:.1});try{run.it=corre(arbol(),M)}catch(e){return falla(e)}pinta()}
-  function falla(e){if(!e||!e.t){console.error(e);e={i:0,t:TX.eSangria}}mala=e.i;act=-1;res[run.k]=false;ojo.material.color.copy(C(0xff6a4d));X.avisar(e.t,'mal');run.mal=3.4;pinta()}
+  function prueba(k){alerta.visible=false;eEst.texto('Espera un libro','');fase='ensayo';rb.position.set(CASA[0],0,CASA[1]);lib.visible=false;const M={cola:PRU[k].pedidos.map(h=>({hay:h})),lugar:'casa',lleva:false,bien:0,total:PRU[k].pedidos.length};run={k,M,it:null,paso:null,t:0,esp:.8,dist:0};X.objetivo('Prueba '+(k+1)+' de '+PRU.length+': '+PRU[k].n);X.camara({tx:.2,ty:.9,tz:-.6,az:.12,el:.5,d:9.4,an:7.4,min:4,max:16,elMin:.1});try{run.it=corre(arbol(),M)}catch(e){return falla(e)}pinta()}
+  function falla(e){sfx('tense');alerta.visible=true;eR.ver=true;eR.texto('El robot se detuvo','mal');eEst.texto('Sigue esperando','mal');if(!e||!e.t){console.error(e);e={i:0,t:TX.eSangria}}mala=e.i;act=-1;res[run.k]=false;ojo.material.color.copy(C(0xff6a4d));X.avisar(e.t,'mal');run.mal=3.4;pinta()}
   function sigue(){if(run.k+1<PRU.length){const k=run.k+1;run=null;prueba(k)}else termina()}
   function termina(){run=null;fase='editar';X.informe({titulo:TX.cumple,filas:[['Pruebas superadas',PRU.length+' de '+PRU.length,'todas','ok'],['Líneas del programa',prog.length+'','hasta '+D.ideal,prog.length<=D.ideal?'ok':'ojo'],['Recorrido del robot',tiempo.toFixed(0)+' m','hasta '+D.metros+' m',tiempo<=D.metros?'ok':'ojo'],['Cuando no hay libro','avisa a la persona','que nadie quede esperando','ok']],lectura:tiempo<=D.metros?TX.leeBien:TX.leeLargo,resumen:D.resultado,otra:()=>{res=[];tiempo=0;edita()}});pinta()}
-  function edita(){fase='editar';run=null;act=-1;rb.position.set(CASA[0],0,CASA[1]);lib.visible=false;ojo.material.color.copy(C(0x7fe0c0));X.objetivo(TX.editar);X.camara({tx:.2,ty:.9,tz:-.6,az:.2,el:.42,d:9.6,an:8.4});pinta()}
+  function edita(){fase='editar';run=null;act=-1;rb.position.set(CASA[0],0,CASA[1]);lib.visible=false;ojo.material.color.copy(C(0x7fe0c0));alerta.visible=false;eEst.texto('Espera un libro','');X.objetivo(TX.editar);X.camara({tx:.2,ty:.9,tz:-.6,az:.2,el:.42,d:9.6,an:7.4});pinta()}
   function ctl(){X.medida('p','Pruebas',res.filter(Boolean).length+' de '+PRU.length,res.includes(false)?'mal':res.filter(Boolean).length===PRU.length?'ok':'');X.medida('l','Líneas',prog.length+'',prog.length<=D.ideal?'':'ojo');if(run)return X.controles([{n:vel>1?'Velocidad normal':'Más rápido',f:()=>{vel=vel>1?1:3;ctl()}}]);if(fase==='mirar')return X.controles([{n:'Ejecutar el programa actual',main:true,f:()=>empieza()}]);X.controles([{n:'Ejecutar las pruebas',main:true,f:()=>empieza()}])}
   function empieza(){res=[];tiempo=0;mala=-1;prueba(0)}
-  X.camara({tx:.2,ty:.9,tz:-.6,az:.34,el:.34,d:10,an:8.4,min:4,max:16,elMin:.1},true);X.objetivo(TX.mirar);pinta();
+  X.camara({tx:.2,ty:.9,tz:-.6,az:.34,el:.34,d:10,an:7.4,min:4,max:16,elMin:.1},true);X.objetivo(TX.mirar);pinta();
   return {
     paso(dt,t){
       bib.userData.quieto(t);bib.userData.gesto('neutro',t);bib.userData.mira(Math.sin(t*.6)*.4,.1);est.userData.quieto(t);est.userData.gesto(run&&run.mal?'malestar':'neutro',t);est.userData.mira(Math.sin(t*.45)*.3,0);est.userData.brazo('D',-1,.1,-1.3);
       haz.material.opacity=.1+Math.sin(t*5)*.03;bra.position.y+=((lib.visible?.74:.5)-bra.position.y)*Math.min(1,dt*4);eR.v.set(rb.position.x,1.72,rb.position.z);
       if(!run){eR.ver=false;return}
-      if(run.mal){run.mal-=dt;rb.rotation.y+=Math.sin(t*22)*.012;if(run.mal<=0)edita();return}
+      if(run.mal){alerta.visible=Math.sin(t*10)>0;run.mal-=dt;rb.rotation.y+=Math.sin(t*22)*.012;if(run.mal<=0)edita();return}
       if(run.fin){run.fin-=dt;if(run.fin<=0){run.fin=0;sigue()}return}
       const d=dt*(X.calm?1:1)*vel;if(run.esp>0){run.esp-=d;return}
       if(!run.paso){let r;try{r=run.it.next()}catch(e){return falla(e)}
@@ -68,8 +69,8 @@ registrarSim('biblioteca',(X,D)=>{
       const p=run.paso;run.t+=d;
       if(p.op==='va'){const x=rb.position.x,z=rb.position.z;const lle=X.hacia(rb.position,p.a[0],p.a[1],2.6,d);tiempo+=Math.hypot(rb.position.x-x,rb.position.z-z);if(rb.position.a!=null){let g=rb.position.a-rb.rotation.y;g=Math.atan2(Math.sin(g),Math.cos(g));rb.rotation.y+=g*Math.min(1,d*7)}rue.forEach(w=>{w.rotation.x+=d*14});if(lle){run.paso=null;run.esp=.25}}
       else if(p.op==='toma'){rb.rotation.y+=(Math.PI-rb.rotation.y)*Math.min(1,d*5);if(run.t>.7){lib.visible=true;sfx('clue');run.paso=null;run.esp=.3}}
-      else if(p.op==='deja'){if(run.t>.7){lib.visible=false;sfx('stamp');run.paso=null;run.esp=.3}}
-      else if(p.op==='avisa'){eR.texto(TX.noHay,'ojo');if(run.t>1.1){sfx('pop');run.paso=null;run.esp=.2}}
+      else if(p.op==='deja'){if(run.t>.7){lib.visible=false;eEst.texto('Libro entregado','ok');sfx('stamp');run.paso=null;run.esp=.3}}
+      else if(p.op==='avisa'){eR.texto(TX.noHay,'ojo');eEst.texto('Aviso recibido','ok');if(run.t>1.1){sfx('pop');run.paso=null;run.esp=.2}}
       else if(p.op==='sensor'){rb.rotation.y+=(Math.PI-rb.rotation.y)*Math.min(1,d*5);eR.texto(run.M.cola[0].hay?TX.siHay:TX.noHay,run.M.cola[0].hay?'ok':'ojo');if(run.t>1){run.paso=null}}
       else if(run.t>.45)run.paso=null;
     },

@@ -81,8 +81,8 @@
     "sol": "Ahí le da el sol.",
     "tarde": "En la tarde pueden venir después del colegio.",
     "manana": "En la mañana muchos están en clases o trabajando.",
-    "arma": "Reparte al personal en las carpas y mueve la caja fría. Luego decide.",
-    "corre": "Empieza la campaña. Mira dónde se forma la cola.",
+    "arma": "Arrastra personal a las carpas y la caja a la sombra; abre la campaña.",
+    "corre": "Observa las colas y la caja fría durante la simulación.",
     "cumple": "El barrio decidió informado y se atendió bien",
     "observado": "La campaña funcionó en parte",
     "leeCaja": "La caja se calentó. Un descuido así obliga a detener la campaña.",
@@ -90,16 +90,19 @@
     "leeHora": "El horario dejó fuera a quienes estudian o trabajan. La organización también es cuidado.",
     "leePocas": "Algunas personas se fueron de la cola. Mira qué carpa necesita más personal.",
     "leeEspera": "Todo se hizo bien, pero la espera fue larga. Mueve personal a la carpa con más cola.",
-    "leeBien": "Conversar sin apuro tomó más personal, y valió la pena: hubo confianza. Es una simulación con valores de juego."
+    "leeBien": "Conversar sin apuro tomó más personal, y valió la pena: hubo confianza. Es una simulación con valores de juego.",
+    "colaCrece": "La cola crece en {n}. Mueve personal allí al corregir.",
+    "cajaCaliente": "La caja se calentó. Ponla a la sombra al corregir.",
+    "personaSale": "Una persona se fue: esperó demasiado o faltó conversación."
    },
    "guia": {
     "pasos": [
-     "Escucha a las tres personas y mira la caja fría; pulsa «Empezar».",
+     "Escucha al barrio y pulsa «Empezar».",
      "Arrastra personal a las carpas y la caja a la sombra.",
-     "Ajusta «Horario» y «Conversar»; abre la campaña."
+     "Ajusta «Horario» y «Conversar»; pulsa «Abrir la campaña»."
     ],
-    "gana": "atiendes a 22, informas al 90 %, nadie espera más de 12 min y cuidas la caja.",
-    "atasco": "La caja fría va a la sombra; luego reparte al personal."
+    "gana": "atiendes al menos a 22, informas al 90 %, mantienes la espera promedio hasta 12 min y cuidas la caja.",
+    "atasco": "Pon la caja bajo la carpa y mueve más personal a Conversar."
    }
   }
  },

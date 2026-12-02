@@ -69,37 +69,37 @@
     }
    ],
    "textos": {
-    "orden": "Antes de abrir, corrige tres riesgos: arrastra cada cosa a su lugar.",
-    "aCrudo": "Pollo crudo junto a lo servido",
-    "aAgua": "Trapo para el piso mojado",
+    "orden": "Arrastra cada riesgo a su destino: bandeja, piso o tacho.",
+    "aCrudo": "Pollo: separa",
+    "aAgua": "Seca el piso",
     "aCom": "Pedido repetido",
     "okCrudo": "Lo crudo va separado de lo listo.",
     "okAgua": "Piso seco: nadie resbala.",
     "okCom": "Ese pedido estaba dos veces.",
     "llevalo": "Llévalo a su lugar: bandeja, piso o tacho.",
-    "servicio": "Gira las perillas, cocina, corta y arma los platos. Súbelos al pase.",
+    "servicio": "Cocina, arma y lleva los tres platos al pase.",
     "crudo": "Por dentro todavía no llega a 74 grados. No se sirve.",
     "quema": "Se está quemando ese lado. Voltéalo o baja el fuego.",
     "papaQ": "Esas papas se quemaron.",
-    "papaOk": "Papas listas.",
+    "papaOk": "Papas listas para 3 platos.",
     "papaC": "Todavía están crudas.",
     "papBaja": "Baja la canasta",
-    "corta": "Corta deslizando",
+    "corta": "Desliza 3 veces",
     "sale": "Sale",
     "cumple": "Servicio completo y seguro",
     "observado": "Salieron los platos, con cosas por mejorar",
-    "leeTarde": "Un plato salió tarde. Adelantar ensalada y papas mientras el pollo se cocina es la clave para coordinar.",
+    "leeTarde": "Una mesa esperó demasiado. Prepara ensalada y papas mientras se cocina el pollo. Puedes repetir el servicio con la cocina ya ordenada.",
     "leeSeco": "Todo salió a tiempo. Con fuego muy fuerte el pollo se dora por fuera antes de cocinarse por dentro: bajar un poco mejora el plato.",
     "leeBien": "Coordinaste tiempos, temperatura y orden a la vez. Eso es una cocina profesional. Son valores del simulador."
    },
    "guia": {
     "pasos": [
-     "Mira el pollo crudo, el piso y el pedido repetido; pulsa «Empezar».",
-     "Arrastra cada riesgo a su lugar y abre el servicio.",
-     "Cocina, arma los platos y súbelos al pase."
+     "Arrastra los tres riesgos a su destino y pulsa «Abrir el servicio».",
+     "Desliza las perillas, cocina el pollo y prepara papas y ensalada.",
+     "Arrastra los ingredientes a los platos y súbelos al pase."
     ],
     "gana": "sirves 3 platos a tiempo, con el pollo a 74 °C y sin desperdicio.",
-    "atasco": "Arrastra el pollo crudo a la bandeja separada."
+    "atasco": "Desliza tres veces el tomate para preparar las tres ensaladas; toca el pollo para voltearlo."
    }
   }
  },
@@ -240,7 +240,7 @@
     "pasos": [
      "Escucha el recuerdo de la cocinera; pulsa «Empezar».",
      "Arrastra carne, ají panca y culantro a los tres espacios.",
-     "Cambia una sola tarjeta, ajusta el fuego y compara las dos pruebas."
+     "Cambia una tarjeta; pulsa «Comparar y ajustar fuego» y «Servir la prueba»."
     ],
     "gana": "cambias una sola cosa y el fuego no quema el guiso.",
     "atasco": "Si cambias dos tarjetas no sabrás cuál hizo la diferencia: cambia solo una."
@@ -389,14 +389,14 @@
     "mirar": "Revisa las tres fichas de las bandejas.",
     "clasifica": "Arrastra cada bandeja al destino indicado por su historial.",
     "plan": "Ajusta las raciones y compara con los 50 pedidos.",
-    "ensayo": "Observa la comparación con los pedidos.",
+    "ensayo": "Mira cómo avanzan los pedidos y qué queda sin cubrir.",
     "consulta": "Consultar",
     "no": "No compartir",
     "aprovecha": "Planificar uso",
-    "error": "Faltan datos o la bandeja ya fue servida: revisa su destino.",
+    "error": "Revisa el historial: consulta si falta registro y no compartas lo ya servido.",
     "bien": "El destino coincide con el historial registrado.",
-    "falta": "Faltaron raciones para los pedidos.",
-    "sobra": "Quedaron raciones sin pedir.",
+    "falta": "Faltaron raciones: los platos oscuros representan pedidos sin cubrir.",
+    "sobra": "Sobró comida: los platos rojizos se acumulan al final.",
     "justo": "Las raciones cubrieron los pedidos.",
     "tituloBien": "Una planificación revisada",
     "tituloMal": "Hay decisiones por revisar",
@@ -405,12 +405,12 @@
    },
    "guia": {
     "pasos": [
-     "Revisa las fichas de las tres bandejas; pulsa «Empezar».",
-     "Arrastra cada bandeja a su destino según su historial.",
-     "Ajusta las raciones a los 50 pedidos y prueba el servicio."
+     "Revisa las fichas y pulsa «Empezar».",
+     "Arrastra cada bandeja al destino que corresponde a su historial.",
+     "Desliza la cantidad y pulsa «Probar el servicio»."
     ],
-    "gana": "cada bandeja va a su destino y no sobra ni falta comida.",
-    "atasco": "Si una ficha no dice cuándo se cocinó, la bandeja va a «Consultar»."
+    "gana": "clasificas las bandejas y cubres los pedidos con hasta 5 raciones sobrantes.",
+    "atasco": "Si falta el registro de conservación, lleva la bandeja a «Consultar»."
    }
   }
  }

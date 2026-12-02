@@ -415,7 +415,7 @@
     "decide": "Arrastra las dos tarjetas al acuerdo y ajusta la compra de fruta.",
     "probar": "Probar semana",
     "incompleto": "Falta reunión o reparto de tareas: el acuerdo está incompleto.",
-    "ensayo": "Observa la venta y las cajas que quedan sin vender.",
+    "ensayo": "Observa cómo se vende la fruta y qué queda al cerrar.",
     "sobra": "Sobran {n} unidades: se pierden y bajan la caja.",
     "falta": "Se acabó la fruta antes de atender toda la demanda.",
     "justo": "Se vendió toda la fruta comprada.",
@@ -438,16 +438,22 @@
     "o2": "Quiero cuidar el dinero de la compra.",
     "o3": "Necesito saber qué tarea me corresponde.",
     "o4": "Sobró fruta de la semana anterior. Lo que no se vende se pierde.",
-    "mirar": "Escucha a las dos socias y a la ayudante; observa la fruta."
+    "mirar": "Escucha a las dos socias y a la ayudante; observa la fruta.",
+    "destino": "SUELTA AQUÍ",
+    "ventas": "Ventas",
+    "quedan": "Fruta en cajas",
+    "sobran": "Fruta sin vender",
+    "sinFruta": "Pedidos sin fruta",
+    "leeFalta": "La fruta se acabó antes de atender suficientes pedidos. Compara la compra con la demanda. Las cantidades y costos son valores del simulador."
    },
    "guia": {
     "pasos": [
-     "Escucha a las socias y mira la fruta que sobró; pulsa «Empezar».",
-     "Arrastra la reunión y el reparto de tareas al acuerdo.",
-     "Mueve la compra de fruta, prueba una semana y ajusta."
+     "Escucha y pulsa «Empezar».",
+     "Arrastra cada tarjeta a un espacio del acuerdo.",
+     "Desliza la compra y pulsa «Probar semana»; luego ajusta."
     ],
-    "gana": "el acuerdo está completo y la fruta comprada se acerca a lo vendido.",
-    "atasco": "Mira cuánta fruta se vendió la semana pasada y compra cerca de eso."
+    "gana": "completas el acuerdo y reduces la fruta que sobra.",
+    "atasco": "Arrastra cada tarjeta hacia arriba; compra cerca de la demanda observada."
    }
   }
  }

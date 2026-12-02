@@ -553,8 +553,8 @@
     "o2": "Alumno: «Para mí se ven casi iguales». Mira la pantalla con su lente.",
     "o3": "Abuela: «Son muy chicos, toco el de al lado».",
     "o4": "Profesora: «Que nadie se quede mirando».",
-    "disena": "Arrastra formas y colores al celular. Mueve el tamaño y mira con cada lente.",
-    "prueba": "Cuatro personas juegan. Mira quién se equivoca.",
+    "disena": "Arrastra una forma distinta a cada botón; ajusta su tamaño y prueba los lentes.",
+    "prueba": "Mira si cada persona distingue los botones.",
     "cumple": "Todas las personas pueden jugar",
     "observado": "Todavía alguien se queda fuera",
     "leeColor": "Con algún lente dos botones se confunden. El color no puede ser la única pista.",
@@ -564,12 +564,12 @@
    },
    "guia": {
     "pasos": [
-     "Mira el juego y escucha a alumno, abuela y profesora; pulsa «Empezar».",
-     "Arrastra formas y colores al celular; ajusta el tamaño.",
-     "Pulsa «Probar con personas» y mira los errores."
+     "Escucha a las personas y pulsa ?Empezar?.",
+     "Arrastra una forma distinta a cada botón y ajusta el tamaño.",
+     "Pulsa ?Probar con personas? y observa el resultado."
     ],
     "gana": "los botones se distinguen con los 4 lentes y el error es de 5 % o menos.",
-    "atasco": "No dependas solo del color: dale a cada botón una forma distinta."
+    "atasco": "Arrastra el círculo, cuadrado, triángulo y estrella a botones diferentes."
    }
   }
  }

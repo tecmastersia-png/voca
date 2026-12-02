@@ -345,43 +345,43 @@
    ],
    "datos": [
     {
-     "t": "Cama 3: la paciente|cambió esta noche",
+     "t": "Cama 3: cambió|esta noche",
      "f": 0,
      "cri": true,
      "cama": 2
     },
     {
-     "t": "Cama 3: respira|más rápido",
+     "t": "Cama 3:|respira rápido",
      "f": 1,
      "cri": true,
      "cama": 2
     },
     {
-     "t": "Cama 3: se avisó|al equipo médico",
+     "t": "Cama 3: se avisó|al equipo",
      "f": 2,
      "cri": true,
      "cama": 2
     },
     {
-     "t": "Cama 3: volver a|medir en 10 min",
+     "t": "Cama 3: medir|en 10 min",
      "f": 3,
      "cri": true,
      "cama": 2
     },
     {
-     "t": "Cama 2: falta|su control",
+     "t": "Cama 2:|falta control",
      "f": 3,
      "cri": true,
      "cama": 1
     },
     {
-     "t": "Cama 2: dolor leve",
+     "t": "Cama 2:|dolor leve",
      "f": 1,
      "cri": false,
      "cama": 1
     },
     {
-     "t": "Cama 4: su hija|llega a las 7",
+     "t": "Cama 4: hija|llega a las 7",
      "f": 0,
      "cri": false,
      "cama": 3
@@ -393,7 +393,7 @@
      "cama": -1
     },
     {
-     "t": "El turno estuvo|largo y cansado",
+     "t": "Turno largo|y cansado",
      "f": -1,
      "cri": false,
      "cama": -1

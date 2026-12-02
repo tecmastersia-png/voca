@@ -412,7 +412,9 @@
     "observado": "El caso tiene puntos débiles",
     "leeSobre": "Afirmar más de lo que se puede probar le quita fuerza a todo el caso. En derecho también se gana reconociendo lo que no se sabe.",
     "leeBien": "Quedó claro que la caja ya tenía un golpe al empacar, pero no cuándo se rompió la pantalla. Con eso pueden acordar una solución sin culpar a nadie a ciegas.",
-    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no."
+    "leeFalta": "Todavía hay momentos sin prueba. Revisa qué demuestra cada documento y qué no.",
+    "leeOmitida": "Hay pruebas suficientes que no incluiste en tu presentación. Revisa los momentos y vuelve a presentarlos.",
+    "leeDesigual": "La escucha fue desigual. Revisa cuánto escuchaste a cada parte y considera sus versiones."
    },
    "guia": {
     "pasos": [
@@ -506,6 +508,11 @@
    "titulo": "Investigar el agua turbia",
    "resultado": "Comparaste indicios y planteaste una revisión.",
    "textos": {
+    "muestraArriba": "Aguas arriba",
+    "muestraAbajo": "Aguas abajo",
+    "comparando": "Comparando muestras",
+    "conclusionIncierta": "La conclusión necesita revisión",
+    "diferenciaObservada": "Diferencia observada; causa por investigar",
     "mirar": "Observa los tres puntos de la quebrada.",
     "hacer": "Ordena las muestras: primero aguas arriba y luego aguas abajo.",
     "segunda": "Separa cada afirmación: ¿observada o por investigar?",

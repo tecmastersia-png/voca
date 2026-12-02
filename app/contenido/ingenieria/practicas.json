@@ -132,12 +132,12 @@
    },
    "guia": {
     "pasos": [
-     "Mira el río, la base y el tablón; luego pulsa «Empezar».",
-     "Une puntos con barras y elige el cimiento.",
-     "Pulsa «Ensayar» y mira si el puente aguanta."
+     "Revisa los tres puntos y pulsa «Diseñar el refuerzo».",
+     "Arrastra entre puntos vecinos y elige la base.",
+     "Pulsa «Ensayar» y observa la crecida."
     ],
     "gana": "soporta 120 personas y la crecida, gastando hasta S/ 24 000.",
-    "atasco": "Toca dos puntos vecinos: aparece una barra entre ellos."
+    "atasco": "Arrastra desde un punto hasta otro cercano para colocar una barra."
    }
   }
  },
@@ -231,7 +231,7 @@
      "Pulsa «Probar» y mira las cuatro subidas."
     ],
     "gana": "logras 4 subidas, pendiente de hasta 8 % y costo de hasta S/ 4600.",
-    "atasco": "Baja una esfera: menos altura por tramo = rampa más suave."
+    "atasco": "Arrastra la esfera de largo hacia la derecha para reducir la pendiente."
    }
   }
  },
@@ -388,7 +388,10 @@
     "leeCasa": "Parte del agua llegó a la casa. Sacarla de un lugar no basta: también hay que decidir a dónde va.",
     "leeCancha": "La casa está a salvo, pero la cancha sigue con agua. Falta una salida más baja desde la cancha.",
     "leeHuerto": "El agua que molestaba ahora riega el biohuerto. Moviste tierra y el canal necesitará limpieza. Son valores del simulador.",
-    "leePozo": "El terreno absorbe parte del agua. Cuesta más que un canal, pero la detiene cerca. Son valores del simulador."
+    "leePozo": "El terreno absorbe parte del agua. Cuesta más que un canal, pero la detiene cerca. Son valores del simulador.",
+    "leeJardin": "El jardín de lluvia absorbe parte del agua. Necesita espacio y mantenimiento. Son valores del simulador.",
+    "leeAmbos": "El jardín y el pozo absorben parte del agua, pero juntos aumentan el costo. Son valores del simulador.",
+    "leeNinguno": "Sin jardín ni pozo, el agua sigue el canal. Revisa su destino y mantenlo limpio. Son valores del simulador."
    },
    "guia": {
     "pasos": [

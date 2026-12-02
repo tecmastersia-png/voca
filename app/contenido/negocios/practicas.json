@@ -322,7 +322,7 @@
      "Abre el despacho, carga las cajas y sal a repartir."
     ],
     "gana": "despachas con 1 error como máximo en 180 min y mueves 1 caja extra como máximo.",
-    "atasco": "Ordena en fila: recibir, etiquetar, armar y cargar."
+    "atasco": "Pon una persona en cada estación y prueba etiquetar antes de revisar."
    }
   }
  },

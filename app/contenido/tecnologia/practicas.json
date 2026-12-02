@@ -436,6 +436,15 @@
     "leeDob": "Las copias siguen llegando al cobro. Sigue el camino: ¿dónde nace cada copia y dónde se puede frenar?",
     "leeNum": "Con una sola protección frenaste todas las copias: antes de cobrar, el sistema revisa si ese número ya se pagó. Así trabajan muchos sistemas de pago. Son valores del simulador.",
     "leeDos": "Frenaste cada copia donde nace: el lector ignora el pitido repetido y el cobro bloquea «Pagar» mientras trabaja. Son dos arreglos simples en lugar de uno. Son valores del simulador."
+   },
+   "guia": {
+    "pasos": [
+     "Escucha qué pasó en la bodega.",
+     "Arrastra cada máquina a su número, del 1 al 5.",
+     "Prueba una compra y luego frena los cobros dobles."
+    ],
+    "gana": "Que 30 ventas pasen sin ningún cobro doble.",
+    "atasco": "Arrastra el Lector al número 1: ahí empieza toda compra."
    }
   }
  },

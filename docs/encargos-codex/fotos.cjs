@@ -9,7 +9,7 @@ const [, , isla, caso] = process.argv, out = path.join(os.tmpdir(), 'voca-fotos'
   for (const [w, h] of [[390, 844], [1280, 720]]) {
     const g = await b.newPage({ viewport: { width: w, height: h } });
     g.on('pageerror', x => console.log('ERROR', x.message)); g.on('console', m => m.type() === 'error' && console.log('CONSOLA', m.text().slice(0, 200)));
-    await g.goto(`http://localhost:${process.env.VOCA_PUERTO || 8792}/?sim=${isla}/${caso}`, { timeout: 90000 }); await g.waitForTimeout(6000);
+    await g.goto(`http://localhost:${process.env.VOCA_PUERTO || 8792}/?sim=${isla}/${caso}`, { timeout: 90000 }); await g.waitForTimeout(6000); await g.evaluate(() => { const b = document.querySelector('.sim-guia .main'); if (b) b.click(); });
     if (!await g.evaluate('!!simActual')) { console.log('No abrió el simulador: revisa practicas.json, index.html y reinicia el servidor.'); break; }
     await g.evaluate('snd=false'); let n = 0, pasos = 0, quieto = 0; const t0 = Date.now();
     const foto = async () => { await g.screenshot({ path: path.join(out, `${caso}-${w}-${String(n++).padStart(2, '0')}.png`), timeout: 60000 }); };

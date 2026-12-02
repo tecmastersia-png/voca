@@ -37,7 +37,8 @@ def archivos():
     for f in ('manantial-carreras.csv', 'manantial-perfiles.csv'):
         yield os.path.join(RAIZ, '..', 'data', f), 'data/' + f
 
-if not A.get('ACCESO_CLAVE') and '--sin-clave' not in sys.argv:
+if '--abierto' in sys.argv: A['ACCESO_CLAVE'] = ''  # decisión del equipo: web abierta para probar y para el jurado
+if not A.get('ACCESO_CLAVE') and '--sin-clave' not in sys.argv and '--abierto' not in sys.argv:
     raise SystemExit('Falta ACCESO_CLAVE en app/.env: la data no debe quedar abierta.')
 aux = api('POST', D + '/containers/create?name=voca-subida-' + str(int(time.time())), {'Image': 'node:22-alpine', 'Cmd': ['sleep', '600'], 'HostConfig': {'Binds': ['/opt/tecmasters/voca:/destino']}})['Id']
 try:

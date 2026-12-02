@@ -70,7 +70,7 @@ function figura(o){
 function copaGeo(k){const g=new THREE.SphereGeometry(1,16,12),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+.16*Math.sin(x*7+k)*Math.sin(y*6+k*2)+.1*Math.sin(z*13+x*9)+.06*Math.sin(y*21+k);p.setXYZ(i,x*n,y*n,z*n)}g.computeVertexNormals();return g}
 function crearSim(D,api){
   const E=document.createElement('section');E.className='sim';E.setAttribute('aria-label',D.titulo);
-  E.innerHTML='<header class="sim-cab"><div><small>Simulador</small><h1></h1><p class="sim-obj"></p></div><div class="sim-acc"><button type="button" data-k="paso">Ver un paso</button><button type="button" data-k="salir">Saltar</button></div></header><div class="sim-etq" aria-hidden="true"></div><p class="sim-aviso" role="status" aria-live="polite"></p><footer class="sim-pie"><div class="sim-med"></div><div class="sim-ctl"></div></footer>';
+  E.innerHTML='<header class="sim-cab"><div><small>Simulador</small><h1></h1><p class="sim-obj"></p></div><div class="sim-acc"><button type="button" data-k="guia" class="ico" aria-label="Cómo se juega" title="Cómo se juega">?</button><button type="button" data-k="eko" class="ico eko" aria-label="Pregúntale a Eko cómo jugar" title="Pregúntale a Eko">Eko</button><button type="button" data-k="paso">Ver un paso</button><button type="button" data-k="salir">Saltar</button></div></header><div class="sim-etq" aria-hidden="true"></div><p class="sim-aviso" role="status" aria-live="polite"></p><footer class="sim-pie"><div class="sim-med"></div><div class="sim-ctl"></div></footer>';
   E.querySelector('h1').textContent=D.titulo;document.body.append(E);document.body.classList.add('en-sim');
   const es=new THREE.Scene(),cm=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,600),gl=$('#gl'),obs=[],me2={};
   const O={az:.5,el:.28,d:24,tx:0,ty:0,tz:0,an:0,min:8,max:46,elMin:-.05,elMax:1.2},meta=Object.assign({},O);
@@ -151,6 +151,18 @@ function crearSim(D,api){
   addEventListener('keydown',tecla);
   E.querySelector('[data-k=salir]').onclick=()=>dialogo('¿Saltar este simulador?','Pasarás al siguiente paso del caso. Lo que hiciste aquí no se guarda.','Saltar','Seguir jugando',()=>api.salir());
   E.querySelector('[data-k=paso]').onclick=()=>{const a=!fin&&G.auto&&G.auto();if(a)a();else X.avisar('Mira qué está pasando; enseguida puedes seguir.')};
+  /* claridad: tarjeta «Cómo se juega», Eko dentro del simulador y pista si alguien se queda quieto */
+  const GU=D.guia||null;let quieto=0,guiaAb=false;
+  const guia=()=>{if(!GU||fin)return;guiaAb=true;X.pausa=true;const g=document.createElement('div');g.className='sim-guia';g.setAttribute('role','dialog');g.setAttribute('aria-label','Cómo se juega');
+    g.innerHTML='<div><small>Cómo se juega</small><h2></h2><ol></ol><p class="gana"><b>Ganas si: </b><span></span></p><button type="button" class="main">¡A jugar!</button></div>';g.querySelector('h2').textContent=D.titulo;
+    GU.pasos.forEach(q=>{const li=document.createElement('li');li.textContent=q;g.querySelector('ol').append(li)});g.querySelector('.gana span').textContent=GU.gana;
+    const cierra=()=>{g.remove();guiaAb=false;X.pausa=false;quieto=0};g.querySelector('button').onclick=cierra;E.append(g);g.querySelector('button').focus()};
+  X.contexto=()=>'El joven está dentro del simulador «'+D.titulo+'». En pantalla dice: '+E.querySelector('.sim-obj').textContent+(GU?' Cómo se juega: '+GU.pasos.join(' ')+' Gana si: '+GU.gana+' Si se atasca: '+GU.atasco:'')+' Indicadores: '+[...E.querySelectorAll('.sim-m')].map(m=>m.children[0].textContent+' '+m.children[1].textContent).join(', ')+'. Botones visibles: '+[...E.querySelectorAll('.sim-ctl button')].map(b=>b.textContent).join(', ')+'. También puede tocar «Ver un paso». Explica cómo jugar en pasos concretos sin resolverlo todo.';
+  X.guiaTexto=()=>(GU?'Así se juega: '+GU.pasos.map((q,i)=>(i+1)+') '+q).join(' ')+' Ganas si '+GU.gana.charAt(0).toLowerCase()+GU.gana.slice(1)+' ':'')+'Ahora mismo: '+E.querySelector('.sim-obj').textContent+' Si te atascas, toca «Ver un paso».';
+  E.querySelector('[data-k=guia]').onclick=guia;E.querySelector('[data-k=guia]').hidden=!GU;
+  E.querySelector('[data-k=eko]').onclick=()=>{if(typeof openChat!=='function')return;S.topic='cómo jugar';resetChat();openChat()};
+  E.addEventListener('pointerdown',()=>{quieto=0;E.querySelector('[data-k=paso]').classList.remove('late')},true);gl.addEventListener('pointerdown',()=>{quieto=0},true);
+  X.quieto=dt=>{if(fin||guiaAb||document.body.classList.contains('talk'))return;quieto+=dt;if(quieto>15){quieto=-6;X.avisar((GU&&GU.atasco?GU.atasco+' ':'')+'Si quieres, toca «Ver un paso» o pregúntale a Eko.');if(!calm)E.querySelector('[data-k=paso]').classList.add('late')}};
   X.enMano=()=>tom;
   X.paso1=()=>{const a=!fin&&G.auto&&G.auto();if(a)a();return !!a};
   X.cuadro=(dt)=>{
@@ -159,7 +171,7 @@ function crearSim(D,api){
     /* el centro útil queda entre la cabecera y el pie */
     const lado=pan&&innerWidth>=900&&!pan.hidden,pie=lado?0:E.querySelector('.sim-pie').offsetHeight,cab=lado?0:E.querySelector('.sim-cab').offsetHeight;cm.setViewOffset(innerWidth,innerHeight,lado?220:0,(pie-cab)*.5,innerWidth,innerHeight);
     if(avT>0&&(avT-=dt)<=0)E.querySelector('.sim-aviso').classList.remove('on');
-    marcas.forEach(m=>{if(m.userData.late)m.scale.setScalar(1+(calm?0:Math.sin(t*4)*.05))});if(G&&G.paso)G.paso(dt,t);cm.updateMatrixWorld();
+    marcas.forEach(m=>{if(m.userData.late)m.scale.setScalar(1+(calm?0:Math.sin(t*4)*.05))});if(G&&G.paso)G.paso(dt,t);X.quieto(dt);cm.updateMatrixWorld();
     etqs.forEach(o=>{const p=X.pantalla(o.v),v=o.ver&&p.z<1&&(o.b.tagName==='BUTTON'||p.x>-40&&p.x<innerWidth+40);o.b.style.display=v?'':'none';if(!v)return;if(!o.an||o.tx!==o.b.textContent){o.tx=o.b.textContent;o.an=o.b.offsetWidth||60;o.al=o.b.offsetHeight||24}const m=o.an/2+4;p.x=Math.max(m,Math.min(innerWidth-m,p.x));for(let k=0;k<5;k++){const c=pues.find(q=>Math.abs(q.x-p.x)<(q.a+o.an)/2+2&&Math.abs(q.y-p.y)<(q.l+o.al)/2+1);if(!c)break;p.y=c.y-(c.l+o.al)/2-2}pues.push({x:p.x,y:p.y,a:o.an,l:o.al});o.b.style.transform='translate('+Math.round(p.x)+'px,'+Math.round(p.y)+'px) translate(-50%,-50%)'});pues.length=0;
     R.render(es,cm);
   };
@@ -167,5 +179,5 @@ function crearSim(D,api){
   X.destruir=()=>{if(muerto)return;muerto=true;Object.keys(ev).forEach(k=>gl.removeEventListener(k,para,{capture:true}));removeEventListener('keydown',tecla);removeEventListener('resize',X.tam);E.remove();document.body.classList.remove('en-sim');
     es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>m.dispose())});if(simActual===X)simActual=null;R.toneMappingExposure=exp0};
   const exp0=R.toneMappingExposure;R.toneMappingExposure=1;X.exposicion=v=>{R.toneMappingExposure=v};
-  simActual=X;G=SIMS[D.nombre](X,D);X.sim=G;Object.assign(O,meta);return X;
+  simActual=X;G=SIMS[D.nombre](X,D);X.sim=G;Object.assign(O,meta);if(GU&&!api.sinGuia)guia();return X;
 }

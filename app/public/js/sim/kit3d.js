@@ -33,7 +33,7 @@ function kitSim(X,D){
       cierra=()=>{if(!st.activo)return;st.activo=false;obs=null;st.e.forEach(x=>x.quita());X.sinMedidas();fin()};L.forEach((q,i)=>st.e.push(X.etiqueta(q.p,q.n,'',()=>ve(i))));X.medida('obs',titulo||'Revisado','0 de '+L.length,'');X.controles([{n:'Empezar',main:true,f:cierra}]);st.reloj=1.2;obs=st;
       st.auto=()=>{const i=L.findIndex(q=>!q.visto);return i>=0?()=>ve(i):cierra};st.sigue=()=>{const i=L.findIndex(q=>!q.visto);if(i>=0)ve(i)};return st},
     num(n,d){return n.toFixed(d==null?1:d).replace('.',',')},
-    paso(dt,t){if(obs&&obs.activo&&(obs.reloj-=dt)<=0)obs.sigue();/* lo que dice cada persona aparece solo, uno tras otro */const s=X.calm?1:1-Math.pow(.0008,dt);piezas.forEach(p=>{if(p.meta&&(!X.enMano()||X.enMano().o!==p.o)){p.o.position.lerp(p.meta,s);if(p.o.position.distanceTo(p.meta)<.005){p.o.position.copy(p.meta);p.meta=null}}});
+    paso(dt,t){if(obs&&obs.activo&&!X.pausa&&(obs.reloj-=dt)<=0)obs.sigue();/* lo que dice cada persona aparece solo, uno tras otro */const s=X.calm?1:1-Math.pow(.0008,dt);piezas.forEach(p=>{if(p.meta&&(!X.enMano()||X.enMano().o!==p.o)){p.o.position.lerp(p.meta,s);if(p.o.position.distanceTo(p.meta)<.005){p.o.position.copy(p.meta);p.meta=null}}});
       gente.forEach((p,i)=>{const u=p.f.userData;u.gesto(p.habla>t?'habla':p.gesto||'neutro',t+i);if(p.sentada)return;if(p.quieta){u.quieto(t+i);u.mira(Math.sin(t*.5+i*2)*.25,0);return}if(X.hacia(p.f.position,p.dx,p.dz,p.v,dt)){p.quieta=true;u.anda(0);u.quieto(t);if(p.al){const f=p.al;p.al=null;f()}}else{p.f.rotation.y=p.f.position.a;p.fs+=dt*p.v*4.6;u.anda(p.fs)}})}
   };
   return K;

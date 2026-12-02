@@ -77,7 +77,7 @@ function crearSim(D,api){
   let G=null,t=0,muerto=false,fin=false,ant=null,pid=null,mueve=0,mio=false,dedos=new Map(),pin=0,avT=0,etqs=[],tomas=[],marcas=[],tom=null,agarre=null,pan=null;const pues=[];
   const X={escena:es,cam:cm,orbita:meta,calm,get t(){return t},
     objetivo(s){E.querySelector('.sim-obj').textContent=s},
-    avisar(s,tipo){const a=E.querySelector('.sim-aviso');a.textContent=s;a.dataset.tipo=tipo||'';a.classList.add('on');avT=tipo==='mal'?6:4.2;if(tipo==='mal')sfx('tense')},
+    avisar(s,tipo){const a=E.querySelector('.sim-aviso');a.textContent=s;/* con «Voz sí» se dice en voz alta lo que pasa y lo que dice cada persona */if(typeof say==='function'&&auto&&touched&&!mudo&&!E.querySelector('.sim-guia'))say(String(s).replace(/[«»]/g,''));a.dataset.tipo=tipo||'';a.classList.add('on');avT=tipo==='mal'?6:4.2;if(tipo==='mal')sfx('tense')},
     /* indicador vivo: estado 'ok' | 'mal' | 'ojo' | '' */
     medida(k,nombre,valor,estado){let m=me2[k];if(!m){m=me2[k]=document.createElement('div');m.className='sim-m';m.innerHTML='<span></span><b></b><i></i>';m.children[0].textContent=nombre;E.querySelector('.sim-med').append(m)}if(m.children[1].textContent!==valor)m.children[1].textContent=valor;m.dataset.e=estado||'';m.children[2].textContent=estado==='ok'?'✓':estado==='mal'?'✕':estado==='ojo'?'!':''},
     sinMedidas(){Object.keys(me2).forEach(k=>{me2[k].remove();delete me2[k]})},
@@ -178,7 +178,7 @@ function crearSim(D,api){
   /* foto de la solución: lo que se ve entre la cabecera y el pie, reducido a 512 px */
   X.foto=tt=>{try{R.render(es,cm);const src=R.domElement,sw=src.width,sh=src.height,f=sh/innerHeight,cab=E.querySelector('.sim-cab').offsetHeight*f,pie=E.querySelector('.sim-pie').offsetHeight*f,y0=cab,y1=Math.max(cab+sh*.3,sh-pie),aw=sw*.94,ah=Math.min((y1-y0)*.94,aw*.78),w=512,h=Math.round(w*ah/aw),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,(sw-aw)/2,(y0+y1-ah)/2,aw,ah,0,0,w,h);return{c,tt}}catch(e){return null}};
   X.tam=()=>{cm.aspect=innerWidth/innerHeight;cm.updateProjectionMatrix()};addEventListener('resize',X.tam);
-  X.destruir=()=>{if(muerto)return;muerto=true;Object.keys(ev).forEach(k=>gl.removeEventListener(k,para,{capture:true}));removeEventListener('keydown',tecla);removeEventListener('resize',X.tam);E.remove();document.body.classList.remove('en-sim');
+  X.destruir=()=>{if(muerto)return;muerto=true;if(typeof stopSay==='function')stopSay();Object.keys(ev).forEach(k=>gl.removeEventListener(k,para,{capture:true}));removeEventListener('keydown',tecla);removeEventListener('resize',X.tam);E.remove();document.body.classList.remove('en-sim');
     es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>m.dispose())});if(simActual===X)simActual=null;R.toneMappingExposure=exp0};
   const exp0=R.toneMappingExposure;R.toneMappingExposure=1;X.exposicion=v=>{R.toneMappingExposure=v};
   simActual=X;G=SIMS[D.nombre](X,D);X.sim=G;Object.assign(O,meta);if(GU&&!api.sinGuia)guia();return X;

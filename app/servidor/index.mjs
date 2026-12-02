@@ -61,6 +61,7 @@ export function crearServidor(op = {}) {
         if (total > 900) return json(res, 200, { texto: '', intereses: [], modo: 'preparado', motivo: 'cupo del día' });
         if (u.pathname === '/api/eko') return json(res, 200, await eko.conversar(c).catch(() => ({ texto: '', modo: 'preparado', motivo: 'proveedor' })));
         if (u.pathname === '/api/entender') return json(res, 200, await eko.entender(c.texto).catch(() => ({ intereses: [], modo: 'preparado' })));
+        if (u.pathname === '/api/explicar') return json(res, 200, await eko.explicar(c).catch(() => ({ caminos: [], modo: 'preparado', motivo: 'proveedor' })));
         return json(res, 404, { error: 'No existe' });
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Método no permitido' });

@@ -55,7 +55,7 @@ body.tall #q{max-height:72%}
 #eko.wave{animation:wv 1s ease-in-out 3}@keyframes wv{50%{translate:0 -9px;rotate:-7deg}}
 .fact{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}.fact dt{color:var(--soft);font-weight:600}.fact dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .lbl{display:inline-block;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;background:#dff6e8;color:#0d5a35}.lbl.x{background:#fff1cc;color:#6b4a00}
-.why{background:#f3eeff;border-radius:16px;padding:11px 14px;font-size:15px}.why b{font-weight:600}
+.why{background:#f3eeff;border-radius:16px;padding:11px 14px;font-size:15px}.ekoexp{display:inline-block;background:#5b34d6;color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;margin-right:4px;vertical-align:1px}.ekoesp{display:block;margin-top:6px;color:#6a5f86;font-size:13px}.why b{font-weight:600}
 .lst{margin:0;padding-left:20px;font-size:15px}.lst li{margin:2px 0}
 #q h2{font-size:15px;margin:4px 0 -4px;font-weight:700}
 #q input[type=text],#q textarea{width:100%;font:500 16px/1.35 var(--font);color:inherit;border:2px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff}

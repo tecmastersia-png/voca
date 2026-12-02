@@ -24,14 +24,14 @@ function paths(i){fase=3;cards=top3();sel=Math.min(i,2);const x=cards[sel],c=x.c
   const pr=pairOf(c)[0],li=(a,ic)=>a.map(d=>'<li>'+ic+'<span>'+d+'</span></li>').join('');
   el({tag:'Tres carreras para explorar · tú decides',t:c.n,eko:1,res:1,wide:1,tall:1,hint:small()?'':'¿Qué te gustaría preguntarle a alguien que ya trabaja en esto?',
     body:'<div class="tabs3">'+cards.map((y,j)=>'<button class="tab3" data-c="'+j+'" style="--c:'+area3(y.c)[0]+'" aria-pressed="'+(j===sel)+'">'+ico(y.c)+y.c.n+'<small>'+(y.ex?'para explorar':y.m.length+(y.m.length>1?' coincidencias':' coincidencia'))+'</small></button>').join('')+'</div>'
-    +'<h2>¿Por qué te la mostramos?</h2>'+coincide(x)+'<div class="why">'+reasons(x)+'</div>'
+    +'<h2>¿Por qué te la mostramos?</h2>'+coincide(x)+'<div class="why" id="why" aria-live="polite">'+porQue(x)+'</div>'
     +'<h2>'+tname(c)+': '+c.d+' años</h2>'+anios(c)+'<h2>Dónde podrías trabajar</h2><div class="outs">'+c.s.map(s=>'<div>'+IC.door+s+'</div>').join('')+'</div>'
     +'<h2>Qué te piden</h2><ul class="steps3">'+li(c.r,IC.ok)+'</ul><h2>Pensión de referencia</h2>'+pago(c)
     +'<p>Cursos relacionados: '+c.k.map(k=>k+(V.pf&&V.pf.n[k]?' ('+V.pf.n[k]+')':'')).join(', ')+'.'+(pr?' También existe como '+tname(pr).toLowerCase()+': <b>'+pr.n+'</b>, '+pr.d+' años.':'')+'</p>'
-    +'<h2>En qué fijarte</h2><ul class="steps3 w">'+li(doubts(x),IC.warn)+'</ul><h2>Qué averiguar</h2><ul class="steps3">'+li(learn(x),IC.ask)+'</ul>'
+    +'<h2>En qué fijarte</h2><ul class="steps3 w" id="dud">'+li(dudas(x),IC.warn)+'</ul><h2>Qué averiguar</h2><ul class="steps3">'+li(learn(x),IC.ask)+'</ul>'
     +'<h2>¿Te ves ahí?</h2><div class="see">'+['Me veo','No sé','No me gusta','No es para alguien como yo'].map((f,j)=>'<button data-v="'+j+'" aria-pressed="'+((V.see||{})[c.id]===j)+'">'+f+'</button>').join('')+'</div>'
     +'<div class="row act"><button class="main" id="fa">Ver mi plan</button><button class="chip" id="wi">Cambiar mis gustos</button><button class="chip" id="mp">'+'Jugar más'+'</button></div>',
     read:tname(c)+', '+c.d+' años. '+reasons(x).replace(/<[^>]+>/g,'')+' Podrías trabajar en '+c.s.join(', ')+'.'});
-  on('[data-c]',b=>paths(+b.dataset.c));
+  explicarIA();on('[data-c]',b=>paths(+b.dataset.c));
   on('[data-v]',b=>{const j=+b.dataset.v;V.see=V.see||{};V.see[c.id]=j;if(j===2){V.no.push(c.id);toast('Bajó de tu lista. Puedes recuperarla en «Cambiar mis gustos».');return paths(sel)}Q.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',q===b));toast(['¡Guardado!','Está bien no saber.','','No la quitamos. Puedes conversarlo con Eko o en casa.'][j])});
   on('#fa',()=>{portales();sheet()});on('#wi',()=>{portales();whatif()});on('#mp',()=>{portales();mapView()})}

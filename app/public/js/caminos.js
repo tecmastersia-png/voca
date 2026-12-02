@@ -60,7 +60,19 @@ let cards=[],sel=0;
 function reasons(x){const c=x.c,mine=x.m.filter(i=>V.int.includes(i)),gm=x.m.filter(i=>V.game.includes(i));let s='';
   if(x.ex){const near=cards.filter(y=>!y.ex&&y!==x&&(y.c.a===c.a||y.c.i.some(i=>c.i.includes(i))))[0];s='Todavía no hay un interés tuyo que coincida. '+(near?'Lo mostramos porque está cerca de '+near.c.n+'.':'Lo mostramos para que tengas algo con qué comparar.')}
   else{if(mine.length)s+='Dijiste que te interesa <b>'+mine.join('</b> y <b>')+'</b>. ';if(gm.length)s+='En el juego confirmaste <b>'+gm.join('</b> y <b>')+'</b>. ';s+='La base relaciona eso con '+c.n+'.'}
-  if(V.str.length)s+=' Tú nombraste como fortaleza: '+V.str.join(', ')+'. Piensa en cuál usarías aquí.';return s}
+  s+=contraste(x);if(V.str.length)s+=' Dijiste que se te da bien '+V.str.join(', ')+': piensa cómo lo usarías en cursos como '+c.k.slice(0,2).join(' y ')+'.';return s}
+/* qué hace distinta a esta carrera frente a las otras dos (sin IA) */
+function contraste(x){const o=cards.filter(y=>y!==x),c=x.c;if(!o.length)return '';const u=x.m.filter(i=>!o.some(y=>y.m.includes(i)));if(u.length&&!x.ex)return ' Es la única de tus tres que cruza con <b>'+u.join('</b> y <b>')+'</b>.';
+  if(o.every(y=>y.c.t!==c.t))return ' Es la única '+(c.t==='u'?'carrera universitaria':'opción técnica')+' de tus tres.';if(o.every(y=>y.c.d>c.d))return ' Es la más corta de tus tres: '+c.d+' años.';if(o.every(y=>y.c.d<c.d))return ' Es la más larga de tus tres: '+c.d+' años.';
+  const t=c.s.find(q=>!o.some(y=>y.c.s.includes(q)));return t?' A diferencia de las otras dos, lleva a trabajar en '+t.charAt(0).toLowerCase()+t.slice(1)+'.':''}
+/* Eko explica los tres caminos con IA; lo verificado reemplaza a la explicación por reglas */
+let EXP={},EXK='',EXW='';
+const clave3=()=>cards.map(y=>y.c.id).join()+'|'+ints().join()+'|'+V.str.join();
+function porQue(x){const e=EXK===clave3()&&EXP[x.c.id];if(e)return '<span class="ekoexp">Eko te lo explica</span> '+esc(e.porque)+' '+esc(e.distingue);return reasons(x)+(EXW===clave3()?'<small class="ekoesp">Eko está preparando una explicación para ti…</small>':'')}
+function dudas(x){const e=EXK===clave3()&&EXP[x.c.id];return (e?[esc(e.ojo)]:[]).concat(doubts(x))}
+function explicarIA(){const k=clave3();if(EXK===k||EXW===k)return;EXW=k;const jug=Object.keys(progreso).filter(q=>Object.keys(progreso[q].solved).length).map(q=>ISLAS[q].carrera);
+  const pinta=()=>{if(fase!==3||clave3()!==k||!$('#why'))return;$('#why').innerHTML=porQue(cards[sel]);const li=$('#dud');if(li)li.innerHTML=dudas(cards[sel]).map(d=>'<li>'+IC.warn+'<span>'+d+'</span></li>').join('')};
+  pedir('/api/explicar',{ids:cards.map(y=>y.c.id),intereses:V.int,juego:V.game,fortalezas:V.str,probo:jug,prefiere:V.pref==='u'?'universidad':V.pref==='t'?'programa técnico':'aún no sabe',preocupa:V.wor||''}).then(o=>{EXP={};(o.caminos||[]).forEach(z=>{EXP[z.id]=z})}).catch(()=>{EXP={}}).finally(()=>{EXK=k;EXW='';pinta()})}
 function doubts(x){const c=x.c,o=[];if(V.pref&&V.pref!==c.t)o.push('Prefieres '+(V.pref==='u'?'universidad':'programa técnico')+' y este es '+tname(c).toLowerCase()+'.');
   if(typeof V.bud==='number'&&V.bud&&c.mn>V.bud)o.push('La pensión mínima de referencia supera lo que dijiste (S/ '+V.bud+').');else if(typeof V.bud==='number'&&V.bud&&c.mx>V.bud)o.push('La pensión puede pasar lo que dijiste (S/ '+V.bud+'). Depende de dónde estudies.');
   if(/larga|mucho|corta/.test(V.wor||'')&&c.d>=5)o.push('Dura '+c.d+' años y te preocupa el tiempo.');

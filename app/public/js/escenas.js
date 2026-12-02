@@ -65,7 +65,7 @@ function outro(x,done){gen++;S.badges[x[1]]=1;badges();sfx('warm');el({tag:'Lo q
 const HINT=EKO.por_escena;
 const mini=(tag,tt,body,read)=>{S.ctx='Problema: '+S.p.s+' Misión: '+S.p.mi+'. Escena: '+tag+'. '+tt;el({tag:(tag==='Acuerdo'?'Paso 3 de 3 · ':S.k===0?'Paso 1 de 3 · ':'')+tag,t:tt,body,read,eko:1,hint:HINT[tag]});document.body.classList.toggle('tall',tag==='Acuerdo');const s=document.createElement('button');s.className='chip';s.id='sk';s.textContent='Saltar';$('#sp').before(s)};
 function play(x,done){closeChat();clearB();const k=x[1];({esc:pEsc,inv:pInv,dia:pDia,arg:pArg,reg:pReg})[k](x,done)}
-function skip(x,done){on('#sk',()=>{clearB();outro(x,done)})}
+function skip(x,done){on('#sk',()=>{clearB();if(x[1]==='reg')x=[x[0],x[1],'Saltaste el acuerdo: nadie firmó todavía.'];outro(x,done)})}
 /* Escuchar: eliges a quién oír, solo dos */
 function pEsc(x,done){const D=SC[S.p.id],N=cast();
   if(ok){const A=avatar.position,pts=N.map(n=>n.position).concat([A]),cx=pts.reduce((s,q)=>s+q.x,0)/4,cz=pts.reduce((s,q)=>s+q.z,0)/4;N.forEach((n,i)=>{n.userData.look=A});stage({look:new THREE.Vector3(cx,0,cz),dist:8.6,h:4.4,ang:bestAngle(pts,cx,cz,S.p.cam,8.6,4.4,N),skip:N,face:1})}
@@ -119,7 +119,7 @@ function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];let k=0;
   if(!ok)return show();
   cut(()=>{put('com',[[-1,-1.9],[1.05,-1.9],[2.25,-.25]],[-2.2,.35]);const L=new THREE.Vector3(ROOM.com[0],0,ROOM.com[1]-.2);N.forEach(n=>n.userData.look=L);stage({room:1,look:L,dist:8,h:4.3,ang:-.1,ty:1.05,mf:1.75});show()})}
 /* final del problema: el barrio cambia a la vista */
-function triumph(){const p=S.p,D=SC[p.id];S.solved[p.id]=1;delete S.pendientes[p.id];
-  if(ok){const N=cast(),at=islaActiva==='social'?{losa:[-8,3.2],cel:[6.4,3.6],agua:[-6.2,-6]}[p.id]:p.at;worldState();const antes=islaActiva==='social'?fx.b4:taller.antes,despues=islaActiva==='social'?fx.af:taller.despues;antes[p.id].visible=true;despues[p.id].visible=false;stage({look:new THREE.Vector3(at[0],0,at[1]),dist:11,h:6.4,ang:bestAngle([{x:at[0],z:at[1]}],at[0],at[1],p.cam,11,6.4,N),skip:N,ty:1});N.forEach(n=>n.userData.look=avatar.position);
+function triumph(){const p=S.p,D=SC[p.id],pe=(S.pend||{})[p.id];S.solved[p.id]=1;delete S.pendientes[p.id];
+  if(ok&&!pe){const N=cast(),at=islaActiva==='social'?{losa:[-8,3.2],cel:[6.4,3.6],agua:[-6.2,-6]}[p.id]:p.at;worldState();const antes=islaActiva==='social'?fx.b4:taller.antes,despues=islaActiva==='social'?fx.af:taller.despues;antes[p.id].visible=true;despues[p.id].visible=false;stage({look:new THREE.Vector3(at[0],0,at[1]),dist:11,h:6.4,ang:bestAngle([{x:at[0],z:at[1]}],at[0],at[1],p.cam,11,6.4,N),skip:N,ty:1});N.forEach(n=>n.userData.look=avatar.position);
     later(()=>{worldState();confetti(at[0],2.5,at[1]);sfx('win');N.forEach((n,i)=>{n.userData.talk=tnow+3;later(()=>emote(n,'♥'),i*250)})},900)}
-  const fin=p.fin[S.path.id];el({tag:'Caso resuelto · '+D.w,t:fin,eko:1,body:'<ul class="lst">'+S.case.map(c=>'<li><b>'+c[0]+':</b> '+esc(c[1])+'</li>').join('')+'</ul><div class="row act"><button class="main" id="n">Seguir</button></div>',read:S.case.map(c=>c[0]+': '+c[1]).join('. ')});on('#n',()=>{clearB();feel()})}
+  const fin=pe?(pe==='fallo'?'Tu solución todavía no cumplió la meta del simulador.':'Saltaste una parte, así que el caso sigue abierto.')+' Puedes volver a jugarlo desde el mapa.':p.fin[S.path.id];el({tag:(pe?'Caso por terminar · ':'Caso resuelto · ')+D.w,t:fin,eko:1,body:'<ul class="lst">'+S.case.map(c=>'<li><b>'+c[0]+':</b> '+esc(c[1])+'</li>').join('')+'</ul><div class="row act"><button class="main" id="n">Seguir</button></div>',read:S.case.map(c=>c[0]+': '+c[1]).join('. ')});on('#n',()=>{clearB();feel()})}

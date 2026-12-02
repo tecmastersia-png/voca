@@ -214,7 +214,7 @@
     "una": "Con ese cambio baja {n} litros.",
     "mezcla": "Bajó, pero cambiaste varias cosas: no se sabe por cuál.",
     "cumple": "Gasta menos y se sabe por qué",
-    "observado": "Hay avance, pero falta una parte",
+    "observado": "Todavía falta una parte para la meta",
     "leeMezcla": "Cambiaste varias cosas a la vez. Puede funcionar, pero no demuestra la causa. Prueba de a una.",
     "leeTaller": "Con dos arreglos baratos alcanzó y se conservó la ruta nueva. Cada prueba aisló una causa. Son valores del simulador.",
     "leeRuta": "Cambiar la ruta ahorra, pero algunos alumnos caminan más. Con los datos, el colegio puede decidir. Son valores del simulador.",

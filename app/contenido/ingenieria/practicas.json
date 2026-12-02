@@ -128,7 +128,7 @@
     "fijos": "Esos dos puntos ya son firmes.",
     "larga": "Barra demasiado larga: se doblaría. Une puntos cercanos.",
     "cumple": "El refuerzo cumple lo pedido",
-    "observado": "El puente aguanta, con observaciones"
+    "observado": "El puente todavía no cumple la meta"
    },
    "guia": {
     "pasos": [
@@ -220,7 +220,7 @@
     "resbala": "Con lluvia la rueda resbala. El piso liso no ayuda.",
     "agarre": "No tiene de dónde sujetarse.",
     "cumple": "Todas las personas entran por la misma puerta",
-    "observado": "La rampa existe, pero falta corregir",
+    "observado": "La rampa todavía no cumple la norma",
     "leeGiro": "El giro guarda una rampa larga en poco espacio. A cambio, ocupa más vereda y hay que maniobrar. Son valores del simulador.",
     "leeRecta": "La rampa recta se sube sin maniobrar. A cambio, hubo que mover la jardinera. Son valores del simulador."
    },

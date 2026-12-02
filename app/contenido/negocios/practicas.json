@@ -183,7 +183,7 @@
     "ocupado": "Ahí no cabe: está ocupado o fuera del pasaje.",
     "noPasa": "El coche o la silla no encuentra por dónde pasar.",
     "cumple": "La feria vende y todos pueden pasar",
-    "observado": "La feria funciona, con cosas por mejorar",
+    "observado": "La feria todavía no cumple la meta",
     "leeJusta": "Las ventas quedaron repartidas: nadie se siente al fondo. Quizá se vendería más con todo en la entrada, pero otros perderían.",
     "leeVende": "La feria vende bien, pero los puestos del fondo reciben menos gente. Administrar también es decidir a quién le toca mejor lugar.",
     "leeFalta": "Hay espacio para caminar, pero faltan ventas. Prueba acercar los puestos al camino de la gente. Son valores del simulador."
@@ -308,7 +308,7 @@
     "carga": "Carga las seis cajas. El número es el orden de entrega; la puerta está a la izquierda.",
     "ruta": "La camioneta sale a repartir.",
     "cumple": "Cada pedido llega a quien lo espera",
-    "observado": "El despacho mejoró, con cosas por corregir",
+    "observado": "El despacho todavía no cumple la meta",
     "leeError": "Todavía salen pedidos equivocados. Revisar ayuda más cuando la caja ya tiene etiqueta.",
     "leeLento": "Salen bien, pero tarde. Mira la estación con más cola: ahí hace falta otra persona.",
     "leeCarga": "El taller funciona, pero la carga obliga a mover cajas. Lo primero que se entrega va junto a la puerta.",

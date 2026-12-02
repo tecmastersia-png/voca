@@ -87,3 +87,13 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
 - `app/public/js/sim/kit3d.js` reúne piezas comunes: calle, cuarto, arrastre a un lugar, correderas y puntos por revisar.
 - Los juegos 2D quedan solo como respaldo si el equipo no puede mostrar 3D.
 - Falta: probar en celular real y que profesionales revisen valores y textos.
+
+## 2-dic (madrugada): acabado gráfico y jurado de prueba
+- Los 24 juegos pasaron por una ronda de acabado: menos relleno, cámara más cerca en celular, el problema se ve ocurrir y la corrección se ve funcionar.
+- Tres revisiones de Codex jugaron la web en vivo como jurado (notas 6 a 8 de 10). Se corrigió lo que encontraron:
+  - Si la solución no cumple la meta o se salta una parte, el cierre dice «Caso por terminar» (antes decía «Caso resuelto»).
+  - Saltar el acuerdo ya no dice «Todos aceptaron».
+  - Los títulos de informe con fallo dicen «todavía no cumple la meta».
+  - El aviso de que el equipo no tiene voz sale una sola vez y apaga la voz automática.
+  - La etiqueta «Lo que dijiste» de la pensión ya no se corta, y «Ciberseguridad» no se parte.
+- Pendiente, propuesto por el jurado: mostrar la solución en la escena final de cada caso, fuente y fecha junto a cada dato de carrera, y menos preguntas antes de ver las carreras.

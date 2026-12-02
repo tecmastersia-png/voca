@@ -2,9 +2,9 @@
    K.paso(dt,t) se llama en cada cuadro: mueve piezas a su lugar y personas a su destino.
    K.pieza(o,{casas,al,fuera,alt,frente,radio}) se arrastra; al soltarla cae en la casa libre más cercana o vuelve.
    K.corredera(o,{eje,a,b,val,f}) objeto que solo se mueve sobre un eje.
-   K.observa(lista,fin) puntos que se revisan antes de decidir. */
+   K.observa(lista,fin) lo que hay que saber antes de decidir: aparece solo cada 3,4 s (o al tocarlo) y «Empezar» está desde el inicio. */
 function kitSim(X,D){
-  const es=X.escena,V=(x,y,z)=>new THREE.Vector3(x,y,z),cache={},piezas=[],gente=[];
+  const es=X.escena,V=(x,y,z)=>new THREE.Vector3(x,y,z),cache={},piezas=[],gente=[];let obs=null;
   const std=(c,r,m)=>{const k=c+'|'+r+'|'+m;return cache[k]=cache[k]||new THREE.MeshStandardMaterial({color:C(c),roughness:r==null?.75:r,metalness:m||0})};
   const K={V,std,piezas,gente,
     txt(g,s,x,y,px,col,al,w){g.font=(w||600)+' '+px+'px Outfit, sans-serif';g.fillStyle=col||'#eef3f8';g.textAlign=al||'left';g.textBaseline='middle';g.fillText(s,x,y)},
@@ -29,11 +29,11 @@ function kitSim(X,D){
     saca(p){if(p.casa&&p.casa.pieza===p)p.casa.pieza=null;const c=p.casa;p.casa=null;p.meta=p.ori.clone();p.fuera&&p.fuera(c,p)},
     corredera(o,q){const c=Object.assign({o,eje:'x',a:0,b:1,val:0},q),e=c.eje,pon=v=>{c.val=Math.max(0,Math.min(1,v));o.position[e]=c.a+(c.b-c.a)*c.val};c.pon=v=>{pon(v);c.f&&c.f(c.val)};pon(c.val);const b=o.position.clone();
       X.tomable(o,{alt:b.y,frente:e==='y'||c.frente,alza:0,radio:c.radio||44,si:()=>!X.terminado&&(!c.si||c.si()),mueve:p=>{const v=(p[e]-c.a)/(c.b-c.a);o.position.copy(b);c.pon(v)},suelta:()=>{o.position.copy(b);pon(c.val);sfx('pop');c.fin&&c.fin(c.val)}});return c},
-    observa(L,fin,titulo){const st={L,listo:0,activo:true,e:[]},ve=i=>{const q=L[i];if(q.visto||!st.activo)return;q.visto=true;st.listo++;sfx('clue');X.avisar(q.dice,q.tipo);if(q.cam)X.camara(q.cam);st.e[i].b.classList.add('visto');st.e[i].texto('✓ '+q.n);q.f&&q.f();X.medida('obs',titulo||'Revisado',st.listo+' de '+L.length,st.listo===L.length?'ok':'');if(st.listo===L.length)X.controles([{n:'Empezar',main:true,f:cierra}])},
-      cierra=()=>{if(!st.activo)return;st.activo=false;st.e.forEach(x=>x.quita());X.sinMedidas();fin()};L.forEach((q,i)=>st.e.push(X.etiqueta(q.p,q.n,'',()=>ve(i))));X.medida('obs',titulo||'Revisado','0 de '+L.length,'');X.controles([]);
-      st.auto=()=>{const i=L.findIndex(q=>!q.visto);return i>=0?()=>ve(i):cierra};return st},
+    observa(L,fin,titulo){const st={L,listo:0,activo:true,e:[]},ve=i=>{const q=L[i];if(q.visto||!st.activo)return;q.visto=true;st.listo++;sfx('clue');X.avisar(q.dice,q.tipo);if(q.cam)X.camara(q.cam);st.e[i].b.classList.add('visto');st.e[i].texto('✓ '+q.n);q.f&&q.f();X.medida('obs',titulo||'Revisado',st.listo+' de '+L.length,st.listo===L.length?'ok':'');st.reloj=3.4;if(st.listo===L.length)X.controles([{n:'Empezar',main:true,f:cierra}])},
+      cierra=()=>{if(!st.activo)return;st.activo=false;obs=null;st.e.forEach(x=>x.quita());X.sinMedidas();fin()};L.forEach((q,i)=>st.e.push(X.etiqueta(q.p,q.n,'',()=>ve(i))));X.medida('obs',titulo||'Revisado','0 de '+L.length,'');X.controles([{n:'Empezar',main:true,f:cierra}]);st.reloj=1.2;obs=st;
+      st.auto=()=>{const i=L.findIndex(q=>!q.visto);return i>=0?()=>ve(i):cierra};st.sigue=()=>{const i=L.findIndex(q=>!q.visto);if(i>=0)ve(i)};return st},
     num(n,d){return n.toFixed(d==null?1:d).replace('.',',')},
-    paso(dt,t){const s=X.calm?1:1-Math.pow(.0008,dt);piezas.forEach(p=>{if(p.meta&&(!X.enMano()||X.enMano().o!==p.o)){p.o.position.lerp(p.meta,s);if(p.o.position.distanceTo(p.meta)<.005){p.o.position.copy(p.meta);p.meta=null}}});
+    paso(dt,t){if(obs&&obs.activo&&(obs.reloj-=dt)<=0)obs.sigue();/* lo que dice cada persona aparece solo, uno tras otro */const s=X.calm?1:1-Math.pow(.0008,dt);piezas.forEach(p=>{if(p.meta&&(!X.enMano()||X.enMano().o!==p.o)){p.o.position.lerp(p.meta,s);if(p.o.position.distanceTo(p.meta)<.005){p.o.position.copy(p.meta);p.meta=null}}});
       gente.forEach((p,i)=>{const u=p.f.userData;u.gesto(p.habla>t?'habla':p.gesto||'neutro',t+i);if(p.sentada)return;if(p.quieta){u.quieto(t+i);u.mira(Math.sin(t*.5+i*2)*.25,0);return}if(X.hacia(p.f.position,p.dx,p.dz,p.v,dt)){p.quieta=true;u.anda(0);u.quieto(t);if(p.al){const f=p.al;p.al=null;f()}}else{p.f.rotation.y=p.f.position.a;p.fs+=dt*p.v*4.6;u.anda(p.fs)}})}
   };
   return K;

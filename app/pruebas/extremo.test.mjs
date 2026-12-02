@@ -48,14 +48,14 @@ function iniciar() {
 test('inicio: avatar, preguntas y mapa en modo sin 3D', () => {
   const juego=iniciar(); juego.comprobar();
   juego.click('#g');
-  for (let i=0;i<4;i++) juego.click('#q #n');
+  for (let i=0;i<2;i++) juego.click('#q #n');
   assert.match(juego.document.querySelector('#q h1').textContent, /isla/i);
   assert.equal(juego.document.querySelectorAll('#q .isle').length, 8);
 });
 
 for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decisiones: vuelta ' + (vuelta+1), () => {
   const j=iniciar(), {document:d, click, avanzar}=j;
-  click('#g'); for (let i=0;i<4;i++) click('#q #n');
+  click('#g'); for (let i=0;i<2;i++) click('#q #n');
   const islas=d.querySelectorAll('#q .isle').map(x=>x.dataset.k);
   const escenas=new Set();
   for (const [numero,isla] of islas.entries()) {
@@ -69,7 +69,7 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
         else if (d.querySelector('#q [data-v]')) { escenas.add('escuchar'); click('#q [data-v]',0); click('#q [data-v]',1); avanzar(); }
         else if (d.querySelector('#q #nx')) { escenas.add('investigar'); for (let z=0;z<4;z++) click('#q #nx'); avanzar(); }
         else if (d.querySelector('#q [data-m]')) { escenas.add('reunión'); click('#q [data-m]',0); avanzar(); click('#q [data-m]',0); avanzar(); }
-        else if (d.querySelector('#q [data-a]')) { assert.equal(momento,2,'el acuerdo cierra el caso'); escenas.add('acuerdo'); for (let i=0;i<3;i++) click(`#q [data-a="${i}"]`); click('#q #go'); avanzar(); }
+        else if (d.querySelector('#q [data-a]')) { assert.equal(momento,2,'el acuerdo cierra el caso'); escenas.add('acuerdo'); for (let i=0;i<3;i++) click(`#q [data-a="${i}"]`); click("#q #go"); avanzar(); }
         else if (momento!==1) assert.fail(`Escena desconocida: ${d.querySelector('#q').textContent}`);
         click('#q #n');
       }
@@ -77,14 +77,14 @@ for (const vuelta of [0,1,2]) test('los casos de las ocho islas, con otras decis
       if (caso===2) { click('#q .opt',numero%3); click('#q #n'); assert.match(d.querySelector('#q').textContent,/Isla completa/); }
     }
     click('#bPat'); click('#q [data-y]',numero%3); click('#q #n');
-    if (numero===0) { click('#bCam'); if (d.querySelector('#q [data-g]')) { click('#q [data-g]'); click('#q #n'); } click('#bMap'); click(`#q [data-k="${isla}"]`); }
+    if (numero===0) { click('#bCam'); if (d.querySelector('#q [data-g]')) { click('#q [data-g]'); click('#q #n'); } while (/espera tu familia|imaginas estudiando/.test(d.querySelector('#q').textContent)) click('#q #n'); click('#bMap'); click(`#q [data-k="${isla}"]`); }
     click('#bMap');
   }
   assert.deepEqual([...escenas].sort(), ['acuerdo','escuchar','investigar','práctica','reunión']);
 });
 
 test('un caso a medias se puede seguir o empezar de nuevo', () => {
-  const j=iniciar(), {document:d,click}=j; click('#g'); for (let i=0;i<4;i++) click('#q #n');
+  const j=iniciar(), {document:d,click}=j; click('#g'); for (let i=0;i<2;i++) click('#q #n');
   const ids=d.querySelectorAll('#q .isle').map(e=>e.dataset.k);
   j.isla(ids[0]); click('#q .isle'); click('#q .opt'); click('#q #s'); click('#q #n'); click('#q #n'); click('#q #n');
   click('#q .opt'); click('#q #n');
@@ -121,8 +121,9 @@ test('Eko responde, usa respaldo, limita intentos y protege ante crisis', async 
 
 test('caminos, simulación y recorrido familiar', () => {
   const j=iniciar(), {document:d,click}=j;
-  click('#g'); click('#q [data-i]'); for (let i=0;i<4;i++) click('#q #n');
+  click('#g'); click('#q [data-i]'); for (let i=0;i<2;i++) click('#q #n');
   click('#q #c');
+  while (/espera tu familia|imaginas estudiando/.test(d.querySelector('#q').textContent)) click('#q #n');
   for (let i=0;i<6 && d.querySelector('#q .opt');i++) {
     if (i===1 && d.querySelector('#q #bk')) { click('#q #bk'); }
     click('#q .opt',i%3);

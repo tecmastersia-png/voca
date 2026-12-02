@@ -104,9 +104,17 @@ function pArg(x,done){const D=SC[S.p.id],N=cast(),own=(S.clues[S.p.id]||[]).slic
   if(!ok)return show();
   cut(()=>{put('sala',[[-2.5,1.1],[-1.5,1.1],[2.7,1.1]],[0,-.95]);const L=new THREE.Vector3(ROOM.sala[0],0,ROOM.sala[1]+.1);N.forEach(n=>n.userData.look=avatar.position);stage({room:1,look:L,dist:8.2,h:3.7,ang:.3,ty:1.2,mf:1.7});S.st.look=L;show()})}
 /* Crear acuerdos: armar el documento y firmarlo */
-function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];
-  const show=()=>{mini('Acuerdo','Lleguen a un acuerdo','<p>Decide tres cosas con el equipo para '+esc(S.p.mi.replace(/^que /,'que '))+'.</p><div class="doc">'+D.a.map((a,i)=>'<div role="group" aria-label="'+esc(a[0])+'"><b>'+esc(a[0])+'</b>'+a[1].map((o,j)=>'<button class="chip" data-a="'+i+'" data-j="'+j+'" aria-pressed="'+(pk[i]===j)+'"><strong>'+esc(o)+'</strong>'+((a[2]||[])[j]?'<span>'+esc(a[2][j])+'</span>':'')+'</button>').join('')+'</div>').join('')+'</div><div class="row act"><button class="main" id="go" '+(pk.includes(-1)?'disabled':'')+'>Pedir firmas</button></div>');
-    on('[data-a]',b=>{const i=+b.dataset.a;pk[i]=+b.dataset.j;sfx('pop');if(ok){const n=N[(i+pk[i])%3];clearB();n.userData.talk=tnow+1;emote(n,pk[i]?'?':'!')}Q.querySelectorAll('[data-a]').forEach(q=>q.setAttribute('aria-pressed',pk[+q.dataset.a]===+q.dataset.j));$('#go').disabled=pk.includes(-1)});on('#go',sign);skip(x,done)};
+function pReg(x,done){const D=SC[S.p.id],N=cast(),pk=[-1,-1,-1];let k=0;
+  /* un tema a la vez: dos opciones con su botón para escucharlas; al final, el resumen y las firmas */
+  const opt=(i,j)=>{const a=D.a[i],d=(a[2]||[])[j];return '<div class="acop"><button class="chip" data-a="'+i+'" data-j="'+j+'" aria-pressed="'+(pk[i]===j)+'"><strong>'+esc(a[1][j])+'</strong>'+(d?'<span>'+esc(d)+'</span>':'')+'</button><button class="spk" data-l="'+i+'-'+j+'" aria-label="Escuchar esta opción" title="Escuchar">'+VI+'</button></div>'};
+  const migas=()=>'<div class="acmig" role="group" aria-label="Temas del acuerdo">'+D.a.map((a,i)=>'<button class="chip" data-t="'+i+'" aria-current="'+(i===k)+'"'+(pk[i]<0&&i!==k?' disabled':'')+'>'+(pk[i]>=0?'✓ ':'')+(i+1)+'</button>').join('')+'</div>';
+  const show=()=>{const fin=k>=3,a=D.a[k];
+    mini('Acuerdo',fin?'Revisen el acuerdo':'Lleguen a un acuerdo',migas()+(fin?'<p>Esto es lo que van a firmar. Toca un número para cambiar algo.</p><ol class="acres">'+D.a.map((a,i)=>'<li><small>'+esc(a[0])+'</small><b>'+esc(a[1][pk[i]])+'</b>'+((a[2]||[])[pk[i]]?'<span>'+esc(a[2][pk[i]])+'</span>':'')+'</li>').join('')+'</ol><div class="row act"><button class="main" id="go">Pedir firmas</button></div>'
+      :'<p class="actema"><small>Tema '+(k+1)+' de 3</small>'+esc(a[0])+'</p><div class="acops">'+a[1].map((o,j)=>opt(k,j)).join('')+'</div>'),
+      fin?'Esto van a firmar. '+D.a.map((a,i)=>a[0]+' '+a[1][pk[i]]+'.').join(' '):a[0]+' Opción uno: '+a[1][0]+'. '+((a[2]||[])[0]||'')+' Opción dos: '+a[1][1]+'. '+((a[2]||[])[1]||''));
+    on('[data-a]',b=>{const i=+b.dataset.a;pk[i]=+b.dataset.j;sfx('pop');stopSay();if(ok){const n=N[(i+pk[i])%3];clearB();n.userData.talk=tnow+1;emote(n,pk[i]?'?':'!')}const f=pk.indexOf(-1);k=f<0?3:f;show()});
+    on('[data-l]',b=>{const q=b.dataset.l.split('-').map(Number),a=D.a[q[0]];say(a[1][q[1]]+'. '+((a[2]||[])[q[1]]||''),b)});
+    on('[data-t]',b=>{k=+b.dataset.t;stopSay();show()});on('#go',sign);skip(x,done)};
   const sign=()=>{S.acu=D.a.map((a,i)=>[a[0],a[1][pk[i]],(a[2]||[])[pk[i]]]);S.note='Acordaron tres cambios.';el({tag:'Acuerdo',t:'Están firmando el acuerdo',eko:1});if(ok){clearB();N.forEach((n,i)=>later(()=>{sfx('stamp');n.userData.talk=tnow+1;bub(n,'Firmo')},500+i*800))}later(()=>{if(ok){clearB();confetti(ROOM.com[0],2.4,0)}outro(x,done)},3400)};
   if(!ok)return show();
   cut(()=>{put('com',[[-1,-1.9],[1.05,-1.9],[2.25,-.25]],[-2.2,.35]);const L=new THREE.Vector3(ROOM.com[0],0,ROOM.com[1]-.2);N.forEach(n=>n.userData.look=L);stage({room:1,look:L,dist:8,h:4.3,ang:-.1,ty:1.05,mf:1.75});show()})}

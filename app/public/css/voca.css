@@ -174,3 +174,7 @@ body:has(#ejemplo) #q{bottom:calc(32px + env(safe-area-inset-bottom,0px))}
   .plano svg{width:150px}.plano{flex-wrap:nowrap;gap:10px}.plano ul{font-size:13px;min-width:0}
 }
 #sug{display:grid;grid-template-columns:1fr 1fr}#sug button{border-radius:16px;font-size:13.5px;padding:6px 11px}
+.acmig{display:flex;gap:8px;margin:2px 0 10px}.acmig .chip{min-width:52px;min-height:40px;justify-content:center}.acmig .chip[aria-current=true]{background:var(--blue);color:#fff}
+.actema{font-size:18px;font-weight:600;margin:0 0 10px}.actema small{display:block;font-size:12.5px;font-weight:500;color:var(--soft);margin-bottom:2px}
+.acops{display:grid;gap:10px}.acop{display:flex;gap:8px;align-items:center}.acop .chip{flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.25}.acop .chip strong{font-weight:600}.acop .chip span{font-size:14px;color:var(--soft)}
+.acres{display:grid;gap:8px;padding:0;margin:0 0 6px;list-style:none}.acres li{background:var(--tint);border-radius:14px;padding:10px 12px;display:grid;gap:2px}.acres small{color:var(--soft);font-size:12.5px}.acres b{font-weight:600}.acres span{font-size:14px;color:var(--soft)}

@@ -335,69 +335,107 @@
   },
   "sim": {
    "nombre": "bodega",
-   "titulo": "¿Dónde se cobra dos veces?",
-   "resultado": "Armaste una venta segura y la probaste 40 veces.",
+   "titulo": "Conecta el camino de una compra",
+   "resultado": "Ordenaste el camino de una compra y lo protegiste de los cobros dobles.",
    "requisitos": {
-    "seg": 2.4
+    "seg": 2.0
    },
-   "modulos": [
+   "maquinas": [
     {
-     "id": "espera",
-     "n": "Espera corta",
-     "ico": "II",
-     "col": 4163253,
-     "s": 0.4,
-     "dice": "Ignora un segundo aviso que llega enseguida."
+     "id": "lee",
+     "n": "Lector",
+     "dice": "El lector lee el código del producto. Ahí empieza todo.",
+     "falla": "La compra empieza sin saber qué producto es."
     },
     {
-     "id": "unico",
-     "n": "Número único",
+     "id": "suma",
+     "n": "Caja",
+     "dice": "La caja suma el precio y le pone un número a la compra.",
+     "falla": "La caja quiere sumar, pero nadie leyó el producto: no sabe qué cobrar."
+    },
+    {
+     "id": "cobra",
+     "n": "Cobro",
+     "dice": "Aquí se paga con tarjeta o con el celular.",
+     "falla": "Se intenta cobrar sin saber cuánto es: nadie sumó el precio todavía."
+    },
+    {
+     "id": "guarda",
+     "n": "Registro",
+     "dice": "El registro guarda la venta para las cuentas del día.",
+     "falla": "Se guarda una venta que nadie pagó: al cerrar, las cuentas no cuadran."
+    },
+    {
+     "id": "boleta",
+     "n": "Boleta",
+     "dice": "La impresora entrega la boleta al cliente.",
+     "falla": "Sale la boleta antes de terminar: el cliente se lleva el papel de una venta que no existe."
+    }
+   ],
+   "protecciones": [
+    {
+     "id": "pitido",
+     "n": "Ignorar pitido repetido",
+     "ico": "1×",
+     "col": 4163253,
+     "s": 0.3,
+     "donde": [
+      0
+     ],
+     "dice": "Bien puesto: si el lector pita dos veces seguidas, la caja solo cuenta una.",
+     "lejos": "Aquí no llegan pitidos. El pitido nace en el lector: ponlo justo después."
+    },
+    {
+     "id": "bloqueo",
+     "n": "Bloquear «Pagar» mientras cobra",
+     "ico": "🔒",
+     "col": 11890746,
+     "s": 0.1,
+     "donde": [
+      1,
+      2
+     ],
+     "dice": "Bien puesto: mientras cobra, tocar «Pagar» otra vez no hace nada.",
+     "lejos": "Aquí no hay ningún botón «Pagar». Ponlo junto al cobro."
+    },
+    {
+     "id": "numero",
+     "n": "Revisar número de compra",
      "ico": "#",
      "col": 3112290,
-     "s": 0.1,
-     "dice": "Cada compra lleva un número. Si ya se vio, no se repite."
-    },
-    {
-     "id": "reintento",
-     "n": "Reintento",
-     "ico": "↻",
-     "col": 11890746,
      "s": 0.2,
-     "dice": "Si no hay respuesta, vuelve a enviar."
-    },
-    {
-     "id": "confirma",
-     "n": "Confirmación",
-     "ico": "✓",
-     "col": 8018034,
-     "s": 0.6,
-     "dice": "Espera un sí antes de seguir."
-    },
-    {
-     "id": "cola",
-     "n": "Cola",
-     "ico": "≡",
-     "col": 6715482,
-     "s": 0.9,
-     "dice": "Ordena las ventas, pero suma espera."
+     "donde": [
+      1
+     ],
+     "dice": "Bien puesto: antes de cobrar revisa si ese número ya se pagó. Si ya se pagó, no cobra otra vez.",
+     "lejos": "Ojo con el lugar: antes de la caja la compra aún no tiene número, y después del cobro ya es tarde."
     }
    ],
    "textos": {
-    "mirar": "Sigue el camino de una compra. Toca los cuatro puntos.",
-    "o1": "El lector a veces avisa dos veces con una sola pasada.",
-    "o2": "La red a veces pierde la respuesta.",
-    "o3": "El servidor cobra todo lo que le llega, sin comparar.",
-    "o4": "Vecino: «Me cobraron dos veces la leche».",
-    "arma": "Lleva hasta tres módulos al camino. El lugar importa.",
-    "prueba": "Pasan 40 ventas. Rojo: cobrada dos veces. Amarillo: perdida.",
+    "mirar": "Antes de tocar nada, escucha. Toca los cuatro puntos.",
+    "o1": "Vecino: «Pasé un arroz y me cobraron dos veces».",
+    "o2": "Dueña: «Desde ayer el sistema hace cosas raras y hoy necesito vender».",
+    "o3": "Practicante: «Ayer desconecté las máquinas para limpiar y no recuerdo el orden».",
+    "o4": "El lector a veces pita dos veces con una sola pasada.",
+    "conecta": "Arrastra cada máquina a un número, en el orden en que viaja una compra: del producto a la boleta.",
+    "viaje": "Mira cómo viaja la compra de máquina en máquina.",
+    "paro": "La compra se detuvo en el {n}.",
+    "bienOrden": "¡Funciona! Así viaja una compra: leer, sumar, cobrar, guardar y dar la boleta. Ahora llega la hora punta.",
+    "punta": "Hora punta: pasan 12 ventas. Mira el registro de la pared.",
+    "vistoDoble": "El orden está bien, pero hay cobros dobles: unos porque el lector pitó dos veces y otros porque alguien tocó «Pagar» dos veces.",
+    "porPitido": "el lector pitó dos veces",
+    "porToque": "tocaron «Pagar» dos veces",
+    "porAmbos": "pitido doble y doble toque",
+    "protege": "Pon una o dos protecciones en los tramos amarillos. Piensa dónde nace cada copia.",
+    "prueba": "Pasan 30 ventas. Verde: bien. Rojo: cobrada dos veces.",
     "cumple": "Cada venta se cobra una sola vez",
-    "observado": "El arreglo funciona a medias",
-    "leeDob": "Todavía hay cobros dobles. Fíjate dónde nace la copia y dónde se podría reconocer.",
-    "leeLugar": "El número único ayuda, pero está antes de donde aparecen las copias. Prueba más cerca del servidor.",
-    "leeRe": "Reintentar recupera ventas, pero también las repite. Necesita algo que reconozca lo ya cobrado.",
-    "leePer": "No hay dobles, pero se pierden ventas. ¿Qué pasa cuando la red no responde?",
-    "leeLento": "Cobra bien, pero la cola espera mucho. Quita lo que suma tiempo sin hacer falta.",
-    "leeBien": "Combinaste dos ideas: volver a intentar y reconocer lo ya cobrado. Así se diseñan sistemas confiables. Son valores del simulador."
+    "observado": "Todavía se cobra doble",
+    "leeNumLugar": "Revisar el número sirve, pero no ahí: antes de la caja la compra aún no tiene número, y después del cobro ya es tarde. Ponlo justo antes de cobrar.",
+    "leeToque": "Ya no hay pitidos dobles, pero quien toca «Pagar» dos veces sigue pagando doble.",
+    "leePitido": "Ya nadie paga doble por tocar dos veces, pero el pitido repetido sigue cobrando el producto dos veces.",
+    "leeDob": "Las copias siguen llegando al cobro. Sigue el camino: ¿dónde nace cada copia y dónde se puede frenar?",
+    "leeNum": "Con una sola protección frenaste todas las copias: antes de cobrar, el sistema revisa si ese número ya se pagó. Así trabajan muchos sistemas de pago. Son valores del simulador.",
+    "leeDos": "Frenaste cada copia donde nace: el lector ignora el pitido repetido y el cobro bloquea «Pagar» mientras trabaja. Son dos arreglos simples en lugar de uno. Son valores del simulador."
    }
   }
  },

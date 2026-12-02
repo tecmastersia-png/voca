@@ -43,3 +43,5 @@
 
 .hoja-imprimir{display:none}
 @media print{body *{visibility:hidden!important}body,html,#q{background:white!important;overflow:visible!important;height:auto!important;position:static!important;max-height:none!important}#q .hoja-imprimir{display:block!important;visibility:visible!important;position:absolute;inset:0;white-space:pre-wrap;color:#000;background:#fff;font:12pt/1.45 sans-serif}canvas,button{display:none!important}}
+
+.fte{display:flex;gap:6px;align-items:flex-start;margin:6px 0 2px;font-size:12.5px;line-height:1.4;color:#52606d}.fte svg{flex:none;width:14px;height:14px;margin-top:2px;opacity:.7}.fte a{color:#2f6bff;font-weight:600}

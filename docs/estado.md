@@ -96,4 +96,7 @@ Las **ocho islas están en línea** y se jugaron completas con un robot de prueb
   - Los títulos de informe con fallo dicen «todavía no cumple la meta».
   - El aviso de que el equipo no tiene voz sale una sola vez y apaga la voz automática.
   - La etiqueta «Lo que dijiste» de la pensión ya no se corta, y «Ciberseguridad» no se parte.
-- Pendiente, propuesto por el jurado: mostrar la solución en la escena final de cada caso, fuente y fecha junto a cada dato de carrera, y menos preguntas antes de ver las carreras.
+- Hecho el 2-dic (mañana), lo que propuso el jurado:
+  - **Escena final con la solución:** al cerrar un simulador con la meta cumplida se guarda una foto de lo que armó el jugador; en el cierre aparece en el mundo 3D como un cartel «Tu solución, aplicada» (por ejemplo, el letrero de la panadería). Si falló o saltó, no aparece.
+  - **Fuente y fecha en cada ficha:** junto a duración, requisitos y pensión se ve de dónde sale el dato (base de Manantial para HACK[CIS] UNI 2026, fila de la carrera, revisada el 28-nov-2026), que requisitos y costos dependen de cada institución y un enlace a Ponte en Carrera (Minedu) para comparar.
+  - **Preguntas antes de las carreras:** la pantalla «De lo que jugaste» avisa cuántas pantallas vienen; las preguntas extra dicen «pregunta 1 de 2» y todas las pantallas opcionales tienen «Ver mis carreras ya».
